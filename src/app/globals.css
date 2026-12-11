@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: Georgia, 'Times New Roman', serif;
+}
+
+body {
+  background-color: #f8f6ee;
+}
+
+.landing-art {
+  background: radial-gradient(ellipse at 72% 24%, #386757, #16392f 72%);
+}
+
+.landing-art__arch {
+  position: absolute;
+  inset: 16% 23% 0;
+  border: 1px solid #aab996;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  background: linear-gradient(145deg, #e6dabb, #bdc19d 52%, #698874);
+  box-shadow:
+    0 0 0 0.85rem #1e4438,
+    0 0 0 calc(0.85rem + 1px) #89a38b;
+}
+
+.landing-art__arch::after {
+  position: absolute;
+  inset: 52% 0 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 1.15rem,
+    #254c3e36 1.15rem calc(1.15rem + 1px)
+  );
+  content: '';
+}
