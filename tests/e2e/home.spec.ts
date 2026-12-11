@@ -14,7 +14,7 @@ test('abre a página inicial e adapta o conteúdo à tela', async ({
   await expect(
     main.getByRole('heading', {
       level: 1,
-      name: 'Encontre o espaço certo para seu próximo evento.',
+      name: 'Grandes momentos começam no lugar certo.',
     }),
   ).toBeVisible();
   await expect(
@@ -35,4 +35,28 @@ test('abre a página inicial e adapta o conteúdo à tela', async ({
         .getByRole('link', { name: 'Área do proprietário' }),
     ).toBeVisible();
   }
+});
+
+test('distingue Home do catálogo e retorna pelo logotipo', async ({ page }) => {
+  const home = await page.goto('/');
+  expect(home?.request().redirectedFrom()).toBeNull();
+  await expect(
+    page.getByRole('heading', { name: 'Tem um espaço para eventos?' }),
+  ).toBeVisible();
+  await page
+    .getByRole('navigation', { name: 'Rodapé' })
+    .getByRole('link', { name: 'Explorar espaços' })
+    .click();
+  await expect(page).toHaveURL(/\/espacos$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Explore espaços' }),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'EspaçoLivre, início' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(
+    page.getByRole('heading', {
+      level: 1,
+      name: 'Grandes momentos começam no lugar certo.',
+    }),
+  ).toBeVisible();
 });

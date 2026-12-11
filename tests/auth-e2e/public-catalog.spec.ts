@@ -19,7 +19,7 @@ test('busca pública, detalhes, galeria e retorno preservam os filtros', async (
 }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Encontre o espaço certo',
+    'Grandes momentos começam no lugar certo.',
   );
   await page.getByLabel('Localização', { exact: true }).fill('Campinas');
   await page.getByLabel('Categoria', { exact: true }).selectOption('chacaras');
@@ -46,6 +46,8 @@ test('busca pública, detalhes, galeria e retorno preservam os filtros', async (
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Próxima foto' }).click();
   await expect(dialog).toContainText('Imagem 2 de 2');
+  await page.keyboard.press('ArrowLeft');
+  await expect(dialog).toContainText('Imagem 1 de 2');
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(
@@ -56,6 +58,83 @@ test('busca pública, detalhes, galeria e retorno preservam os filtros', async (
   await page.getByRole('link', { name: 'Voltar ao catálogo' }).click();
   await expect(page.getByLabel('Nome ou localização')).toHaveValue('Campinas');
   await expect(page.getByLabel('Capacidade mínima')).toHaveValue('60');
+});
+
+test('remove um filtro ativo preservando a categoria, a ordenação e o mapa', async ({
+  page,
+}) => {
+  await page.goto(
+    '/espacos?categoria=chacaras&uf=SP&ordem=maior-preco&vista=mapa',
+  );
+  const filters = page.getByRole('group', { name: 'Filtros ativos' });
+  await filters.getByRole('link', { name: 'Remover filtro SP' }).click();
+  await expect(
+    filters.getByRole('link', { name: 'Remover filtro Chácaras' }),
+  ).toBeVisible();
+  await expect(
+    filters.getByRole('link', { name: 'Remover filtro Maior preço' }),
+  ).toBeVisible();
+  await expect(
+    filters.getByRole('link', { name: 'Remover filtro SP' }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'Mapa', exact: true }),
+  ).toHaveAttribute('aria-current', 'page');
+  await fits(page);
+});
+
+test('a galeria mostra uma única foto e sugere outros espaços publicados', async ({
+  page,
+}) => {
+  await page.goto('/espacos/salao-exemplo-jardim');
+  const gallery = page.getByRole('region', { name: 'Galeria de fotos' });
+  await expect(gallery.getByRole('img')).toHaveCount(1);
+  await gallery.getByRole('button', { name: 'Ampliar foto principal' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Fotos do espaço' });
+  await expect(dialog).toContainText('Imagem 1 de 1');
+  await expect(
+    dialog.getByRole('button', { name: 'Próxima foto' }),
+  ).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(gallery.getByRole('button')).toBeFocused();
+  const similar = page.getByRole('region', { name: 'Espaços semelhantes' });
+  await expect(
+    similar.getByRole('link', { name: 'Salão Exemplo Vale', exact: true }),
+  ).toBeVisible();
+  await expect(
+    similar.getByRole('link', { name: 'Salão Exemplo Jardim', exact: true }),
+  ).toHaveCount(0);
+  await fits(page);
+});
+
+test('mostra pontos fora da página atual e mantém o mapa acessível ao rolar', async ({
+  page,
+}, info) => {
+  await page.goto('/espacos?vista=mapa');
+  const markerChoice = page.getByRole('combobox', {
+    name: 'Selecionar espaço no mapa',
+  });
+  await expect(markerChoice.locator('option')).toHaveCount(10);
+  await expect(
+    page.getByRole('heading', { name: 'Sítio Boa Colheita', exact: true }),
+  ).toHaveCount(0);
+  await markerChoice.selectOption('sitio-boa-colheita');
+  const preview = page.getByRole('article', {
+    name: 'Espaço selecionado no mapa',
+  });
+  await expect(page.locator('.catalog-map-roads')).toBeAttached();
+  await expect(preview).toContainText('Sítio Boa Colheita');
+  await expect(
+    preview.getByRole('link', { name: 'Ver detalhes' }),
+  ).toHaveAttribute('href', /\/espacos\/sitio-boa-colheita/);
+  if (!info.project.name.includes('mobile')) {
+    await page.evaluate(() => window.scrollBy(0, 840));
+    const map = page.getByRole('region', {
+      name: 'Mapa interativo de localização aproximada',
+    });
+    await expect(map).toBeInViewport({ ratio: 0.8 });
+  }
+  await fits(page);
 });
 
 test('combina filtros, pagina resultados e apresenta busca vazia', async ({
@@ -101,6 +180,7 @@ test('sincroniza mapa e lista, exclui pontos ausentes e mantém resultados sem c
     name: 'Espaço selecionado no mapa',
   });
   await expect(preview).toContainText('Chácara Exemplo Serra');
+  await expect(preview).toBeInViewport();
   const jardim = page.getByRole('article').filter({
     has: page.getByRole('heading', { name: 'Jardim do Cedro', exact: true }),
   });

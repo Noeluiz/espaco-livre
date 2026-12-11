@@ -19,7 +19,10 @@ export function CatalogPhoto({
   return (
     <div
       className={
-        'relative grid min-w-0 place-items-center overflow-hidden bg-ui-subtle ' +
+        'relative grid min-w-0 place-items-center overflow-hidden ' +
+        (contain && picture && failed !== picture.url
+          ? 'bg-ui-fg '
+          : 'bg-ui-subtle ') +
         className
       }
     >

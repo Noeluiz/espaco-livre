@@ -7,7 +7,7 @@ describe('Página inicial', () => {
     const html = renderToStaticMarkup(<HomeView facets={null} spaces={[]} />);
 
     expect(html).toMatch(
-      /<h1\b[^>]*>Encontre o espaço certo para seu próximo evento\.<\/h1>/u,
+      /<h1\b[^>]*>Grandes momentos começam no lugar certo\.<\/h1>/u,
     );
     expect(html).toContain('EspaçoLivre');
     expect(html).toContain('action="/espacos"');

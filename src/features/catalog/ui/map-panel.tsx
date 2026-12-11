@@ -1,6 +1,11 @@
 'use client';
 
-import type { FeatureCollection, Geometry } from 'geojson';
+import type {
+  Feature,
+  FeatureCollection,
+  Geometry,
+  MultiLineString,
+} from 'geojson';
 import type { Map as MapInstance, Marker } from 'leaflet';
 import { LocateFixed, Minus, Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -22,7 +27,7 @@ type Runtime = {
   map: MapInstance;
   markers: Map<
     string,
-    { marker: Marker; button: HTMLButtonElement; leader: HTMLSpanElement }
+    { marker: Marker; button: HTMLElement; leader: HTMLSpanElement }
   >;
   fit: () => void;
 };
@@ -48,7 +53,12 @@ function separateLabels(map: MapInstance, markers: Runtime['markers']) {
     [85, 42],
     [-85, 42],
   ];
-  for (const { marker, button, leader } of markers.values()) {
+  const ordered = [...markers.values()].sort(
+    (a, b) =>
+      Number(b.button.getAttribute('aria-pressed') === 'true') -
+      Number(a.button.getAttribute('aria-pressed') === 'true'),
+  );
+  for (const { marker, button, leader } of ordered) {
     const anchor = map.latLngToContainerPoint(marker.getLatLng());
     const half = button.offsetWidth / 2 + 3;
     const [dx, dy] =
@@ -78,10 +88,12 @@ export default function MapPanel({
   points,
   selected,
   onSelect,
+  browse = false,
 }: {
   points: MapPin[];
   selected: string | null;
-  onSelect: (slug: string) => void;
+  onSelect?: (slug: string) => void;
+  browse?: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const runtime = useRef<Runtime | null>(null);
@@ -111,22 +123,31 @@ export default function MapPanel({
       for (const point of points) {
         const position: [number, number] = [point.latitude, point.longitude];
         bounds.extend(position);
-        const button = document.createElement('button');
-        button.type = 'button';
+        const button = document.createElement(onSelect ? 'button' : 'span');
         button.className = 'catalog-pin-button';
         button.textContent =
           point.priceCents % 100
             ? formatSpacePrice(point.priceCents)
             : shortPrice.format(point.priceCents / 100);
-        button.setAttribute(
-          'aria-label',
-          'Selecionar ' +
-            point.name +
-            ', ' +
-            formatSpacePrice(point.priceCents) +
-            ' por diária',
-        );
-        button.setAttribute('aria-pressed', 'false');
+        if (button instanceof HTMLButtonElement && onSelect) {
+          button.type = 'button';
+          button.setAttribute(
+            'aria-label',
+            'Selecionar ' +
+              point.name +
+              ', ' +
+              formatSpacePrice(point.priceCents) +
+              ' por diária',
+          );
+          button.setAttribute('aria-pressed', 'false');
+          button.addEventListener('click', (event) => {
+            event.stopPropagation();
+            onSelect(point.slug);
+          });
+          button.addEventListener('focus', () =>
+            current.panInside(position, { padding: [55, 52], animate: false }),
+          );
+        }
         const content = document.createElement('span');
         content.className = 'catalog-pin-content';
         const leader = document.createElement('span');
@@ -143,16 +164,12 @@ export default function MapPanel({
           icon,
           keyboard: false,
         }).addTo(current);
-        button.addEventListener('click', (event) => {
-          event.stopPropagation();
-          onSelect(point.slug);
-        });
         markers.set(point.slug, { marker, button, leader });
       }
       const fit = () => {
         if (points.length > 1)
           current.fitBounds(bounds, {
-            padding: [45, 45],
+            padding: browse ? [66, 61] : [45, 45],
             maxZoom: 8,
             animate: false,
           });
@@ -221,6 +238,26 @@ export default function MapPanel({
         }).addTo(current);
       } catch {
         if (!abort.signal.aborted) setStatus('fallback');
+        return;
+      }
+      try {
+        const response = await fetch('/maps/rodovias.geojson', {
+          signal: abort.signal,
+        });
+        if (!response.ok) return;
+        const roads: Feature<MultiLineString> = await response.json();
+        if (abort.signal.aborted) return;
+        Leaflet.geoJSON(roads, {
+          interactive: false,
+          style: {
+            className: 'catalog-map-roads',
+            color: '#fffcf4',
+            opacity: 0.92,
+            weight: 1.6,
+          },
+        }).addTo(current);
+      } catch {
+        // A camada complementar pode faltar sem afetar o mapa regional.
       }
     }
     void mount().catch(() => {
@@ -232,30 +269,37 @@ export default function MapPanel({
       map?.remove();
       runtime.current = null;
     };
-  }, [points, onSelect]);
+  }, [points, onSelect, browse]);
 
   useEffect(() => {
     const active = runtime.current;
     if (!active) return;
     for (const [slug, { marker, button }] of active.markers) {
       const chosen = selected === slug;
-      button.setAttribute('aria-pressed', String(chosen));
+      if (onSelect) button.setAttribute('aria-pressed', String(chosen));
       marker.setZIndexOffset(chosen ? 1000 : 0);
       if (chosen)
         active.map.panInside(marker.getLatLng(), {
-          padding: [65, 55],
+          paddingTopLeft: [65, browse ? 150 : 62],
+          paddingBottomRight: [65, 55],
           animate: false,
         });
     }
-  }, [selected, status]);
+    separateLabels(active.map, active.markers);
+  }, [selected, status, browse, onSelect]);
 
   return (
-    <div className="relative isolate overflow-hidden rounded-ui-panel border border-ui-border bg-[#e0ecea]">
+    <div className="relative isolate overflow-hidden rounded-ui-panel border border-ui-border bg-[#e1e9e5]">
       <div
         ref={host}
         role="region"
         aria-label="Mapa interativo de localização aproximada"
-        className="catalog-map-surface h-[22rem] w-full sm:h-[31rem]"
+        className={
+          'catalog-map-surface w-full ' +
+          (browse
+            ? 'h-[clamp(24rem,58svh,34rem)] lg:h-[clamp(22rem,calc(100dvh-6.5rem),58rem)]'
+            : 'h-[20rem] sm:h-[26rem]')
+        }
       />
       {status === 'loading' && (
         <div className="absolute inset-0 z-[800] grid place-items-center bg-ui-subtle">

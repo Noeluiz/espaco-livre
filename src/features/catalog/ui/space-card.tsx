@@ -13,6 +13,7 @@ export function CatalogCard({
   onLocate,
   eager = false,
   compact = false,
+  heading: Heading = 'h2',
 }: {
   space: PublicCard;
   filters?: CatalogFilters;
@@ -20,11 +21,12 @@ export function CatalogCard({
   onLocate?: () => void;
   eager?: boolean;
   compact?: boolean;
+  heading?: 'h2' | 'h3';
 }) {
   return (
     <article
       className={
-        'group grid min-w-0 overflow-hidden rounded-ui-panel border bg-ui-surface shadow-ui-panel ' +
+        'group relative grid min-w-0 overflow-hidden rounded-ui-panel border bg-ui-surface shadow-ui-panel motion-safe:transition-colors focus-within:border-ui-primary hover:border-ui-control ' +
         (compact
           ? 'grid-cols-[5.75rem_minmax(0,1fr)] lg:grid-cols-[9.5rem_minmax(0,1fr)] '
           : 'grid-rows-[auto_1fr] ') +
@@ -33,22 +35,21 @@ export function CatalogCard({
           : 'border-ui-border')
       }
     >
-      <Link
-        href={detailUrl(space.slug, filters)}
-        prefetch={false}
-        className="ui-focus relative block"
-        tabIndex={-1}
-        aria-hidden="true"
-      >
+      <div className="relative">
         <CatalogPhoto
           picture={space.photo}
           eager={eager}
           className={
-            (compact ? 'h-full w-full ' : 'aspect-[16/10] ') +
+            (compact ? 'h-full min-h-28 w-full ' : 'aspect-[16/10] ') +
             '[&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-300 group-hover:[&_img]:motion-safe:scale-[1.035]'
           }
         />
-      </Link>
+        {space.photo?.illustrative && !compact && (
+          <span className="absolute top-2.5 left-2.5 rounded-full bg-ui-fg/85 px-2 py-1 text-[0.68rem] font-medium text-white">
+            Demonstração
+          </span>
+        )}
+      </div>
       <div
         className={
           'grid min-w-0 grid-rows-[1fr_auto] gap-2 ' +
@@ -57,19 +58,19 @@ export function CatalogCard({
       >
         <div>
           {space.category && (
-            <p className="mb-1 text-xs font-semibold text-ui-primary">
+            <p className="mb-1.5 text-xs font-semibold text-ui-primary">
               {space.category}
             </p>
           )}
-          <h2 className="text-lg leading-tight font-bold break-words">
+          <Heading className="text-lg leading-tight font-bold tracking-tight break-words">
             <Link
               href={detailUrl(space.slug, filters)}
               prefetch={false}
-              className="ui-focus rounded-sm hover:underline"
+              className="ui-focus rounded-sm after:absolute after:inset-0 after:content-[''] group-hover:underline"
             >
               {space.name}
             </Link>
-          </h2>
+          </Heading>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ui-muted sm:text-sm">
             <span className="inline-flex min-w-0 items-center gap-1.5">
               <MapPin className="size-3.5 shrink-0" aria-hidden="true" />{' '}
@@ -88,19 +89,17 @@ export function CatalogCard({
             </strong>{' '}
             <span className="text-xs text-ui-muted">/ diária</span>
           </p>
-          <Link
-            href={detailUrl(space.slug, filters)}
-            prefetch={false}
-            aria-label={'Ver detalhes de ' + space.name}
-            className="ui-focus grid size-ui-target place-items-center rounded-full bg-ui-subtle text-ui-primary hover:bg-ui-selected"
+          <span
+            aria-hidden="true"
+            className="grid size-9 place-items-center rounded-full bg-ui-subtle text-ui-primary group-hover:bg-ui-selected"
           >
             <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+          </span>
           {onLocate && (
             <Button
               variant="outline"
               size="sm"
-              className="w-full"
+              className="relative z-10 w-full"
               onClick={onLocate}
               aria-pressed={Boolean(selected)}
               aria-label={'Localizar ' + space.name + ' no mapa'}

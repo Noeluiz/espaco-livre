@@ -9,6 +9,8 @@ import {
   isNotNull,
   like,
   lte,
+  ne,
+  notInArray,
   or,
   sql,
   type SQLWrapper,
@@ -33,6 +35,7 @@ import {
 } from './filters';
 
 const published = eq(spaces.isActive, true);
+const mapLimit = 36;
 const snapshot = {
   isolationLevel: 'repeatable read',
   accessMode: 'read only',
@@ -107,7 +110,11 @@ type PhotoRow = {
 };
 function photo(slug: string, row: PhotoRow) {
   return row.reference && row.imageId && canShowSpaceImage(row.reference)
-    ? { url: publicPhotoUrl(slug, row.imageId), alt: row.alt ?? '' }
+    ? {
+        url: publicPhotoUrl(slug, row.imageId),
+        alt: row.alt ?? '',
+        illustrative: row.reference.startsWith('demo:'),
+      }
     : null;
 }
 
@@ -157,7 +164,38 @@ export async function browseCatalog(db: Database, filters: CatalogFilters) {
       .orderBy(order, asc(spaces.slug))
       .limit(catalogPageSize)
       .offset((page - 1) * catalogPageSize);
-    return { rows: rows.map(summarize), total, totalPages, page };
+    const cards = rows.map(summarize);
+    const pagePins =
+      filters.view === 'mapa' ? cards.filter(({ point }) => point) : [];
+    const extraPins =
+      filters.view === 'mapa'
+        ? await tx
+            .select({ ...summary, ...photoColumns })
+            .from(spaces)
+            .leftJoin(spaceImages, coverJoin)
+            .where(
+              and(
+                where,
+                isNotNull(spaces.publicLatitude),
+                isNotNull(spaces.publicLongitude),
+                notInArray(
+                  spaces.slug,
+                  pagePins.map(({ slug }) => slug),
+                ),
+              ),
+            )
+            .orderBy(order, asc(spaces.slug))
+            .limit(mapLimit - pagePins.length + 1)
+        : [];
+    const mapSpaces = [...pagePins, ...extraPins.map(summarize)];
+    return {
+      rows: cards,
+      total,
+      totalPages,
+      page,
+      mapSpaces: mapSpaces.slice(0, mapLimit),
+      mapLimited: mapSpaces.length > mapLimit,
+    };
   }, snapshot);
 }
 
@@ -174,6 +212,36 @@ export async function featuredSpaces(db: Database) {
     .orderBy(
       desc(isNotNull(spaceImages.id)),
       desc(spaces.createdAt),
+      asc(spaces.slug),
+    )
+    .limit(3);
+  return rows.map(summarize);
+}
+
+export async function similarSpaces(
+  db: Database,
+  space: Pick<PublicCard, 'slug' | 'category' | 'city' | 'state'>,
+) {
+  const category = space.category ? categoryFor(space.category) : undefined;
+  const sameCategory = categoryWhere(category?.id);
+  const sameCity = space.city
+    ? and(
+        eq(folded(spaces.city), fold(space.city)),
+        space.state ? eq(spaces.state, space.state) : undefined,
+      )
+    : undefined;
+  if (!sameCategory && !sameCity) return [];
+  const rows = await db
+    .select({ ...summary, ...photoColumns })
+    .from(spaces)
+    .leftJoin(spaceImages, coverJoin)
+    .where(
+      and(published, ne(spaces.slug, space.slug), or(sameCategory, sameCity)),
+    )
+    .orderBy(
+      ...(sameCategory ? [desc(sql`coalesce(${sameCategory}, false)`)] : []),
+      ...(sameCity ? [desc(sql`coalesce(${sameCity}, false)`)] : []),
+      asc(folded(spaces.name)),
       asc(spaces.slug),
     )
     .limit(3);

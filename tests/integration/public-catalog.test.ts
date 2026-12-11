@@ -9,6 +9,7 @@ import {
   featuredSpaces,
   getPublicSpace,
   publicImageReference,
+  similarSpaces,
 } from '../../src/features/catalog/queries';
 import { imageStorage } from '../../src/features/spaces/storage';
 import { seedDevelopment, seedManagedSpaces } from '../../src/server/db/seed';
@@ -83,6 +84,68 @@ test('combina filtros de pesquisa, categoria, cidade, UF, capacidade, diária e 
     (await browseCatalog(scratch.db, catalogFilters({ q: '%' }))).total,
   ).toBe(0);
   expect((await catalogFacets(scratch.db)).categories).toHaveLength(6);
+});
+
+test('projeta pontos de outras páginas somente na vista de mapa e reaplica os filtros', async () => {
+  const plain = await browseCatalog(scratch.db, catalogFilters({}));
+  expect(plain.mapSpaces).toEqual([]);
+  const first = await browseCatalog(
+    scratch.db,
+    catalogFilters({ vista: 'mapa' }),
+  );
+  const next = await browseCatalog(
+    scratch.db,
+    catalogFilters({ vista: 'mapa', pagina: '2' }),
+  );
+  expect(first.mapSpaces).toHaveLength(9);
+  expect(new Set(first.mapSpaces.map(({ slug }) => slug))).toEqual(
+    new Set(next.mapSpaces.map(({ slug }) => slug)),
+  );
+  expect(first.mapLimited).toBe(false);
+  const filtered = await browseCatalog(
+    scratch.db,
+    catalogFilters({ vista: 'mapa', uf: 'SP', comodidade: 'piscina' }),
+  );
+  expect(filtered.mapSpaces.map(({ slug }) => slug)).toEqual([serra]);
+  expect(JSON.stringify(first.mapSpaces)).not.toMatch(
+    /example\.test|demo:|ownerId|address/,
+  );
+});
+
+test('sugere espaços ativos de categoria ou cidade em comum, excluindo o atual', async () => {
+  const current = await getPublicSpace(scratch.db, 'salao-exemplo-jardim');
+  expect(current).toBeTruthy();
+  const result = await similarSpaces(scratch.db, current!);
+  expect(result.map(({ slug }) => slug)).toEqual([
+    'salao-exemplo-vale',
+    'salao-mirante-do-vale',
+  ]);
+  expect(result.every(({ category }) => category === current?.category)).toBe(
+    true,
+  );
+});
+
+test('limita a consulta de pontos preservando os cards localizáveis da página atual', async () => {
+  await scratch.pool.query(`
+    insert into spaces (owner_id, slug, name, description, capacity, price_cents, public_latitude_tenths, public_longitude_tenths)
+    select (select owner_id from spaces where slug = 'chacara-exemplo-serra'),
+      'limite-mapa-' || n, 'LimiteMapa Registros ' || lpad(n::text, 2, '0'), 'Espaço fictício', 10, 10000, -229, -471
+    from generate_series(1, 45) as n
+  `);
+  try {
+    const result = await browseCatalog(
+      scratch.db,
+      catalogFilters({ q: 'LimiteMapa', pagina: '5', vista: 'mapa' }),
+    );
+    expect(result).toMatchObject({ total: 45, page: 5, mapLimited: true });
+    expect(result.mapSpaces).toHaveLength(36);
+    expect(new Set(result.mapSpaces.map(({ slug }) => slug)).size).toBe(36);
+    expect(result.mapSpaces.slice(0, 9)).toEqual(result.rows);
+  } finally {
+    await scratch.pool.query(
+      "delete from spaces where slug like 'limite-mapa-%'",
+    );
+  }
 });
 
 test('ordena preços nos dois sentidos usando desempate estável', async () => {

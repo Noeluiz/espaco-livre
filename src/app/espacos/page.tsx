@@ -2,8 +2,9 @@ import {
   ChevronLeft,
   ChevronRight,
   LayoutGrid,
-  Map,
+  Map as MapIcon,
   Search,
+  X,
 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
@@ -13,8 +14,11 @@ import { Skeleton, Spinner } from '@/components/ui/loading';
 import {
   catalogFilters,
   catalogQuery,
+  categories,
+  publicPlace,
   type CatalogFilters,
 } from '@/features/catalog/filters';
+import { formatSpacePrice } from '@/features/spaces/schema';
 import { browseCatalog, catalogFacets } from '@/features/catalog/queries';
 import { CatalogForm } from '@/features/catalog/ui/catalog-form';
 import { MapResults } from '@/features/catalog/ui/map-results';
@@ -39,10 +43,22 @@ function CatalogLoading() {
       <div className="flex items-center gap-3 text-ui-muted">
         <Spinner /> Carregando espaços…
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <Skeleton className="h-56 bg-ui-subtle" />
-        <Skeleton className="h-56 bg-ui-subtle" />
-        <Skeleton className="h-56 bg-ui-subtle" />
+      <div
+        aria-hidden="true"
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {['first', 'second', 'third'].map((slot) => (
+          <div
+            key={slot}
+            className="overflow-hidden rounded-ui-panel border border-ui-border bg-ui-surface"
+          >
+            <Skeleton className="aspect-[16/10] rounded-none bg-ui-subtle" />
+            <div className="grid gap-3 p-5">
+              <Skeleton className="h-4 w-2/3 bg-ui-subtle" />
+              <Skeleton className="h-4 w-1/3 bg-ui-subtle" />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -70,36 +86,109 @@ async function Results({ filters }: { filters: CatalogFilters }) {
     );
   }
   const current = { ...filters, page: data.page };
-  const hasFilters =
-    current.term ||
-    current.city ||
-    current.state ||
-    current.category ||
-    current.guests !== undefined ||
-    current.min !== undefined ||
-    current.max !== undefined ||
-    current.amenitySlugs.length > 0 ||
-    current.sort !== 'nome';
+  const amenityNames = new Map(
+    facets.amenities.map(({ slug, name }) => [slug, name]),
+  );
+  const chips: { label: string; remove: Partial<CatalogFilters> }[] = [];
+  if (current.term)
+    chips.push({ label: 'Busca · ' + current.term, remove: { term: '' } });
+  if (current.city || current.state)
+    chips.push({
+      label: publicPlace(current.city || null, current.state ?? null),
+      remove: { city: '', state: undefined },
+    });
+  const category = categories.find(({ id }) => id === current.category);
+  if (category)
+    chips.push({ label: category.label, remove: { category: undefined } });
+  if (current.guests !== undefined)
+    chips.push({
+      label: `${current.guests} pessoas ou mais`,
+      remove: { guests: undefined },
+    });
+  if (current.min !== undefined)
+    chips.push({
+      label: 'A partir de ' + formatSpacePrice(current.min),
+      remove: { min: undefined },
+    });
+  if (current.max !== undefined)
+    chips.push({
+      label: 'Até ' + formatSpacePrice(current.max),
+      remove: { max: undefined },
+    });
+  for (const slug of current.amenitySlugs) {
+    chips.push({
+      label: amenityNames.get(slug) ?? slug,
+      remove: {
+        amenitySlugs: current.amenitySlugs.filter((item) => item !== slug),
+      },
+    });
+  }
+  if (current.sort !== 'nome')
+    chips.push({
+      label: current.sort === 'menor-preco' ? 'Menor preço' : 'Maior preço',
+      remove: { sort: 'nome' },
+    });
   const clear = map ? '/espacos?vista=mapa' : '/espacos';
   return (
     <>
+      {facets.categories.length > 0 && (
+        <nav
+          aria-label="Categorias de espaços"
+          className="mb-4 hidden flex-wrap gap-2 md:flex"
+        >
+          {[
+            { id: undefined, label: 'Todas as categorias' },
+            ...facets.categories,
+          ].map(({ id, label }) => (
+            <SpaceLink
+              key={label}
+              href={href({ ...current, category: id, page: 1 })}
+              kind={current.category === id ? 'primary' : 'outline'}
+              aria-current={current.category === id ? 'true' : undefined}
+              className="rounded-full px-4"
+            >
+              {label}
+            </SpaceLink>
+          ))}
+        </nav>
+      )}
       <CatalogForm
         key={'filters' + catalogQuery(current)}
         facets={facets}
         filters={current}
       />
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      {chips.length > 0 && (
+        <div
+          aria-label="Filtros ativos"
+          role="group"
+          className="mb-5 flex flex-wrap items-center gap-2"
+        >
+          {chips.map(({ label, remove }, index) => (
+            <SpaceLink
+              key={index}
+              href={href({ ...current, ...remove, page: 1 })}
+              kind="text"
+              aria-label={'Remover filtro ' + label}
+              className="max-w-full rounded-full border-ui-border bg-ui-subtle text-left"
+            >
+              <span className="min-w-0 wrap-anywhere">{label}</span>
+              <X aria-hidden="true" className="size-3.5 shrink-0" />
+            </SpaceLink>
+          ))}
+          {data.total > 0 && (
+            <SpaceLink href={clear} kind="text">
+              Limpar filtros
+            </SpaceLink>
+          )}
+        </div>
+      )}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-t border-ui-border pt-4">
+        <div>
           <p role="status" className="font-semibold">
             {data.total === 1
               ? '1 espaço encontrado'
               : data.total + ' espaços encontrados'}
           </p>
-          {data.total > 0 && hasFilters && (
-            <SpaceLink href={clear} kind="text">
-              Limpar filtros
-            </SpaceLink>
-          )}
         </div>
         <nav
           aria-label="Visualização de espaços"
@@ -119,7 +208,7 @@ async function Results({ filters }: { filters: CatalogFilters }) {
             kind={map ? 'primary' : 'text'}
             aria-current={map ? 'page' : undefined}
           >
-            <Map className="size-4" aria-hidden="true" /> Mapa
+            <MapIcon className="size-4" aria-hidden="true" /> Mapa
           </SpaceLink>
         </nav>
       </div>
@@ -139,6 +228,8 @@ async function Results({ filters }: { filters: CatalogFilters }) {
         <MapResults
           key={'map' + catalogQuery(current)}
           spaces={data.rows}
+          mapSpaces={data.mapSpaces}
+          limited={data.mapLimited}
           filters={current}
         />
       ) : (
@@ -183,7 +274,7 @@ export default async function CatalogPage({
   const filters = catalogFilters(await searchParams);
   return (
     <main id="conteudo">
-      <Container className="min-h-[67vh] max-w-[90rem] pt-8 pb-14 sm:pt-11">
+      <Container className="min-h-[67vh] max-w-[90rem] pt-7 pb-14 sm:pt-10">
         <header className="mb-6">
           <h1 className="text-[clamp(2rem,4.7vw,3.15rem)] leading-[1.04] font-bold tracking-[-0.045em]">
             Explore espaços

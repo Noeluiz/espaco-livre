@@ -35,10 +35,12 @@
 }
 
 .catalog-pin-button {
+  display: inline-grid;
+  place-items: center;
   pointer-events: auto;
   width: max-content;
   min-width: 54px;
-  min-height: 34px;
+  min-height: 37px;
   padding: 4px 9px;
   border: 1px solid #a0b6a9;
   border-radius: 999px;
@@ -46,10 +48,13 @@
   color: var(--ds-primary);
   box-shadow: 0 2px 8px #17362b25;
   font: 700 12px var(--ds-font);
+}
+
+button.catalog-pin-button {
   cursor: pointer;
 }
 
-.catalog-pin-button:hover,
+button.catalog-pin-button:hover,
 .catalog-pin-button[aria-pressed='true'] {
   color: white;
   background: var(--ds-primary);
@@ -71,12 +76,14 @@
 }
 
 .catalog-map-city,
-.catalog-map-city-dot {
+.catalog-map-city-dot,
+.catalog-map-roads {
   display: none;
 }
 
 .catalog-map-show-cities .catalog-map-city,
-.catalog-map-show-cities .catalog-map-city-dot {
+.catalog-map-show-cities .catalog-map-city-dot,
+.catalog-map-show-cities .catalog-map-roads {
   display: block;
 }
 

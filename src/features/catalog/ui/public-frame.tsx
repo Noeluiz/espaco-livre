@@ -5,7 +5,13 @@ import { Container } from '@/components/ui/layout';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import '@fontsource-variable/inter/wght.css';
 
-export function PublicFrame({ children }: { children: ReactNode }) {
+export function PublicFrame({
+  children,
+  home = false,
+}: {
+  children: ReactNode;
+  home?: boolean;
+}) {
   return (
     <div className="min-h-svh bg-ui-canvas font-ui text-ui-fg">
       <a
@@ -18,6 +24,8 @@ export function PublicFrame({ children }: { children: ReactNode }) {
         <Container className="flex min-h-18 max-w-[90rem] items-center justify-between gap-3">
           <Link
             href="/"
+            aria-label="EspaçoLivre, início"
+            aria-current={home ? 'page' : undefined}
             className="ui-focus flex min-h-ui-target items-center gap-2.5 rounded-ui-control text-[1.1rem] font-extrabold tracking-tight text-ui-primary"
           >
             <span className="grid size-8 place-items-center rounded-[10px] bg-ui-primary text-white">
@@ -43,8 +51,12 @@ export function PublicFrame({ children }: { children: ReactNode }) {
             </Link>
           </nav>
           <div className="hidden md:block">
-            <SpaceLink href="/admin" className="px-4">
-              Área do proprietário{' '}
+            <SpaceLink
+              href="/admin"
+              kind={home ? 'primary' : 'outline'}
+              className="px-4"
+            >
+              {home ? 'Anunciar espaço' : 'Área do proprietário'}{' '}
               <MoveUpRight className="size-3.5" aria-hidden="true" />
             </SpaceLink>
           </div>
@@ -75,7 +87,7 @@ export function PublicFrame({ children }: { children: ReactNode }) {
       </header>
       {children}
       <footer className="border-t border-ui-border bg-ui-surface">
-        <Container className="flex max-w-[90rem] flex-wrap items-center justify-between gap-5 py-8">
+        <Container className="flex max-w-[90rem] flex-wrap items-start justify-between gap-5 py-8">
           <div>
             <Link
               href="/"
@@ -91,11 +103,20 @@ export function PublicFrame({ children }: { children: ReactNode }) {
             aria-label="Rodapé"
             className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
           >
+            <Link className="ui-focus rounded-sm py-2 hover:underline" href="/">
+              Início
+            </Link>
             <Link
               className="ui-focus rounded-sm py-2 hover:underline"
               href="/espacos"
             >
               Explorar espaços
+            </Link>
+            <Link
+              className="ui-focus rounded-sm py-2 hover:underline"
+              href="/#como-funciona"
+            >
+              Como funciona
             </Link>
             <Link
               className="ui-focus rounded-sm py-2 hover:underline"

@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, Search, SlidersHorizontal } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Input, Label, Select } from '@/components/ui/form';
@@ -40,22 +40,24 @@ export function CatalogForm({
     <form
       action="/espacos"
       aria-label="Filtros do catálogo"
-      className="mb-7 overflow-hidden rounded-ui-panel border border-ui-border bg-ui-surface shadow-ui-panel"
+      className="mb-5 rounded-ui-panel border border-ui-border bg-ui-surface shadow-ui-panel"
     >
       {filters.view === 'mapa' && (
         <input type="hidden" name="vista" value="mapa" />
       )}
-      <div className="grid items-end gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_0.65fr_0.95fr_auto]">
-        <Field id="catalog-term" label="Nome ou localização">
-          <Input
-            id="catalog-term"
-            name="q"
-            type="search"
-            defaultValue={filters.term}
-            placeholder="Ex.: chácara ou Campinas"
-            maxLength={120}
-          />
-        </Field>
+      <div className="grid grid-cols-2 items-end gap-3 p-3 sm:p-4 lg:grid-cols-[1.5fr_1fr_0.75fr_0.95fr_auto]">
+        <div className="col-span-2 lg:col-span-1">
+          <Field id="catalog-term" label="Nome ou localização">
+            <Input
+              id="catalog-term"
+              name="q"
+              type="search"
+              defaultValue={filters.term}
+              placeholder="Ex.: chácara ou Campinas"
+              maxLength={120}
+            />
+          </Field>
+        </div>
         <Field id="catalog-type" label="Categoria">
           <Select
             id="catalog-type"
@@ -88,7 +90,12 @@ export function CatalogForm({
             <option value="maior-preco">Maior preço</option>
           </Select>
         </Field>
-        <Button type="submit" leadingIcon={<Search />}>
+        <Button
+          type="submit"
+          size="sm"
+          leadingIcon={<Search />}
+          className="min-h-12"
+        >
           Aplicar filtros
         </Button>
       </div>
@@ -99,18 +106,10 @@ export function CatalogForm({
         <summary className="ui-focus flex min-h-ui-target cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-sm font-semibold text-ui-primary [&::-webkit-details-marker]:hidden">
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Mais
           filtros
-          <span
-            className="ml-auto text-base group-open:hidden"
+          <ChevronDown
+            className="ml-auto size-4 motion-safe:transition-transform group-open:rotate-180"
             aria-hidden="true"
-          >
-            +
-          </span>
-          <span
-            className="ml-auto hidden text-base group-open:inline"
-            aria-hidden="true"
-          >
-            −
-          </span>
+          />
         </summary>
         <div className="grid gap-4 border-t border-ui-border p-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.5fr_0.75fr_1fr_1fr]">

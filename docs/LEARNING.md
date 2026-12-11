@@ -213,3 +213,19 @@ Um endpoint público ainda tem regras de autorização. O Route Handler consulta
 6. Abra a galeria com o teclado, troque a foto e pressione Escape. Observe onde o foco retorna. Compare os metadados do catálogo e de um detalhe nas ferramentas do navegador.
 
 [Arquitetura e operação do catálogo](PUBLIC_CATALOG.md)
+
+## Etapa 6.1 · Experiência pública
+
+### CSS Grid e posicionamento fixo durante a rolagem
+
+No hero, `grid-template-columns` organiza texto e foto acima do breakpoint médio. A galeria define a proporção da foto principal e usa as linhas e colunas remanescentes para fotos secundárias. `minmax(0, …)` permite encolher as colunas e acomodar o conteúdo na largura disponível. No mapa, `position: sticky` prende a coluna ao topo visível enquanto os cards rolam. O limite do grid continua determinando quando a coluna pode sair de cena. A altura baseada em `dvh` acompanha o espaço disponível e reserva lugar para a atribuição e o seletor.
+
+### Imagens responsivas e desempenho
+
+`sizes` informa ao navegador a largura prevista da foto estática do hero em cada tela. Ele pode então escolher um arquivo menor entre as variantes do Next.js. `aspect-ratio` reserva espaço antes do carregamento. O hero é prioritário, e a maior parte dos cards e miniaturas carrega conforme entra na área de interesse. A mídia dos espaços passa pelo endpoint com verificação de publicação e sem cache compartilhado. O diálogo amplia uma foto por vez e preserva o enquadramento inteiro com `object-fit: contain`.
+
+### Leaflet, cartografia e acessibilidade
+
+O Leaflet converte latitude e longitude em posições na tela. Os rótulos de preço próximos podem ganhar pequenos deslocamentos em pixels com traços de referência, preservando a posição geográfica aproximada de origem. A base e as rodovias principais são GeoJSON locais. A leitura dos pontos usa os mesmos filtros da lista, fecha o limite em 36 e conserva os pontos da página atual. O slug selecionado liga marcador, card, seletor nativo e prévia. Os estados ativos dos controles usam atributos ARIA e a galeria restaura o foco ao fechar.
+
+Para acompanhar no navegador, mude o tamanho da janela entre desktop, tablet e mobile. Confira a largura da imagem escolhida na aba Rede, percorra os filtros e a galeria com Tab e setas e role os resultados no modo Mapa. Compare a seleção de um ponto de outra página com o card da página atual. [Catálogo público](PUBLIC_CATALOG.md) · [Referência do Leaflet](https://leafletjs.com/reference.html)

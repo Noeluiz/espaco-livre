@@ -22,9 +22,10 @@ import {
   publicPlace,
   publicSlug,
 } from '@/features/catalog/filters';
-import { getPublicSpace } from '@/features/catalog/queries';
+import { getPublicSpace, similarSpaces } from '@/features/catalog/queries';
 import { DetailLocation } from '@/features/catalog/ui/detail-location';
 import { CatalogGallery } from '@/features/catalog/ui/gallery';
+import { CatalogCard } from '@/features/catalog/ui/space-card';
 import { formatSpacePrice } from '@/features/spaces/schema';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { getDatabase } from '@/server/db';
@@ -66,7 +67,9 @@ export default async function DetailPage({
     searchParams,
   ]);
   if (!space) notFound();
-  const back = '/espacos' + catalogQuery(catalogFilters(query));
+  const filters = catalogFilters(query);
+  const suggestions = await similarSpaces(getDatabase(), space);
+  const back = '/espacos' + catalogQuery(filters);
   const locality = publicPlace(space.city, space.state);
   return (
     <main id="conteudo">
@@ -85,7 +88,7 @@ export default async function DetailPage({
               {space.category}
             </p>
           )}
-          <h1 className="text-[clamp(2rem,4.5vw,3.2rem)] leading-[1.04] font-bold tracking-[-0.045em] break-words">
+          <h1 className="text-[clamp(2.2rem,4.7vw,3.6rem)] leading-[1.03] font-bold tracking-[-0.05em] break-words">
             {space.name}
           </h1>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ui-muted">
@@ -166,15 +169,15 @@ export default async function DetailPage({
               }}
             />
           </div>
-          <Card
-            as="article"
-            className="order-first grid gap-3 lg:sticky lg:top-5 lg:order-none lg:row-start-1 lg:col-start-2"
-          >
+          <Card className="order-first grid gap-3 lg:sticky lg:top-5 lg:order-none lg:row-start-1 lg:col-start-2">
             <h2 className="text-sm font-semibold text-ui-muted">
-              Diária do espaço
+              Preço do espaço
             </h2>
-            <p className="text-[1.75rem] leading-tight font-bold tracking-tight text-ui-primary">
-              {formatSpacePrice(space.priceCents)}
+            <p className="flex flex-wrap items-baseline gap-x-2 text-ui-primary">
+              <strong className="text-[clamp(1.65rem,3vw,2.2rem)] leading-tight tracking-tight">
+                {formatSpacePrice(space.priceCents)}
+              </strong>
+              <span className="text-sm text-ui-muted">por diária</span>
             </p>
             <div className="mt-2 grid gap-2 border-t border-ui-border pt-4 text-sm text-ui-muted">
               <p className="flex items-center gap-2">
@@ -188,6 +191,29 @@ export default async function DetailPage({
             </div>
           </Card>
         </div>
+        {suggestions.length > 0 && (
+          <section
+            aria-labelledby="similar-spaces"
+            className="mt-10 border-t border-ui-border pt-7 sm:mt-12 sm:pt-8"
+          >
+            <h2
+              id="similar-spaces"
+              className="mb-5 text-2xl font-bold tracking-tight"
+            >
+              Espaços semelhantes
+            </h2>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {suggestions.map((item) => (
+                <CatalogCard
+                  key={item.slug}
+                  space={item}
+                  filters={filters}
+                  heading="h3"
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </Container>
     </main>
   );
