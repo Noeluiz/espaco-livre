@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   referenceSuffix,
+  reservationIdFromReference,
   reservationReference,
 } from '@/features/bookings/reference';
 import { formatCivilDay, parseCivilDay } from '@/lib/civil-date';
@@ -28,8 +29,20 @@ describe('Apresentação brasileira do dia civil', () => {
 });
 
 it('expõe uma referência de reserva legível e aceita a busca sem distinguir caixa', () => {
-  const code = reservationReference('40000000-0000-4000-8000-1234fabc0123');
-  expect(code).toBe('EL-1234-FABC-0123');
-  expect(referenceSuffix(code.toLowerCase())).toBe('1234fabc0123');
+  const id = '40000000-0000-4000-8000-1234fabc0123';
+  const code = reservationReference(id);
+  expect(code).toMatch(/^EL-(?:[0-9A-Z]{5}-){4}[0-9A-Z]{6}$/u);
+  expect(reservationIdFromReference(code.toLowerCase())).toBe(id);
+  expect(referenceSuffix('el-1234-fabc-0123')).toBe('1234fabc0123');
   expect(referenceSuffix('EL-1234')).toBeNull();
+});
+
+it('distingue reservas com o mesmo sufixo legado e rejeita valores além de 128 bits', () => {
+  const one = '40000000-0000-4000-8000-1234fabc0123';
+  const two = '50000000-0000-4000-8000-1234fabc0123';
+  expect(reservationReference(one)).not.toBe(reservationReference(two));
+  expect(reservationIdFromReference(reservationReference(two))).toBe(two);
+  expect(
+    reservationIdFromReference('EL-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZZ'),
+  ).toBeNull();
 });

@@ -209,7 +209,7 @@ export function DashboardView({
         <FinancialChart series={data.series} />
         <StatusChart statuses={data.current.statuses} />
       </div>
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <Card>
           <h2 className="text-lg font-bold tracking-tight">
             Próximas reservas

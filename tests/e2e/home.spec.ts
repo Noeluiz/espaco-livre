@@ -47,7 +47,8 @@ test('distingue Home do catálogo e retorna pelo logotipo', async ({ page }) => 
     .getByRole('navigation', { name: 'Rodapé' })
     .getByRole('link', { name: 'Explorar espaços' })
     .click();
-  await expect(page).toHaveURL(/\/espacos$/);
+  // O servidor dev pode compilar o catálogo a frio na primeira navegação.
+  await expect(page).toHaveURL(/\/espacos$/, { timeout: 15_000 });
   await expect(
     page.getByRole('heading', { level: 1, name: 'Explore espaços' }),
   ).toBeVisible();

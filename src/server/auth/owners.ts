@@ -2,6 +2,7 @@ import { and, asc, eq, isNull } from 'drizzle-orm';
 import type { Database } from '../db/connection';
 import { reservations, spaces, users } from '../db/schema';
 import type { OwnerAuth } from './engine';
+import { demoAccountBlocked } from './settings';
 
 export async function readOwner(
   db: Database,
@@ -16,7 +17,7 @@ export async function readOwner(
     .from(users)
     .where(and(eq(users.id, session.user.id), isNull(users.archivedAt)))
     .limit(1);
-  return owner ?? null;
+  return owner && !demoAccountBlocked(owner.email) ? owner : null;
 }
 
 export type Owner = NonNullable<Awaited<ReturnType<typeof readOwner>>>;

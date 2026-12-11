@@ -11,6 +11,8 @@ async function main() {
   if (action !== 'migrate' && action !== 'seed') {
     throw new Error('Use db:migrate ou db:seed.');
   }
+  if (process.env.NODE_ENV === 'production')
+    throw new Error('Use o procedimento de migrations de produção.');
 
   const { db, pool } = connectDatabase(
     localDatabaseUrl('DATABASE_URL', process.env.DATABASE_URL),
@@ -43,7 +45,8 @@ main().catch((error: unknown) => {
   const message =
     error instanceof Error &&
     (error.message.startsWith('Defina ') ||
-      error.message.startsWith('DATABASE_URL '))
+      error.message.startsWith('DATABASE_URL ') ||
+      error.message.startsWith('Use o procedimento'))
       ? error.message
       : 'Falha na operação de banco local' +
         (code && /^[A-Z0-9_]+$/u.test(code) ? ' (' + code + ')' : '') +

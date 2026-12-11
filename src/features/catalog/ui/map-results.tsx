@@ -144,6 +144,7 @@ export function MapResults({
               </p>
               <Select
                 ref={markerSelect}
+                id="catalog-map-space"
                 aria-label="Selecionar espaço no mapa"
                 className="w-full sm:max-w-52"
                 value={selected ?? ''}

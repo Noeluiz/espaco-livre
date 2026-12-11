@@ -208,7 +208,8 @@ async function Results({ filters }: { filters: CatalogFilters }) {
               key={space.slug}
               space={space}
               filters={current}
-              eager={index < 3}
+              eager={index === 0}
+              priority={index === 0}
             />
           ))}
         </div>

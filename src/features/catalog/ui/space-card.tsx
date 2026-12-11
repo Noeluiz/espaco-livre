@@ -12,6 +12,7 @@ export function CatalogCard({
   selected,
   onLocate,
   eager = false,
+  priority = false,
   compact = false,
   heading: Heading = 'h2',
 }: {
@@ -20,6 +21,7 @@ export function CatalogCard({
   selected?: boolean;
   onLocate?: () => void;
   eager?: boolean;
+  priority?: boolean;
   compact?: boolean;
   heading?: 'h2' | 'h3';
 }) {
@@ -39,6 +41,8 @@ export function CatalogCard({
         <CatalogPhoto
           picture={space.photo}
           eager={eager}
+          priority={priority}
+          sizes={compact ? '(min-width: 1024px) 152px, 92px' : undefined}
           className={
             (compact ? 'h-full min-h-28 w-full ' : 'aspect-[1.48] ') +
             '[&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-300 group-hover:[&_img]:motion-safe:scale-[1.035]'

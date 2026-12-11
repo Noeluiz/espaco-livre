@@ -15,7 +15,7 @@ export default async function Home() {
   try {
     const db = getDatabase();
     const [facets, spaces] = await Promise.all([
-      catalogFacets(db),
+      catalogFacets(db, false),
       featuredSpaces(db),
     ]);
     return <HomeView facets={facets} spaces={spaces} />;

@@ -2,7 +2,7 @@ import { ownerCredentials } from '../../lib/owner-credentials';
 import type { Database } from '../db/connection';
 import type { OwnerAuth } from './engine';
 import { loginRetryAfter } from './rate-limit';
-import type { AuthSettings } from './settings';
+import { demoAccountBlocked, type AuthSettings } from './settings';
 
 export const privateHeaders = { 'Cache-Control': 'private, no-store' };
 
@@ -85,6 +85,11 @@ export async function handleOwnerAuth(
         },
       );
     }
+    if (demoAccountBlocked(credentials.email))
+      return Response.json(
+        { code: 'invalid_credentials' },
+        { status: 401, headers: privateHeaders },
+      );
   }
 
   const forwarded = new Headers({

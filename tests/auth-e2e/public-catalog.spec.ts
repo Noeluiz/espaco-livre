@@ -219,6 +219,13 @@ test('serve apenas os detalhes e as fotos publicados sem sessão', async ({
   expect(media.status()).toBe(200);
   expect(media.headers()['content-type']).toBe('image/webp');
   expect(media.headers()['cache-control']).toContain('no-store');
+  const preview = await page.request.get(photo + '?w=480');
+  expect(preview.status()).toBe(200);
+  expect(preview.headers()['cache-control']).toContain('no-store');
+  expect((await preview.body()).length).toBeLessThan(
+    (await media.body()).length,
+  );
+  expect((await page.request.get(photo + '?w=9999')).status()).toBe(400);
   expect((await page.request.get('/espacos/area-exemplo-ipe')).status()).toBe(
     404,
   );
@@ -228,7 +235,7 @@ test('serve apenas os detalhes e as fotos publicados sem sessão', async ({
   expect(
     (
       await page.request.get(
-        '/api/catalogo/espacos/area-exemplo-ipe/fotos/50000000-0000-4000-8000-000000000001',
+        '/api/catalogo/espacos/area-exemplo-ipe/fotos/50000000-0000-4000-8000-000000000001?w=480',
       )
     ).status(),
   ).toBe(404);

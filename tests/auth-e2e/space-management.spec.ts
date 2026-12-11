@@ -115,7 +115,7 @@ test('cadastra, edita, ordena fotos, altera comodidades e confirma visibilidade'
   await row.getByRole('link', { name: 'Editar ' + name }).click();
   await expect(
     page.getByRole('heading', { name: 'Editar espaço' }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15_000 });
   await expect(
     page.getByRole('checkbox', { name: 'Cozinha', exact: true }),
   ).toBeChecked();

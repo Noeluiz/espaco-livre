@@ -1,3 +1,4 @@
+import '../../lib/zod';
 import { z } from 'zod';
 
 function coordinate(limit: number, name: string) {

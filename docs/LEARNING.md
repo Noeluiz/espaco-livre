@@ -302,3 +302,24 @@ Compare a escala e a legenda do gráfico com os mesmos dados na tabela. Verifiqu
 4. Entregue a mesma data com teclado numérico, colagem ISO e navegador em inglês. Busque `JavaScript data civil ISO Intl DateTimeFormat pt-BR`.
 5. Alterne o mapa, redimensione a tela e simule um arquivo GeoJSON indisponível. Busque `Leaflet React ResizeObserver invalidateSize cleanup`.
 6. Compare uma captura desktop e outra mobile antes e depois de mudar o gráfico. Busque `Playwright visual regression toHaveScreenshot fixed test data CSS charts`.
+
+## Etapa 10 · Segurança, desempenho e produção
+
+### Segurança em camadas
+
+O OWASP Top 10 ajuda a organizar riscos. A autenticação identifica o proprietário pela sessão, e a autorização exige que cada consulta use sua titularidade. IDOR ocorre quando o servidor aceita um identificador de objeto sem confirmar o acesso. XSS trata da execução de conteúdo no navegador, e CSRF trata do uso de uma sessão por uma origem externa. Observe como validação, consultas parametrizadas, política de scripts com nonce e validação de origem se complementam. O upload confirma assinatura, formato real, quantidade de pixels e recodifica. O limite por proprietário usa um contador atômico em uma janela de tempo. [Revisão de segurança](SECURITY.md)
+
+### PostgreSQL, navegador e performance
+
+Transações mantêm dados e histórico coerentes, e as constraints coordenam gravações concorrentes. Os índices de reservas, ocupações, pagamentos e posições de imagens permitem que o PostgreSQL localize as linhas candidatas com menos trabalho. Use `EXPLAIN (ANALYZE, BUFFERS)` em consultas de leitura e base representativa. Encontre um caso em que o planejador prefira a leitura sequencial.
+
+Server Components fazem consultas e preparam HTML ou dados de navegação. Client Components hidratam interações como filtros, date picker e mapa. Compare o JavaScript transferido, LCP e CLS no laboratório, e interprete TBT como medida de bloqueio em teste sintético. Core Web Vitals de campo exigem amostras de usuários reais. O tamanho de imagem escolhido pelo navegador combina densidade, `sizes` e `srcset`. O cache de transformação é independente da autorização de leitura. [Desempenho](PERFORMANCE.md)
+
+### Exercícios futuros e pesquisas no YouTube
+
+1. Percorra uma rota privada até a condição SQL de titularidade e depois teste com outra conta fictícia. Busque `OWASP Top 10 IDOR autorização por objeto CSRF XSS`.
+2. Compare dois nonces do HTML em um build local HTTPS e revise as origens da política. Busque `CSP nonce Next.js App Router produção segurança uploads`.
+3. Execute os testes de disputa de reservas, exportação e pagamentos. Busque `PostgreSQL isolamento transações GiST EXPLAIN ANALYZE índices rate limiting`.
+4. Compare a mesma página com Lighthouse em desktop e celular. Busque `Lighthouse LCP CLS TBT Core Web Vitals srcset cache`.
+5. Percorra um modal pelo teclado, redimensione o mapa e verifique os eventos do navegador. Busque `Next.js Server Client Components hidratação Playwright acessibilidade regressão`.
+6. Restaure uma cópia fictícia em banco e volume isolados. Busque `PostgreSQL pg_dump pg_restore backups migrations least privilege variáveis de ambiente`.

@@ -43,6 +43,12 @@ export function CatalogGallery({ photos }: { photos: Image[] }) {
           <CatalogPhoto
             picture={photos[0]}
             eager
+            priority
+            sizes={
+              multiple
+                ? '(min-width: 1024px) 62vw, calc(100vw - 32px)'
+                : '(min-width: 1440px) 1360px, calc(100vw - 32px)'
+            }
             className={
               'rounded-ui-panel ' +
               (multiple
@@ -79,6 +85,7 @@ export function CatalogGallery({ photos }: { photos: Image[] }) {
               >
                 <CatalogPhoto
                   picture={photo}
+                  sizes="(min-width: 768px) 35vw, calc(100vw - 32px)"
                   className="aspect-[16/7] rounded-ui-panel group-hover:brightness-95 md:absolute md:inset-0 md:aspect-auto"
                 />
               </button>

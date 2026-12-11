@@ -1,6 +1,6 @@
 # Reservas e disponibilidade
 
-A confirmação pública apresenta um código copiável no formato `EL-XXXX-XXXX-XXXX`, derivado dos 12 últimos dígitos hexadecimais do UUID. **Referência completa** exibe o UUID da solicitação. O código e o UUID funcionam nas buscas administrativas com o escopo de titularidade existente. Se duas reservas tiverem o mesmo código curto, a busca lista ambas e o UUID distingue cada uma. Os calendários exibem o dia selecionado e os limites do período, preservando as regras de fuso do espaço.
+A confirmação pública apresenta um código copiável `EL-` em base 32 que representa todos os 128 bits do UUID. **Referência completa** exibe o UUID. O código atual, o UUID e o código curto emitido na Etapa 9 funcionam nas buscas administrativas com o escopo de titularidade existente. Uma busca pelo código antigo pode retornar mais de uma reserva com o mesmo sufixo. Os calendários exibem o dia selecionado e os limites do período, preservando as regras de fuso do espaço.
 
 Na página de um espaço ativo, o visitante escolhe o primeiro e o último dia, indica os convidados e envia nome, e-mail, telefone, tipo de evento e observações opcionais. Uma única data corresponde a uma diária. A confirmação informa o valor calculado pelo servidor. A solicitação nasce pendente, e a confirmação depende do proprietário.
 

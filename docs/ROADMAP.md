@@ -38,6 +38,10 @@ Identidade verde com superfícies neutras, tipografia editorial no catálogo e n
 
 A proteção contra abuso conserva os limites locais existentes. A resistência a abuso distribuído segue como pendência técnica.
 
+## Etapa 10 · Segurança, desempenho e qualidade final
+
+CSP e cabeçalhos de produção, limites para operações autenticadas, códigos de reserva sem colisão entre UUIDs, fotografias responsivas e revisão de estabilidade no build de produção. A revisão inclui desempenho, navegação, acessibilidade e tratamento das pendências de publicação. [Segurança](SECURITY.md) · [Desempenho](PERFORMANCE.md) · [Preparação para produção](PRODUCTION_READINESS.md)
+
 ## Etapas seguintes · Proposta para aprovação
 
 | Etapa                 | Escopo planejado                                           |

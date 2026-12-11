@@ -3,6 +3,7 @@ import type { z } from 'zod';
 import { ownerAuthContext } from '@/server/auth';
 import { privateHeaders } from '@/server/auth/http';
 import { readOwner } from '@/server/auth/owners';
+import { ownerRequestRetryAfter } from '@/server/auth/rate-limit';
 import { financeId, listInput, paymentInput, reversalInput } from './contracts';
 import { FinanceIssue, recordPayment, reversePayment } from './ledger';
 import { exportFinance, financeList } from './reports';
@@ -97,6 +98,15 @@ export function ownerFinanceList(request: Request) {
 export function ownerFinanceExport(request: Request) {
   return respond(async () => {
     const { db, ownerId } = await identity(request);
+    const wait = await ownerRequestRetryAfter(db, 'export', ownerId);
+    if (wait !== null)
+      return Response.json(
+        { message: 'Aguarde antes de exportar novamente.' },
+        {
+          status: 429,
+          headers: { ...headers, 'Retry-After': String(wait) },
+        },
+      );
     const csv = await exportFinance(
       db,
       ownerId,

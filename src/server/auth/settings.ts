@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 export function authSettings(env: NodeJS.ProcessEnv = process.env) {
+  if (env.NODE_ENV === 'production' && env.AUTH_DEMO_PASSWORD?.trim())
+    throw new Error('Remova AUTH_DEMO_PASSWORD do ambiente de produção.');
   const secret = z
     .string()
     .regex(/^[A-Za-z0-9_-]{43,}$/u)
@@ -39,3 +41,13 @@ export function authSettings(env: NodeJS.ProcessEnv = process.env) {
 }
 
 export type AuthSettings = ReturnType<typeof authSettings>;
+
+export function demoAccountBlocked(
+  email: string,
+  env: NodeJS.ProcessEnv = process.env,
+) {
+  return (
+    env.NODE_ENV === 'production' &&
+    email.toLowerCase().endsWith('@example.test')
+  );
+}

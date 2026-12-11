@@ -93,6 +93,7 @@ export function GalleryEditor({
         </p>
         <input
           hidden
+          id="managed-space-gallery-picker"
           ref={picker}
           type="file"
           accept={imageMimeTypes.join(',')}
