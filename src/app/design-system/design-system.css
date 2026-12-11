@@ -1,0 +1,41 @@
+@import '@fontsource-variable/inter/wght.css';
+
+.design-hero {
+  isolation: isolate;
+  background: linear-gradient(
+    115deg,
+    var(--ds-primary-active),
+    var(--ds-primary) 65%
+  );
+}
+
+.design-hero-grid {
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, #fff1 1px, transparent 1px),
+    linear-gradient(to bottom, #fff1 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to right, transparent, #000 58%);
+}
+
+.design-hero-orbit {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 20rem;
+  height: 20rem;
+  transform: translate(13%, -50%);
+  border: 1px solid #fff3;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1.2rem #fff1,
+    0 0 0 2.4rem #fff1;
+  pointer-events: none;
+}
+
+.design-nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-border-control) transparent;
+}

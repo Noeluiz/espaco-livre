@@ -8,6 +8,7 @@ Estas diretrizes se aplicam ao repositório inteiro.
 - Preserve alterações existentes que não façam parte da tarefa. Prefira mudanças pequenas que possam ser revisadas e verificadas de forma independente.
 - Consulte as referências e as regras aplicáveis. Registre as lacunas de acesso ou de definição e confirme com o responsável as decisões de produto que alterem o comportamento esperado.
 - Justifique novas dependências e mudanças de arquitetura. Use versões estáveis e compatíveis quando houver necessidade na etapa atual.
+- As operações locais de Git necessárias ao desenvolvimento estão autorizadas, incluindo commits e criação de branches. Integre etapas aprovadas preservando o histórico.
 - Faça alterações externas, como publicação, push, criação de serviços ou edição das referências de projeto, somente com autorização.
 
 ## Código e segurança

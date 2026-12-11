@@ -1,0 +1,101 @@
+@layer base {
+  :root {
+    --ds-primary: #174d3b;
+    --ds-primary-hover: #123f30;
+    --ds-primary-active: #0e3427;
+    --ds-on-primary: #fff;
+    --ds-background: #f5f7f3;
+    --ds-surface: #fff;
+    --ds-surface-subtle: #edf2ed;
+    --ds-hover: #e6eee7;
+    --ds-selected: #dcebe0;
+    --ds-fg: #172e29;
+    --ds-fg-muted: #52665d;
+    --ds-border: #dce5dc;
+    --ds-border-control: #718679;
+    --ds-focus: #236451;
+    --ds-muted-on-primary: #d8eadd;
+    --ds-disabled: #ebf0eb;
+    --ds-disabled-fg: #52665d;
+    --ds-success: #225c3b;
+    --ds-success-surface: #e4f3e8;
+    --ds-warning: #704407;
+    --ds-warning-surface: #fff1d8;
+    --ds-danger: #932f36;
+    --ds-danger-hover: #762128;
+    --ds-danger-surface: #fce8e6;
+    --ds-info: #304f7c;
+    --ds-info-surface: #e9eff9;
+    --ds-overlay: #102b23a6;
+    --ds-font: 'Inter Variable', Inter, system-ui, sans-serif;
+    --ds-text-control: 0.875rem;
+    --ds-text-body: 1rem;
+    --ds-text-heading: 1.7rem;
+    --ds-text-display: 2.25rem;
+    --ds-text-display-md: 3rem;
+    --ds-text-display-lg: 3.75rem;
+    --ds-tracking-heading: -0.045em;
+    --ds-space: 0.25rem;
+    --ds-target-size: 2.75rem;
+    --ds-radius-control: 0.625rem;
+    --ds-radius-panel: 0.875rem;
+    --ds-radius-hero: 1.25rem;
+    --ds-shadow-panel: 0 1px 2px #172e290a;
+    --ds-shadow-overlay: 0 16px 56px #142e2933;
+    --ds-focus-width: 2px;
+    --ds-focus-offset: 3px;
+  }
+}
+
+@theme inline {
+  --color-ui-primary: var(--ds-primary);
+  --color-ui-primary-hover: var(--ds-primary-hover);
+  --color-ui-primary-active: var(--ds-primary-active);
+  --color-ui-on-primary: var(--ds-on-primary);
+  --color-ui-canvas: var(--ds-background);
+  --color-ui-surface: var(--ds-surface);
+  --color-ui-subtle: var(--ds-surface-subtle);
+  --color-ui-hover: var(--ds-hover);
+  --color-ui-selected: var(--ds-selected);
+  --color-ui-fg: var(--ds-fg);
+  --color-ui-muted: var(--ds-fg-muted);
+  --color-ui-border: var(--ds-border);
+  --color-ui-control: var(--ds-border-control);
+  --color-ui-focus: var(--ds-focus);
+  --color-ui-on-primary-muted: var(--ds-muted-on-primary);
+  --color-ui-disabled: var(--ds-disabled);
+  --color-ui-disabled-fg: var(--ds-disabled-fg);
+  --color-ui-success: var(--ds-success);
+  --color-ui-success-bg: var(--ds-success-surface);
+  --color-ui-warning: var(--ds-warning);
+  --color-ui-warning-bg: var(--ds-warning-surface);
+  --color-ui-danger: var(--ds-danger);
+  --color-ui-danger-hover: var(--ds-danger-hover);
+  --color-ui-danger-bg: var(--ds-danger-surface);
+  --color-ui-info: var(--ds-info);
+  --color-ui-info-bg: var(--ds-info-surface);
+  --color-ui-overlay: var(--ds-overlay);
+  --font-ui: var(--ds-font);
+  --text-ui-label: var(--ds-text-control);
+  --text-ui-body: var(--ds-text-body);
+  --text-ui-heading: var(--ds-text-heading);
+  --text-ui-display: var(--ds-text-display);
+  --text-ui-display-md: var(--ds-text-display-md);
+  --text-ui-display-lg: var(--ds-text-display-lg);
+  --tracking-ui-heading: var(--ds-tracking-heading);
+  --spacing-ui-target: var(--ds-target-size);
+  --spacing-ui-gutter: calc(var(--ds-space) * 6);
+  --spacing-ui-section: calc(var(--ds-space) * 12);
+  --radius-ui-control: var(--ds-radius-control);
+  --radius-ui-panel: var(--ds-radius-panel);
+  --radius-ui-hero: var(--ds-radius-hero);
+  --shadow-ui-panel: var(--ds-shadow-panel);
+  --shadow-ui-overlay: var(--ds-shadow-overlay);
+}
+
+@utility ui-focus {
+  &:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+}
