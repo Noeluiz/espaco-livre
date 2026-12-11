@@ -24,12 +24,15 @@ Cadastro e edição de espaços próprios, listagem com busca, filtros e pagina�
 
 Home comercial, catálogo público com busca e filtros, detalhes com galeria e exploração geográfica de pontos aproximados autorizados. [Catálogo público](PUBLIC_CATALOG.md)
 
+## Etapa 7 · Reservas e disponibilidade
+
+Calendário público, envio de solicitação sem conta, lista e detalhes para o proprietário e calendário de ocupação com bloqueios manuais. Confirmações usam as regras de concorrência e histórico do PostgreSQL. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
+
 ## Etapas seguintes · Proposta para aprovação
 
-| Etapa                  | Escopo planejado                                                                                                     |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 7 · Reservas           | Solicitação pública sem conta, análise pelo proprietário, confirmação sem sobreposição e cancelamento com histórico. |
-| Financeiro e dashboard | Registro manual de pagamentos e visão operacional dos espaços e reservas.                                            |
-| Preparação de entrega  | Revisão de acessibilidade, testes e publicação autorizada.                                                           |
+| Etapa                  | Escopo planejado                                                          |
+| ---------------------- | ------------------------------------------------------------------------- |
+| Financeiro e dashboard | Registro manual de pagamentos e visão operacional dos espaços e reservas. |
+| Preparação de entrega  | Revisão de acessibilidade, testes e publicação autorizada.                |
 
 A execução de cada etapa depende de aprovação.

@@ -1,5 +1,7 @@
 # Design system
 
+Os calendários de reserva usam uma grade de sete colunas, botões de dia com rótulos completos e diferenciação adicional de ocupação por traço, texto ou marcadores da legenda. A seleção usa `aria-pressed`. O calendário público aceita setas dentro do mês. Formulários e confirmações reutilizam `Dialog`, com Escape e retorno de foco. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
+
 A Etapa 2 prepara os componentes que poderão ser usados tanto no catálogo público quanto no painel do proprietário. A referência inicial é a página de alta fidelidade, em especial o botão primário e as superfícies do dashboard. As cores e proporções foram adaptadas para a demonstração e continuam abertas a refinamento. Componentes locais no Figma · Dashboard no Figma
 
 ## Executar a demonstração

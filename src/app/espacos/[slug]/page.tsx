@@ -15,7 +15,9 @@ import {
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { Card, Container } from '@/components/ui/layout';
+import { Container } from '@/components/ui/layout';
+import { localToday } from '@/features/bookings/dates';
+import { BookingPanel } from '@/features/bookings/ui/booking-panel';
 import {
   catalogFilters,
   catalogQuery,
@@ -26,7 +28,6 @@ import { getPublicSpace, similarSpaces } from '@/features/catalog/queries';
 import { DetailLocation } from '@/features/catalog/ui/detail-location';
 import { CatalogGallery } from '@/features/catalog/ui/gallery';
 import { CatalogCard } from '@/features/catalog/ui/space-card';
-import { formatSpacePrice } from '@/features/spaces/schema';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { getDatabase } from '@/server/db';
 
@@ -102,7 +103,7 @@ export default async function DetailPage({
           </p>
         </header>
         <CatalogGallery photos={space.photos} />
-        <div className="mt-6 grid items-start gap-5 lg:grid-cols-[1fr_20rem]">
+        <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
           <div className="grid min-w-0 gap-6 rounded-ui-panel border border-ui-border bg-ui-surface p-5 sm:p-7 lg:col-start-1 lg:row-start-1">
             <section aria-labelledby="about-space-title">
               <h2
@@ -169,27 +170,12 @@ export default async function DetailPage({
               }}
             />
           </div>
-          <Card className="order-first grid gap-3 lg:sticky lg:top-5 lg:order-none lg:row-start-1 lg:col-start-2">
-            <h2 className="text-sm font-semibold text-ui-muted">
-              Preço do espaço
-            </h2>
-            <p className="flex flex-wrap items-baseline gap-x-2 text-ui-primary">
-              <strong className="text-[clamp(1.65rem,3vw,2.2rem)] leading-tight tracking-tight">
-                {formatSpacePrice(space.priceCents)}
-              </strong>
-              <span className="text-sm text-ui-muted">por diária</span>
-            </p>
-            <div className="mt-2 grid gap-2 border-t border-ui-border pt-4 text-sm text-ui-muted">
-              <p className="flex items-center gap-2">
-                <UsersRound className="size-4 shrink-0" aria-hidden="true" />{' '}
-                Até {space.capacity} pessoas
-              </p>
-              <p className="flex items-center gap-2">
-                <MapPin className="size-4 shrink-0" aria-hidden="true" />{' '}
-                {locality}
-              </p>
-            </div>
-          </Card>
+          <BookingPanel
+            slug={space.slug}
+            capacity={space.capacity}
+            priceCents={space.priceCents}
+            initialMonth={localToday(space.timeZone).slice(0, 7)}
+          />
         </div>
         {suggestions.length > 0 && (
           <section

@@ -4,9 +4,13 @@ import type { Database } from '../db/connection';
 import { authLoginAttempts } from '../db/schema';
 
 const globalKey = 'global';
-const deadline = sql<Date>`now() + interval '60 seconds'`;
-
-async function consume(db: Database, key: string, limit: number) {
+export async function consumeRequestBucket(
+  db: Database,
+  key: string,
+  limit: number,
+  seconds = 60,
+) {
+  const deadline = sql<Date>`now() + make_interval(secs => ${seconds})`;
   const [bucket] = await db
     .insert(authLoginAttempts)
     .values({ key, count: 1, expiresAt: deadline })
@@ -29,7 +33,7 @@ export async function loginRetryAfter(
   secret: string,
   email: string,
 ) {
-  const global = await consume(db, globalKey, 60);
+  const global = await consumeRequestBucket(db, globalKey, 60);
   if (global.count === 1)
     await db
       .delete(authLoginAttempts)
@@ -43,7 +47,7 @@ export async function loginRetryAfter(
   const key = createHmac('sha256', secret)
     .update('login:' + email)
     .digest('hex');
-  const account = await consume(db, key, 5);
+  const account = await consumeRequestBucket(db, key, 5);
   if (account.count <= 5) return null;
 
   return Math.max(

@@ -229,3 +229,29 @@ No hero, `grid-template-columns` organiza texto e foto acima do breakpoint médi
 O Leaflet converte latitude e longitude em posições na tela. Os rótulos de preço próximos podem ganhar pequenos deslocamentos em pixels com traços de referência, preservando a posição geográfica aproximada de origem. A base e as rodovias principais são GeoJSON locais. A leitura dos pontos usa os mesmos filtros da lista, fecha o limite em 36 e conserva os pontos da página atual. O slug selecionado liga marcador, card, seletor nativo e prévia. Os estados ativos dos controles usam atributos ARIA e a galeria restaura o foco ao fechar.
 
 Para acompanhar no navegador, mude o tamanho da janela entre desktop, tablet e mobile. Confira a largura da imagem escolhida na aba Rede, percorra os filtros e a galeria com Tab e setas e role os resultados no modo Mapa. Compare a seleção de um ponto de outra página com o card da página atual. [Catálogo público](PUBLIC_CATALOG.md) · [Referência do Leaflet](https://leafletjs.com/reference.html)
+
+## Etapa 7 · Reservas e disponibilidade
+
+### Datas civis, fusos e estado do calendário
+
+Uma data civil representa um dia no calendário de um local. Compare `2032-01-01T01:00:00Z` em São Paulo e Tóquio com `localToday`. Em `addDays`, a representação UTC serve à aritmética de dias civis. `localMidnight` faz a conversão definitiva no PostgreSQL com o fuso do espaço. O último dia visível é inclusivo e a persistência usa o começo do dia seguinte como limite exclusivo.
+
+`CalendarGrid` calcula o deslocamento da primeira semana e recebe a função que apresenta cada dia. `BookingPanel` mantém o dia de origem e o fim selecionado, deriva as diárias e volta a consultar o servidor. Os botões permitem navegação por teclado e anunciam as datas selecionadas. O estado do formulário tem uma chave só para o mesmo conteúdo enviado, o que permite tratar reenvios após falha de rede.
+
+### Validação, privacidade e idempotência
+
+O mesmo schema Zod informa erros no formulário e valida o JSON no Route Handler. O servidor consulta novamente o espaço, a capacidade, as ocupações e o preço. Uma chave repetida retorna o recibo original e a chave única do PostgreSQL resolve a disputa entre requisições concorrentes. Na busca administrativa, o nome é enviado no corpo da requisição e as consultas filtram pela titularidade. Compare esse fluxo com o DTO mínimo da disponibilidade. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
+
+### Máquina de estados, transações e concorrência
+
+As transições expressam os caminhos válidos entre pendente, confirmada e estados terminais. Gatilhos aplicam o mesmo contrato no banco, gravam o histórico e sincronizam a ocupação. A exclusão GiST impede sobreposição entre duas reservas ou entre reserva e bloqueio. Os testes abrem conexões independentes, disputam o mesmo espaço e verificam o resultado nas três tabelas. O Playwright valida os contratos pelo navegador em desktop e mobile. [Restrições de intervalo no PostgreSQL](https://www.postgresql.org/docs/18/rangetypes.html)
+
+### Exercícios no EspaçoLivre
+
+1. Selecione o último dia de um mês e o primeiro do seguinte. Compare o resumo de diárias com o início e o fim gravados na base fictícia.
+2. Siga `bookingInput` do formulário ao Route Handler. Localize como o servidor trata um valor enviado pelo visitante e onde consulta o preço verdadeiro.
+3. Rode o teste de confirmação concorrente e identifique em qual operação a restrição GiST arbitra as transações.
+4. Compare o histórico antes e depois da confirmação, do cancelamento e do rollback. Consulte a resposta pública e observe os campos que ela contém.
+5. Percorra os dias e abra o formulário com o teclado. Execute o teste E2E e acompanhe como a asserção verifica a mudança de estado.
+
+Pesquisas sugeridas no YouTube incluem **datas civis e fuso horário com Intl DateTimeFormat**, **calendário acessível em React**, **validação de formulário com Zod**, **máquina de estados de reservas**, **transações concorrentes e exclusion constraint PostgreSQL**, **idempotência em APIs HTTP** e **testes E2E com Playwright e PostgreSQL**.

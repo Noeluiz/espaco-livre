@@ -36,6 +36,7 @@ O valor de `TEST_DATABASE_URL` aponta para o banco de manutenção `postgres` us
 - `drizzle/0002_owner_authentication.sql` acrescenta campos de compatibilidade ao usuário e quatro tabelas para contas, sessões, verificações e limites.
 - `drizzle/0003_space_management.sql` acrescenta categoria, endereço, cidade, UF e regras de utilização a `spaces`, preservando as 13 tabelas. [Gestão de espaços](SPACE_MANAGEMENT.md)
 - `drizzle/0004_public_catalog.sql` acrescenta o par aproximado opcional e índices parciais de espaços ativos. [Catálogo público](PUBLIC_CATALOG.md)
+- `drizzle/0005_booking_requests.sql` acrescenta convidados, tipo de evento, cotação e idempotência à reserva, preservando as linhas existentes. [Reservas](BOOKING_MANAGEMENT.md)
 
 Mantenha os arquivos SQL e o diretório `drizzle/meta` no Git. Registre evoluções em uma nova migration e aplique-a em um banco vazio durante os testes. O fluxo usa geração e aplicação de migrations versionadas.
 
@@ -56,10 +57,10 @@ Se outra transação mantiver uma ocupação conflitante ainda sem commit, o Pos
 | Concluir uma confirmada          | Registra `completed` e mantém o período ocupado no histórico do calendário. |
 | Liberar bloqueio manual          | Preenche `released_at` e preserva a linha com o motivo.                     |
 
-O espaço e o período podem ser editados enquanto a solicitação está pendente. Depois disso, uma eventual remarcação precisa de um fluxo explícito, como cancelar e criar outra solicitação em uma transação. As transições e o resultado de conflitos são decididos pelo banco. Uma futura operação protegida deverá conferir a titularidade e usar uma atualização condicional, por exemplo `WHERE id = $1 AND status = 'pending'`.
+O banco permite modificar espaço e período enquanto a solicitação está pendente. O painel desta etapa opera as transições concedidas ao proprietário e usa bloqueio da linha da reserva durante a atualização. As transições e o resultado de conflitos são decididos pelo banco. Uma eventual remarcação futura precisa de um fluxo explícito, como cancelar e criar outra solicitação.
 
 ## Isolamento e credenciais
 
 O ponto de entrada para futuros Server Components ou Route Handlers fica em `src/server/db/index.ts`, protegido por `server-only`. Os scripts Node usam o driver diretamente com validação do destino local. As URLs ficam em arquivos ignorados pelo Git. Os comandos de seed e de migrations restringem o banco de destino a `espaco_livre`. O seed usa UUIDs reservados e contatos `example.test`.
 
-O PostgreSQL local usa a conta do Compose. A autorização por proprietário fica no servidor. O protocolo público protegido e o processamento de pagamentos pertencem a etapas futuras. [Autenticação](AUTHENTICATION.md)
+O PostgreSQL local usa a conta do Compose. A autorização por proprietário fica no servidor. A solicitação pública usa origem validada, idempotência e limites de envio. [Autenticação](AUTHENTICATION.md) · [Reservas](BOOKING_MANAGEMENT.md)
