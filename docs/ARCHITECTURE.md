@@ -31,6 +31,8 @@ Somente `src/app` contém código da aplicação na fundação. Os outros diret�
 
 ## Fronteiras dos próximos módulos
 
+Os componentes compartilhados da Etapa 2 ficam em `src/components/ui`. A demonstração vive em `src/app/design-system` e usa componentes de cliente para as interações de diálogo, menu e paginação. Os tokens e a verificação de acesso à demonstração estão descritos no [guia do design system](DESIGN_SYSTEM.md).
+
 As páginas e rotas serão pontos de entrada para os fluxos. Cada módulo deverá concentrar sua lógica de negócio e chamar a infraestrutura de persistência pelo lado do servidor. A confirmação de uma reserva terá validação de permissão, transação e proteção contra conflitos no PostgreSQL.
 
 O desenho dos dados, a escolha das restrições no banco e a forma de integração entre módulos serão decididos quando esses fluxos entrarem no escopo. Consulte [as regras de negócio](BUSINESS_RULES.md) antes de modelá-los.

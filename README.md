@@ -4,6 +4,8 @@ O EspaçoLivre é uma plataforma em desenvolvimento para gerir a disponibilidade
 
 A Etapa 1 entrega a estrutura do aplicativo, uma página inicial temporária e os comandos de validação. O escopo do MVP e o estado das etapas estão em [docs/ROADMAP.md](docs/ROADMAP.md).
 
+A Etapa 2 acrescenta uma biblioteca de componentes e uma demonstração em [/design-system](http://localhost:3000/design-system) quando o servidor de desenvolvimento estiver ativo. Consulte o [guia do design system](docs/DESIGN_SYSTEM.md).
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
@@ -33,6 +35,7 @@ O Playwright instala o Chromium no diretório local de dependências e inicia se
 
 - [Projeto e referências](docs/PROJECT.md)
 - [Arquitetura e decisões técnicas](docs/ARCHITECTURE.md)
+- [Design system e catálogo de componentes](docs/DESIGN_SYSTEM.md)
 - [Regras de negócio planejadas](docs/BUSINESS_RULES.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Guia de desenvolvimento](docs/DEVELOPMENT.md)
