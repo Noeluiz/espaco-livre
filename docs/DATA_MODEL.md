@@ -1,0 +1,94 @@
+# Modelo de dados
+
+O banco usa nove tabelas. Os bloqueios manuais e as ocupações derivadas das reservas compartilham `occupancies`. Proprietários são representados em `users`, e os clientes informam seus dados de contato na própria reserva. Planejamento no Miro
+
+```mermaid
+erDiagram
+    USERS ||--o{ SPACES : possui
+    SPACES ||--o{ SPACE_IMAGES : exibe
+    SPACES ||--o{ SPACE_AMENITIES : oferece
+    AMENITIES ||--o{ SPACE_AMENITIES : classifica
+    SPACES ||--o{ RESERVATIONS : recebe
+    SPACES ||--o{ OCCUPANCIES : ocupa
+    RESERVATIONS o|..o| OCCUPANCIES : gera
+    RESERVATIONS ||--|{ RESERVATION_STATUS_HISTORY : registra
+    RESERVATIONS ||--o{ PAYMENTS : recebe
+
+    USERS {
+        uuid id PK
+        text email UK
+        text name
+    }
+    SPACES {
+        uuid id PK
+        uuid owner_id FK
+        text slug UK
+        integer capacity
+        integer price_cents
+        text time_zone
+        boolean is_active
+    }
+    SPACE_IMAGES {
+        uuid id PK
+        uuid space_id FK
+        text url
+        integer position
+    }
+    AMENITIES {
+        uuid id PK
+        text slug UK
+        text name
+    }
+    SPACE_AMENITIES {
+        uuid space_id PK, FK
+        uuid amenity_id PK, FK
+    }
+    RESERVATIONS {
+        uuid id PK
+        uuid space_id FK
+        text customer_email
+        timestamptz starts_at
+        timestamptz ends_at
+        reservation_status status
+        integer price_cents
+    }
+    OCCUPANCIES {
+        uuid id PK
+        uuid space_id FK
+        uuid reservation_id FK, UK "Opcional no bloqueio manual"
+        timestamptz starts_at
+        timestamptz ends_at
+        timestamptz released_at
+    }
+    RESERVATION_STATUS_HISTORY {
+        integer id PK
+        uuid reservation_id FK
+        reservation_status previous_status
+        reservation_status status
+        timestamptz created_at
+    }
+    PAYMENTS {
+        uuid id PK
+        uuid reservation_id FK
+        integer amount_cents
+        payment_method method
+        timestamptz paid_at
+    }
+```
+
+| Tabela                          | Regras principais                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `users`                         | Identidade de proprietário com e-mail único sem distinção de maiúsculas e `archived_at` opcional.                                     |
+| `spaces`                        | Um proprietário, slug exclusivo, capacidade positiva, preço não negativo, fuso de apresentação e indicador de ativo.                  |
+| `space_images`                  | Metadados de imagens. Cada posição é única dentro do espaço, com texto alternativo obrigatório.                                       |
+| `amenities` e `space_amenities` | Catálogo único por slug e associação N:N com chave primária composta.                                                                 |
+| `reservations`                  | Nome e e-mail do cliente, telefone e observações opcionais, espaço, período, preço acordado em centavos e status.                     |
+| `occupancies`                   | Bloqueio manual com motivo ou ocupação vinculada a uma reserva. O vínculo é único e deve corresponder ao espaço e período da reserva. |
+| `reservation_status_history`    | Histórico só de adição. A criação da reserva e cada transição válida acrescentam uma linha.                                           |
+| `payments`                      | Registro manual com valor positivo em centavos, data, método e referência opcional. Uma reserva pode receber vários pagamentos.       |
+
+As tabelas mutáveis têm `created_at` e `updated_at`. Os vínculos de comodidade e o histórico registram somente a criação. Os índices compostos cobrem listas de reservas por espaço, status e início, leitura de ocupações por espaço e início, pagamentos por reserva e data e histórico por reserva e identificador. A exclusão GiST sustenta a garantia de disponibilidade.
+
+Use `spaces.is_active` para desativar um espaço, `users.archived_at` para indicar arquivamento e `occupancies.released_at` para liberar um bloqueio manual. As chaves estrangeiras usam `RESTRICT` para evitar exclusões em cascata de registros relacionados. Uma reserva cancelada conserva sua linha, seu histórico e os registros de pagamentos. [Comportamento das migrations e da concorrência](DATABASE.md)
+
+Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. A persistência do protocolo público de consulta e a política de autenticação ficam para suas etapas. Solicitação · Cadastro · Financeiro · Bloqueio de datas

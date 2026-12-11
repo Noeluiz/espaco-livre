@@ -6,6 +6,8 @@ A Etapa 1 entrega a estrutura do aplicativo, uma página inicial temporária e o
 
 A Etapa 2 acrescenta uma biblioteca de componentes e uma demonstração em [/design-system](http://localhost:3000/design-system) quando o servidor de desenvolvimento estiver ativo. Consulte o [guia do design system](docs/DESIGN_SYSTEM.md).
 
+A Etapa 3 acrescenta PostgreSQL local e persistência com Drizzle, migrations versionadas, seed fictício e testes reais de integridade. [Banco de dados local](docs/DATABASE.md) · [Modelo de dados](docs/DATA_MODEL.md)
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
@@ -15,7 +17,7 @@ npm ci --cache .npm-cache
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A aplicação funciona sem variáveis de ambiente na Etapa 1. O [.env.example](.env.example) indica onde documentar futuras configurações.
+Abra [http://localhost:3000](http://localhost:3000). As páginas atuais continuam disponíveis sem conexão ao banco. As variáveis do PostgreSQL ficam em `.env`, conforme o [.env.example](.env.example).
 
 ## Validar a fundação
 
@@ -31,10 +33,14 @@ npm run build
 
 O Playwright instala o Chromium no diretório local de dependências e inicia seu próprio servidor na porta 3100 para executar os testes. Depois do build, use `npm run start` para iniciar a versão de produção.
 
+Para validar o PostgreSQL, inicie o serviço com `npm run db:up` e execute `npm run test:integration`. A suíte cria e migra seu próprio banco temporário.
+
 ## Documentação
 
 - [Projeto e referências](docs/PROJECT.md)
 - [Arquitetura e decisões técnicas](docs/ARCHITECTURE.md)
+- [Banco de dados local e migrations](docs/DATABASE.md)
+- [Modelo de dados e diagrama](docs/DATA_MODEL.md)
 - [Design system e catálogo de componentes](docs/DESIGN_SYSTEM.md)
 - [Regras de negócio planejadas](docs/BUSINESS_RULES.md)
 - [Roadmap](docs/ROADMAP.md)

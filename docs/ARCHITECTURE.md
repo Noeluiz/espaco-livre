@@ -4,19 +4,21 @@ O EspaçoLivre adota um monólito modular. A aplicação roda como um único pro
 
 ## Estrutura
 
-| Diretório        | Responsabilidade                                                                    |
-| ---------------- | ----------------------------------------------------------------------------------- |
-| `src/app`        | Páginas, layouts e rotas do App Router                                              |
-| `src/components` | Componentes reutilizados por mais de uma área                                       |
-| `src/features`   | Módulos de autenticação, espaços, reservas, disponibilidade, pagamentos e dashboard |
-| `src/lib`        | Configurações e utilitários compartilhados                                          |
-| `src/server`     | Infraestrutura e serviços compartilhados exclusivos do servidor                     |
-| `src/types`      | Tipos usados por mais de um módulo                                                  |
-| `public`         | Recursos estáticos acessíveis pelo navegador                                        |
-| `scripts`        | Comandos locais que exigem configuração multiplataforma                             |
-| `tests/unit`     | Testes isolados com Vitest                                                          |
-| `tests/e2e`      | Testes de navegação com Playwright                                                  |
-| `docs`           | Documentação técnica e de produto                                                   |
+| Diretório           | Responsabilidade                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `src/app`           | Páginas, layouts e rotas do App Router                                              |
+| `src/components`    | Componentes reutilizados por mais de uma área                                       |
+| `src/features`      | Módulos de autenticação, espaços, reservas, disponibilidade, pagamentos e dashboard |
+| `src/lib`           | Configurações e utilitários compartilhados                                          |
+| `src/server`        | Infraestrutura e serviços compartilhados exclusivos do servidor                     |
+| `drizzle`           | Migrations SQL, snapshots e registro de geração                                     |
+| `src/types`         | Tipos usados por mais de um módulo                                                  |
+| `public`            | Recursos estáticos acessíveis pelo navegador                                        |
+| `scripts`           | Comandos locais que exigem configuração multiplataforma                             |
+| `tests/unit`        | Testes isolados com Vitest                                                          |
+| `tests/e2e`         | Testes de navegação com Playwright                                                  |
+| `tests/integration` | Testes de integridade em PostgreSQL temporário                                      |
+| `docs`              | Documentação técnica e de produto                                                   |
 
 Somente `src/app` contém código da aplicação na fundação. Os outros diretórios de código têm marcadores para que o Git registre a estrutura inicial. Em etapas futuras, um componente, tipo ou utilitário começa no módulo que o utiliza. A extração para uma pasta compartilhada faz sentido quando mais de um módulo precisa dele.
 
@@ -29,12 +31,12 @@ Somente `src/app` contém código da aplicação na fundação. Os outros diret�
 - Vitest renderiza a página isoladamente. Playwright verifica a rota em Chromium com configurações desktop e mobile, usando um servidor local separado.
 - O lockfile registra as versões resolvidas para instalações reproduzíveis com `npm ci`.
 
-## Fronteiras dos próximos módulos
+## Interface e persistência
 
 Os componentes compartilhados da Etapa 2 ficam em `src/components/ui`. A demonstração vive em `src/app/design-system` e usa componentes de cliente para as interações de diálogo, menu e paginação. Os tokens e a verificação de acesso à demonstração estão descritos no [guia do design system](DESIGN_SYSTEM.md).
 
-As páginas e rotas serão pontos de entrada para os fluxos. Cada módulo deverá concentrar sua lógica de negócio e chamar a infraestrutura de persistência pelo lado do servidor. A confirmação de uma reserva terá validação de permissão, transação e proteção contra conflitos no PostgreSQL.
+A Etapa 3 adota Drizzle ORM para as tabelas e consultas tipadas, Drizzle Kit para gerar migrations e SQL explícito para a integridade temporal. O acesso da aplicação fica em `src/server/db/index.ts` e a configuração local do PostgreSQL fica no Compose. As páginas atuais são independentes da conexão.
 
-O desenho dos dados, a escolha das restrições no banco e a forma de integração entre módulos serão decididos quando esses fluxos entrarem no escopo. Consulte [as regras de negócio](BUSINESS_RULES.md) antes de modelá-los.
+Os módulos futuros chamarão essa infraestrutura pelo servidor e validarão o vínculo com o proprietário. O banco já garante a atomicidade da transição de status, da ocupação e do histórico e arbitra conflitos por uma constraint GiST. [Banco de dados local](DATABASE.md)
 
-O Miro propõe uma entidade `Occupancy` para representar os períodos ocupados e centralizar a restrição de exclusão GiST por espaço e intervalo. A proposta depende de validar o suporte à extensão `btree_gist` no Neon e de testar confirmações e bloqueios concorrentes. Modelo de dados e integridade no Miro
+A tabela `occupancies` concretiza o modelo proposto no Miro. O Postgres local usa `btree_gist` para combinar o espaço com o período em uma única restrição. O roteiro anterior previa Prisma. A Etapa 3 adota Drizzle conforme o novo escopo, com validação da extensão e da concorrência no ambiente local. Modelo de dados e integridade no Miro

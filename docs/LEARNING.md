@@ -57,6 +57,64 @@ Acessibilidade começa com elementos HTML adequados. Um botão nativo já respon
 3. Na demonstração, use Tab para chegar ao diálogo, Enter para abrir, Shift+Tab para verificar o ciclo de foco e Escape para fechar. Depois, repita a navegação com as setas no menu.
 4. Em `src/app/design-system/examples.tsx`, altere o nome de um espaço fictício. Confira em qual página da tabela ele aparece e compare o resultado com o estado usado por `TableExample`.
 
-## Para preparar as próximas etapas
+## Etapa 3 · SQL e persistência
 
-Estude transações, concorrência e restrições no PostgreSQL. Imagine um proprietário com duas sessões abertas que confirmam solicitações para o mesmo espaço e horário ao mesmo tempo. Também vale praticar modelagem de períodos, validação de entradas e verificação de permissões no servidor.
+### Tabelas, chaves e relacionamentos
+
+Um banco relacional organiza os dados em tabelas associadas por chaves. **SQL** é a linguagem que usamos para ler e alterar esses dados. A chave primária identifica uma linha, como `spaces.id`. A chave estrangeira garante a existência de uma linha associada. Por exemplo, `spaces.owner_id` aponta para `users.id`, de modo que um proprietário pode ter vários espaços. Chamamos esse vínculo de **1:N**.
+
+Um espaço pode ter várias comodidades, e a mesma comodidade pode aparecer em vários espaços. Isso cria uma relação **N:N**. A tabela intermediária `space_amenities` tem duas chaves estrangeiras e usa a combinação delas como chave primária. Assim, o mesmo par não pode ser registrado duas vezes.
+
+### Schema, ORM, migrations e seed
+
+O **schema** descreve a estrutura do banco, incluindo tipos, tabelas, índices e restrições. Em `src/server/db/schema.ts`, os tipos TypeScript do Drizzle representam essa estrutura para o código. O **ORM** traduz as operações do código em SQL parametrizado e permite inferir tipos de entrada e saída. O PostgreSQL continua responsável pelas regras persistentes.
+
+Uma **migration** é uma mudança de schema registrada em ordem. Neste projeto, a primeira cria as tabelas e a segunda instala a regra de sobreposição e os gatilhos. Um **seed** preenche a base com dados úteis para desenvolvimento. O arquivo `src/server/db/seed.ts` usa IDs fixos para que reexecutar o comando preserve registros existentes.
+
+### Índices, restrições e concorrência
+
+Um **índice** é uma estrutura que ajuda o banco a localizar dados. `reservations_space_status_start_idx`, por exemplo, serve às consultas por espaço, estado e data. Uma **constraint** recusa dados que violam uma regra. Exemplos do projeto incluem o check que exige `starts_at < ends_at` e a exclusão que impede ocupações sobrepostas no mesmo espaço.
+
+Uma **transação** reúne mudanças que devem ser efetivadas juntas. Na confirmação, status, ocupação e histórico entram no mesmo commit. Um rollback desfaz os três. Se duas sessões consultarem a agenda antes de confirmar, ambas podem ver o horário livre. Entre a leitura e a gravação, uma delas pode ocupar o horário. Isso é uma **condição de corrida**. O teste de integração demonstra que a transação seguinte aguarda a primeira e recebe um conflito caso o período deixe de estar disponível.
+
+A **validação da aplicação** produz mensagens de entrada úteis e, em um fluxo protegido, verifica quem tem permissão. A **integridade do banco** aplica as regras aos dados, inclusive quando usuários ou processos concorrentes chegam por caminhos diferentes. Neste projeto, a operação futura vai tratar o conflito retornado pelo PostgreSQL e apresentar uma mensagem compreensível.
+
+### Consultas de estudo
+
+Depois de iniciar e popular o banco de desenvolvimento, abra `npm run db:psql`. A primeira consulta reúne espaços e proprietários. A segunda conta solicitações por estado e a terceira apresenta a agenda no fuso local.
+
+```sql
+SELECT s.name AS espaco, u.name AS proprietario, s.price_cents
+FROM spaces AS s
+JOIN users AS u ON u.id = s.owner_id
+ORDER BY s.name;
+
+SELECT status, count(*) AS total
+FROM reservations
+GROUP BY status
+ORDER BY status;
+
+SELECT s.name, o.starts_at AT TIME ZONE 'America/Sao_Paulo' AS inicio_local,
+       o.ends_at AT TIME ZONE 'America/Sao_Paulo' AS fim_local,
+       CASE WHEN o.reservation_id IS NULL THEN 'bloqueio' ELSE 'reserva' END AS origem
+FROM occupancies AS o
+JOIN spaces AS s ON s.id = o.space_id
+WHERE o.released_at IS NULL
+ORDER BY o.starts_at;
+```
+
+Para praticar transações, consulte a ocupação da reserva fictícia de `convidado-b@example.test`, rode a alteração abaixo e consulte a ocupação antes e depois do `ROLLBACK`. A reserva volta ao estado anterior quando a transação é revertida. Faça o exercício no banco local de demonstração.
+
+```sql
+BEGIN;
+UPDATE reservations SET status = 'cancelled'
+WHERE customer_email = 'convidado-b@example.test' AND status = 'confirmed'
+RETURNING id, status;
+SELECT o.reservation_id
+FROM occupancies AS o
+JOIN reservations AS r ON r.id = o.reservation_id
+WHERE r.customer_email = 'convidado-b@example.test';
+ROLLBACK;
+```
+
+Compare esses comandos com `drizzle/0001_reservation_integrity.sql` e com os testes de concorrência. [Guia do banco](DATABASE.md) · [Diagrama do modelo](DATA_MODEL.md)

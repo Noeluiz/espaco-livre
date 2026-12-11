@@ -35,6 +35,8 @@ Execute a instalação do Chromium na primeira execução e após atualizar o Pl
 
 Deixe a porta 3100 disponível para o servidor temporário dos testes de navegação. O Playwright inicia e encerra esse servidor por conta própria. As evidências de falhas ficam em `test-results/`. O `.gitignore` cobre dependências, saídas do Next.js, caches, relatórios e arquivos locais de ambiente.
 
-Use `git status --short --branch` para revisar o estado local antes de registrar alterações. Versione `package-lock.json` junto das mudanças em dependências. Execute `npm run format:check`, lint, tipos, testes e build antes de concluir uma etapa.
+Para trabalhar no banco, use o Docker Desktop e os comandos `npm run db:up`, `npm run db:migrate` e `npm run db:seed`. O comando `npm run test:integration` utiliza o PostgreSQL local e isola os testes em uma base nova. `npm run db:psql` abre o terminal do banco de desenvolvimento. [Guia do banco local](DATABASE.md)
+
+Use `git status --short --branch` para revisar o estado local antes de registrar alterações. Versione `package-lock.json` junto das mudanças em dependências. Execute `npm run format:check`, lint, tipos, testes e build antes de concluir uma etapa. Para mudanças de persistência, execute também a suíte de integração.
 
 O `.gitattributes` mantém arquivos de texto com finais de linha LF em diferentes sistemas, de acordo com a formatação do Prettier.

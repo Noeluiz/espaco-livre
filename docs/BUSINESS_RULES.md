@@ -1,6 +1,6 @@
 # Regras de negócio
 
-Requisitos planejados para o MVP. A Etapa 1 documenta essas regras.
+Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade. A autorização e os fluxos públicos e administrativos ficam para etapas futuras.
 
 ## Acesso e privacidade
 
@@ -15,12 +15,15 @@ Requisitos planejados para o MVP. A Etapa 1 documenta essas regras.
 - Bloqueios manuais impedem reservas no respectivo espaço e período.
 - A confirmação deve validar a disponibilidade no servidor de forma atômica. A proteção deve usar restrições no PostgreSQL para impedir conflitos mesmo sob concorrência. O modelo precisa coordenar reservas confirmadas e bloqueios manuais dentro da mesma garantia de disponibilidade.
 - O cancelamento deve preservar o histórico da reserva e, conforme os critérios de aceite do Miro, liberar o período antes ocupado.
+- Reservas começam pendentes. Uma pendente pode ser confirmada, recusada ou cancelada. Uma confirmada pode ser cancelada ou concluída. A conclusão conserva a ocupação histórica, e a mudança de espaço ou período só é aceita enquanto a solicitação está pendente.
+- Os períodos usam intervalos semiabertos `[início, fim)` com instantes finitos em `timestamptz`. Assim, períodos adjacentes podem coexistir. O fuso inicial de apresentação é `America/Sao_Paulo`.
+- A liberação de um bloqueio manual preenche `released_at`, preservando a linha. O contrato preliminar do Miro usa `DELETE` para liberar bloqueios na futura API. O efeito previsto no banco é essa atualização.
 
 ## Valores e pagamentos
 
 - Valores monetários devem ser armazenados em centavos, como inteiros.
 - Pagamentos serão registrados manualmente no MVP.
 
-## Definições antes de modelar os dados
+## Decisões para futuras etapas
 
-O modelo preliminar do Miro propõe intervalos semiabertos `início, fim)` para permitir que uma reserva comece no instante em que outra termina. Validar o fuso de referência, a precisão dos horários e as políticas de confirmação, bloqueio e cancelamento antes de modelar os dados. [Critérios de aceite · Modelo de dados e integridade
+Intervalos opcionais de preparação, protocolo público de consulta e autorização por proprietário dependem dos fluxos futuros. Critérios de aceite no Miro · [Implementação do banco](DATABASE.md)
