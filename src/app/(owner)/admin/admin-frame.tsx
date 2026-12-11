@@ -1,0 +1,74 @@
+import { Building2, LayoutDashboard } from 'lucide-react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { classes } from '@/components/ui/classes';
+import { Container } from '@/components/ui/layout';
+import { spaceListPath } from '@/features/spaces/schema';
+import { LogoutButton } from './logout-button';
+
+const navigation = [
+  {
+    section: 'overview',
+    href: '/admin',
+    label: 'Visão geral',
+    icon: LayoutDashboard,
+  },
+  {
+    section: 'spaces',
+    href: spaceListPath,
+    label: 'Meus espaços',
+    icon: Building2,
+  },
+] as const;
+
+export function AdminFrame({
+  section,
+  children,
+}: {
+  section: 'overview' | 'spaces';
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <header className="border-b border-ui-border bg-ui-surface">
+        <Container className="flex min-h-17 max-w-[100rem] items-center justify-between gap-3 py-2">
+          <Link
+            href="/"
+            className="ui-focus inline-flex min-h-ui-target items-center gap-2.5 rounded-ui-control font-bold text-ui-primary"
+          >
+            <Building2 aria-hidden="true" className="size-5" />
+            EspaçoLivre
+          </Link>
+          <LogoutButton />
+        </Container>
+      </header>
+      <div className="mx-auto grid min-h-[calc(100svh-4.25rem)] max-w-[100rem] content-start lg:grid-cols-[14rem_minmax(0,1fr)] lg:content-stretch">
+        <aside className="bg-ui-primary px-4 py-3 text-ui-on-primary lg:px-5 lg:py-8">
+          <nav
+            aria-label="Painel do proprietário"
+            className="flex flex-wrap gap-1 lg:grid"
+          >
+            {navigation.map(({ section: item, href, label, icon: Icon }) => (
+              <Link
+                key={item}
+                href={href}
+                aria-current={section === item ? 'page' : undefined}
+                className={classes(
+                  'flex min-h-ui-target items-center gap-2.5 rounded-ui-control px-3 text-sm hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-3',
+                  section === item
+                    ? 'bg-white/12 font-semibold'
+                    : 'text-ui-on-primary-muted',
+                )}
+              >
+                <Icon aria-hidden="true" className="size-4" /> {label}
+              </Link>
+            ))}
+          </nav>
+        </aside>
+        <main className="min-w-0 pb-12">
+          <Container className="pt-7 sm:pt-10">{children}</Container>
+        </main>
+      </div>
+    </>
+  );
+}

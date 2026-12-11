@@ -8,6 +8,12 @@ Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade
 - Clientes podem solicitar reservas sem criar conta no MVP.
 - Dados pessoais dos clientes não podem ficar públicos. Consultas públicas de disponibilidade devem devolver apenas os dados necessários à consulta.
 
+## Gestão e visibilidade de espaços
+
+- O proprietário cadastra e edita apenas espaços da própria conta. Um espaço tem capacidade positiva, diária em centavos e cidade e UF informadas pelo formulário.
+- Um espaço pode ficar inativo durante a preparação do cadastro. A confirmação de ativação permite sua visibilidade quando o catálogo estiver disponível. Desativar preserva as reservas, os pagamentos e os registros de ocupação e histórico.
+- As comodidades são selecionadas de um catálogo compartilhado. A primeira foto na ordem escolhida é usada como capa. [Fluxos da Etapa 5](SPACE_MANAGEMENT.md)
+
 ## Disponibilidade e confirmação
 
 - Uma solicitação pendente não garante disponibilidade nem ocupa o horário como uma reserva confirmada.

@@ -1,7 +1,7 @@
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { localDatabaseUrl } from '../src/server/db/config';
 import { connectDatabase } from '../src/server/db/connection';
-import { seedDevelopment } from '../src/server/db/seed';
+import { seedDevelopment, seedManagedSpaces } from '../src/server/db/seed';
 
 async function main() {
   const action = process.argv[2];
@@ -18,6 +18,7 @@ async function main() {
       console.log('Migrations verificadas no banco local espaco_livre.');
     } else {
       await seedDevelopment(db);
+      await seedManagedSpaces(db);
       console.log('Seed fictício verificado no banco local espaco_livre.');
     }
   } finally {

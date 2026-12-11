@@ -9,11 +9,14 @@ type DialogProps = Pick<
   ComponentProps<typeof Primitive.Root>,
   'open' | 'defaultOpen' | 'onOpenChange'
 > & {
-  trigger: ReactElement;
+  trigger?: ReactElement;
   title: string;
   description: string;
   children?: ReactNode;
   actions?: ReactNode;
+  onCloseAutoFocus?: ComponentProps<
+    typeof Primitive.Content
+  >['onCloseAutoFocus'];
 };
 
 export function Dialog({
@@ -22,14 +25,18 @@ export function Dialog({
   description,
   children,
   actions,
+  onCloseAutoFocus,
   ...props
 }: DialogProps) {
   return (
     <Primitive.Root {...props}>
-      <Primitive.Trigger asChild>{trigger}</Primitive.Trigger>
+      {trigger && <Primitive.Trigger asChild>{trigger}</Primitive.Trigger>}
       <Primitive.Portal>
         <Primitive.Overlay className="fixed inset-0 z-40 bg-ui-overlay" />
-        <Primitive.Content className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-ui-hero border border-ui-border bg-ui-surface p-5 font-ui text-ui-fg shadow-ui-overlay sm:p-ui-gutter">
+        <Primitive.Content
+          onCloseAutoFocus={onCloseAutoFocus}
+          className="fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-ui-hero border border-ui-border bg-ui-surface p-5 font-ui text-ui-fg shadow-ui-overlay sm:p-ui-gutter"
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="pt-1">
               <Primitive.Title className="text-xl font-bold tracking-tight">

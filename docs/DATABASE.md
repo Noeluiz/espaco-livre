@@ -34,6 +34,7 @@ O valor de `TEST_DATABASE_URL` aponta para o banco de manutenção `postgres` us
 - `drizzle/0000_initial_schema.sql` cria tabelas, enums, chaves, índices e checks. O schema TypeScript é a fonte do SQL gerado pelo Drizzle Kit.
 - `drizzle/0001_reservation_integrity.sql` instala `btree_gist`, aplica a exclusão de períodos e define os gatilhos de status, histórico e atualização. O SQL explícito cobre recursos específicos do PostgreSQL.
 - `drizzle/0002_owner_authentication.sql` acrescenta campos de compatibilidade ao usuário e quatro tabelas para contas, sessões, verificações e limites.
+- `drizzle/0003_space_management.sql` acrescenta categoria, endereço, cidade, UF e regras de utilização a `spaces`, preservando as 13 tabelas. [Gestão de espaços](SPACE_MANAGEMENT.md)
 
 Mantenha os arquivos SQL e o diretório `drizzle/meta` no Git. Registre evoluções em uma nova migration e aplique-a em um banco vazio durante os testes. O fluxo usa geração e aplicação de migrations versionadas.
 

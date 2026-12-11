@@ -40,3 +40,5 @@ A Etapa 3 adota Drizzle ORM para as tabelas e consultas tipadas, Drizzle Kit par
 Os módulos chamam essa infraestrutura pelo servidor. A Etapa 4 centraliza a sessão do proprietário e exige o vínculo de titularidade em cada consulta administrativa. O banco garante a atomicidade da transição de status, da ocupação e do histórico e arbitra conflitos por uma constraint GiST. [Banco de dados local](DATABASE.md) · [Autenticação](AUTHENTICATION.md)
 
 A tabela `occupancies` concretiza o modelo proposto no Miro. O Postgres local usa `btree_gist` para combinar o espaço com o período em uma única restrição. O roteiro anterior previa Prisma. A Etapa 3 adota Drizzle conforme o novo escopo, com validação da extensão e da concorrência no ambiente local. Modelo de dados e integridade no Miro
+
+O módulo `src/features/spaces` organiza o contrato Zod, o serviço de persistência, os handlers e o adaptador de imagens. Server Components compõem páginas e consultam o serviço. O formulário de cliente mantém campos e prévias. Operações de escrita e mídia entram pelos Route Handlers e autenticam a conta antes de acessar o recurso protegido. [Gestão de espaços](SPACE_MANAGEMENT.md)
