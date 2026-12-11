@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import type { Database } from './connection';
 import {
   amenities,
@@ -104,7 +104,7 @@ export async function seedDevelopment(db: Database) {
       ])
       .onConflictDoNothing({ target: users.id });
 
-    await tx
+    const insertedSpaces = await tx
       .insert(spaces)
       .values([
         {
@@ -126,27 +126,27 @@ export async function seedDevelopment(db: Database) {
           priceCents: 62_000,
         },
       ])
-      .onConflictDoNothing({ target: spaces.id });
+      .onConflictDoNothing({ target: spaces.id })
+      .returning({ id: spaces.id });
 
-    await tx
-      .insert(spaceImages)
-      .values([
-        {
-          id: '50000000-0000-4000-8000-000000000001',
-          spaceId: spaceIds.serra,
-          url: 'https://example.test/imagens/serra.jpg',
-          altText: 'Área externa fictícia',
-          position: 0,
-        },
-        {
-          id: '50000000-0000-4000-8000-000000000002',
-          spaceId: spaceIds.vale,
-          url: 'https://example.test/imagens/vale.jpg',
-          altText: 'Salão coberto fictício',
-          position: 0,
-        },
-      ])
-      .onConflictDoNothing({ target: spaceImages.id });
+    const insertedSpaceIds = new Set(insertedSpaces.map(({ id }) => id));
+    const images = [
+      {
+        id: '50000000-0000-4000-8000-000000000001',
+        spaceId: spaceIds.serra,
+        url: 'demo:chacara-serra',
+        altText: 'Varanda de madeira e piscina da chácara',
+        position: 0,
+      },
+      {
+        id: '50000000-0000-4000-8000-000000000002',
+        spaceId: spaceIds.vale,
+        url: 'demo:salao-vale',
+        altText: 'Salão com janelas amplas voltadas para o jardim',
+        position: 0,
+      },
+    ].filter(({ spaceId }) => insertedSpaceIds.has(spaceId));
+    if (images.length) await tx.insert(spaceImages).values(images);
 
     await tx
       .insert(amenities)
@@ -165,17 +165,13 @@ export async function seedDevelopment(db: Database) {
       ])
       .onConflictDoNothing({ target: amenities.id });
 
-    await tx
-      .insert(spaceAmenities)
-      .values([
-        { spaceId: spaceIds.serra, amenityId: amenityIds.parking },
-        { spaceId: spaceIds.serra, amenityId: amenityIds.kitchen },
-        { spaceId: spaceIds.vale, amenityId: amenityIds.kitchen },
-        { spaceId: spaceIds.vale, amenityId: amenityIds.accessible },
-      ])
-      .onConflictDoNothing({
-        target: [spaceAmenities.spaceId, spaceAmenities.amenityId],
-      });
+    const links = [
+      { spaceId: spaceIds.serra, amenityId: amenityIds.parking },
+      { spaceId: spaceIds.serra, amenityId: amenityIds.kitchen },
+      { spaceId: spaceIds.vale, amenityId: amenityIds.kitchen },
+      { spaceId: spaceIds.vale, amenityId: amenityIds.accessible },
+    ].filter(({ spaceId }) => insertedSpaceIds.has(spaceId));
+    if (links.length) await tx.insert(spaceAmenities).values(links);
 
     const added = await tx
       .insert(reservations)
@@ -240,5 +236,132 @@ export async function seedDevelopment(db: Database) {
         },
       ])
       .onConflictDoNothing({ target: payments.id });
+  });
+}
+
+const extraAmenities = [
+  {
+    id: '30000000-0000-4000-8000-000000000004',
+    slug: 'piscina',
+    name: 'Piscina',
+  },
+  {
+    id: '30000000-0000-4000-8000-000000000005',
+    slug: 'churrasqueira',
+    name: 'Churrasqueira',
+  },
+  { id: '30000000-0000-4000-8000-000000000006', slug: 'wifi', name: 'Wi-Fi' },
+  {
+    id: '30000000-0000-4000-8000-000000000007',
+    slug: 'banheiros',
+    name: 'Banheiros',
+  },
+  {
+    id: '30000000-0000-4000-8000-000000000008',
+    slug: 'area-coberta',
+    name: 'Área coberta',
+  },
+] as const;
+
+const otherSpaces = [
+  {
+    id: '20000000-0000-4000-8000-000000000003',
+    ownerId: ownerIds.serra,
+    slug: 'salao-exemplo-jardim',
+    name: 'Salão Exemplo Jardim',
+    description:
+      'Salão fictício com janelas voltadas para o jardim e espaço para recepções.',
+    category: 'Salão de festas',
+    city: 'Valinhos',
+    state: 'SP',
+    capacity: 120,
+    priceCents: 94_000,
+    isActive: true,
+    image: 'demo:salao-vale',
+    altText: 'Interior do salão com mesas e luz natural',
+    amenitySlugs: ['wifi', 'banheiros', 'area-coberta'],
+  },
+  {
+    id: '20000000-0000-4000-8000-000000000004',
+    ownerId: ownerIds.serra,
+    slug: 'area-exemplo-ipe',
+    name: 'Área Exemplo Ipê',
+    description:
+      'Área fictícia para encontros ao ar livre, com varanda e gramado.',
+    category: 'Área de lazer',
+    city: 'Itatiba',
+    state: 'SP',
+    capacity: 52,
+    priceCents: 46_500,
+    isActive: false,
+    image: 'demo:chacara-serra',
+    altText: 'Piscina ao lado da varanda coberta',
+    amenitySlugs: ['piscina', 'churrasqueira', 'banheiros'],
+  },
+] as const;
+
+export async function seedManagedSpaces(db: Database) {
+  await db.transaction(async (tx) => {
+    await tx
+      .insert(amenities)
+      .values([...extraAmenities])
+      .onConflictDoNothing();
+    const amenityBySlug = new Map(
+      (
+        await tx
+          .select({ id: amenities.id, slug: amenities.slug })
+          .from(amenities)
+      ).map(({ id, slug }) => [slug, id]),
+    );
+    const legacy = [
+      {
+        id: spaceIds.serra,
+        category: 'Chácara',
+        city: 'Campinas',
+        file: 'serra',
+        demo: 'demo:chacara-serra',
+      },
+      {
+        id: spaceIds.vale,
+        category: 'Salão de festas',
+        city: 'Jundiaí',
+        file: 'vale',
+        demo: 'demo:salao-vale',
+      },
+    ];
+    for (const { id, category, city, file, demo } of legacy) {
+      await tx
+        .update(spaces)
+        .set({ category, city, state: 'SP' })
+        .where(and(eq(spaces.id, id), isNull(spaces.city)));
+      await tx
+        .update(spaceImages)
+        .set({ url: demo })
+        .where(
+          and(
+            eq(spaceImages.spaceId, id),
+            eq(
+              spaceImages.url,
+              'https://example.test/imagens/' + file + '.jpg',
+            ),
+          ),
+        );
+    }
+    for (const { image, altText, amenitySlugs, ...space } of otherSpaces) {
+      const [inserted] = await tx
+        .insert(spaces)
+        .values(space)
+        .onConflictDoNothing()
+        .returning({ id: spaces.id });
+      if (!inserted) continue;
+      await tx
+        .insert(spaceImages)
+        .values({ spaceId: inserted.id, position: 0, url: image, altText });
+      const links = amenitySlugs.flatMap((slug) => {
+        const amenityId = amenityBySlug.get(slug);
+        return amenityId ? [{ spaceId: inserted.id, amenityId }] : [];
+      });
+      if (links.length) await tx.insert(spaceAmenities).values(links);
+    }
   });
 }

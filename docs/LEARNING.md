@@ -147,3 +147,38 @@ O **princípio do menor privilégio** orienta a liberar apenas as operações in
 4. Leia `rate-limit.ts` e localize a decisão de reiniciar a janela. Compare com o teste de tentativas concorrentes para entender por que o incremento é feito no PostgreSQL.
 
 [Fluxo de autenticação](AUTHENTICATION.md) · [Política de segurança](SECURITY.md)
+
+## Etapa 5 · Gestão de espaços
+
+### Do formulário ao banco
+
+**CRUD** reúne as operações de criar, ler, editar e excluir. Em EspaçoLivre, o serviço `saveManagedSpace` cria e edita. A leitura vai de `listManagedSpaces` até `getManagedSpace`. O espaço pode ser desativado para conservar reservas e histórico. A exclusão de uma foto é uma operação separada do ciclo de vida do espaço.
+
+No **formulário controlado** em `space-form.tsx`, o estado do React fornece o `value` e cada `onChange` atualiza o campo correspondente. Observe a função passada a `setValues`: ela lê o estado anterior e cria um objeto novo. O arquivo de uma prévia vive no estado até o envio, e a URL temporária é liberada quando a foto sai da galeria.
+
+O **Server Component** da página usa a sessão e lê o PostgreSQL para montar o conteúdo. O **Client Component** fica responsável pelas interações do formulário. Uma **Server Action** seria uma função executada no servidor, invocada pelo formulário ou por um componente. Esta implementação usa **Route Handlers**, que expõem métodos HTTP explícitos e permitem testar separadamente contratos, códigos e cabeçalhos.
+
+### Validação, mídia e relações
+
+`spaceInput` em `schema.ts` valida o mesmo contrato nos dois ambientes. O tipo de entrada mantém capacidade e preço como texto enquanto a pessoa digita. O tipo de saída usa inteiros e converte a escrita pt-BR em centavos. Erros conhecidos recebem códigos HTTP e mensagens de campo. A UI trata um erro de revisão de forma diferente do sucesso, preservando os valores na tela.
+
+O **upload** combina o JSON e os arquivos com `FormData`. Cada foto nova tem um identificador temporário para associar a prévia à parte binária. A área do servidor valida tamanho, assinatura e conteúdo antes de gerar um WebP. A transação registra a ordem e o texto alternativo, e o adaptador guarda o arquivo.
+
+A relação **muitos para muitos** entre espaços e comodidades usa a tabela `space_amenities`. Ao marcar “Piscina” em dois espaços, ambos referenciam a mesma comodidade. Cada par de UUIDs representa um vínculo independente.
+
+### Consultas e autorização de escrita
+
+O filtro de proprietário faz parte da condição SQL. A busca por nome e o status usam a mesma condição para contar e listar os resultados. O cálculo de deslocamento é `(página - 1) × tamanho`. Ordenar por nome e UUID evita mudanças de posição quando dois espaços têm o mesmo nome. A URL permite recarregar uma busca sem perder filtros.
+
+A interface reúne dados e apresenta respostas. O Route Handler valida sessão, origem e formato. O serviço confirma a titularidade, bloqueia a linha durante a edição e usa uma transação para persistir dados e relações. Um identificador de espaço enviado pelo navegador indica o alvo da operação. A sessão fornece a permissão.
+
+### Exercícios no ambiente local
+
+1. Passe `850,39`, `0` e `850,399` por `priceInReais.safeParse`. Confira o resultado e trace o caminho até `spaces.priceCents`.
+2. Siga uma caixa de comodidade no formulário e encontre o par escrito em `space_amenities`. Remova a associação e confira que a comodidade continua aparecendo no catálogo do formulário.
+3. Monte uma busca ativa e siga `spaceFilters`, `listManagedSpaces` e `spaceListUrl`. Execute o teste da paginação e explique por que o caractere `%` vindo do usuário é escapado.
+4. Abra o mesmo espaço em duas abas e salve uma alteração em cada. Leia o teste de edição concorrente, veja o código `409` e localize a linha que compara as revisões.
+5. Leia o teste de rollback dos metadados. Identifique em que ordem o arquivo, a associação e o commit são gravados. Compare os resultados de leitura com uma operação bem-sucedida.
+6. Rode o teste de isolamento entre as contas fictícias. Acompanhe qual condição protege o `PATCH` e como a consulta de imagem confirma o vínculo entre espaço, foto e proprietário.
+
+[Fluxos de espaços, contratos e armazenamento](SPACE_MANAGEMENT.md)

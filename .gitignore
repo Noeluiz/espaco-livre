@@ -5,6 +5,7 @@
 
 /.next/
 /out/
+/.local/
 /build/
 /coverage/
 /playwright-report/

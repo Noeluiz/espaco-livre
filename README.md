@@ -10,6 +10,8 @@ A Etapa 3 acrescenta PostgreSQL local e persistência com Drizzle, migrations ve
 
 A Etapa 4 acrescenta login e painel inicial do proprietário com sessões persistentes e consultas limitadas à conta. [Autenticação](docs/AUTHENTICATION.md) · [Segurança](docs/SECURITY.md)
 
+A Etapa 5 acrescenta cadastro, consulta e edição de espaços, busca por nome, filtros, visibilidade, galeria de fotos e comodidades. [Gestão de espaços](docs/SPACE_MANAGEMENT.md)
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
@@ -37,7 +39,7 @@ O Playwright instala o Chromium no diretório local de dependências e inicia se
 
 Para validar o PostgreSQL, inicie o serviço com `npm run db:up` e execute `npm run test:integration`. A suíte cria e migra seu próprio banco temporário.
 
-Para testar a navegação do portal, execute também `npm run test:e2e:auth` com o PostgreSQL local em execução.
+Para testar a navegação do portal e a gestão de espaços, execute também `npm run test:e2e:auth` com o PostgreSQL local em execução.
 
 ## Documentação
 
@@ -46,6 +48,7 @@ Para testar a navegação do portal, execute também `npm run test:e2e:auth` com
 - [Banco de dados local e migrations](docs/DATABASE.md)
 - [Modelo de dados e diagrama](docs/DATA_MODEL.md)
 - [Design system e catálogo de componentes](docs/DESIGN_SYSTEM.md)
+- [Gestão de espaços e imagens](docs/SPACE_MANAGEMENT.md)
 - [Regras de negócio planejadas](docs/BUSINESS_RULES.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Guia de desenvolvimento](docs/DEVELOPMENT.md)

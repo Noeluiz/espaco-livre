@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/portal-browser';
 
 const password = process.env.TEST_OWNER_PASSWORD;
 if (!password)

@@ -94,3 +94,5 @@ Use `spaces.is_active` para desativar um espaço, `users.archived_at` para indic
 Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. O protocolo público de consulta fica para a etapa do fluxo de reservas. Solicitação · Cadastro · Financeiro · Bloqueio de datas
 
 A Etapa 4 acrescenta `auth_accounts` e `auth_sessions`, com vínculos de vários registros para um usuário. A tabela `auth_verifications` integra o schema do adaptador. A tabela `auth_login_attempts` mantém os contadores com expiração. [Migration e fluxo de autenticação](AUTHENTICATION.md)
+
+A Etapa 5 acrescenta `category`, `address`, `city`, `state` e `usage_rules` a `spaces`. Os campos são anuláveis para manter registros anteriores válidos. Os uploads usam referências opacas em `space_images.url`. A menor posição representa a capa. [Contrato de espaços e imagens](SPACE_MANAGEMENT.md)

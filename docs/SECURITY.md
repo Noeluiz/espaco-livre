@@ -15,6 +15,10 @@ O banco mantém uma janela fixa de 60 segundos, com cinco tentativas por e-mail 
 
 O limite por e-mail permite que um terceiro atrase temporariamente o login de outra pessoa. O teto global pode afetar usuários legítimos durante picos. Em produção, configure limites adicionais no proxy ou serviço de borda, baseado em dados de origem verificados pelo próprio proxy, com monitoramento e resposta a abuso. Ajuste os limites com base no tráfego real e evite registrar e-mails, tokens ou senhas.
 
+## Gestão de espaços
+
+Os handlers de escrita conferem sessão e origem e limitam a leitura do multipart antes de analisar arquivos. O serviço valida a titularidade e a revisão ao editar, inclusive antes de vincular imagens existentes. O armazenamento usa chaves geradas no servidor. A leitura de fotos exige titularidade e entrega somente WebP recodificado, com cache privado desabilitado. [Upload, recuperação e requisitos de produção](SPACE_MANAGEMENT.md)
+
 ## Requisitos para produção
 
 Use TLS, a origem pública canônica, segredos de alta entropia com rotação planejada e um serviço de segredos. Separe a identidade do processo da aplicação da identidade de migrations. Conceda ao processo de runtime somente as operações e tabelas exigidas pelos fluxos ativos. O usuário do container local é voltado ao desenvolvimento.
