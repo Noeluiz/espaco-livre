@@ -50,7 +50,14 @@ export default async function BookingDetail({
       </SpaceLink>
       <PageHeader
         title="Detalhes da reserva"
-        actions={<BookingBadge status={reservation.status} />}
+        actions={
+          <>
+            <BookingBadge status={reservation.status} />
+            <SpaceLink href={'/admin/financeiro/' + reservation.id}>
+              Financeiro da reserva
+            </SpaceLink>
+          </>
+        }
       />
       <p className="mt-2 text-sm wrap-anywhere text-ui-muted">
         {reservation.id}

@@ -301,6 +301,16 @@ export const payments = pgTable(
     method: paymentMethod('method').notNull(),
     paidAt: instant('paid_at').notNull(),
     reference: text('reference'),
+    notes: text('notes'),
+    recordedBy: uuid('recorded_by').references(() => users.id, {
+      onDelete: 'restrict',
+    }),
+    reversedAt: instant('reversed_at'),
+    reversedBy: uuid('reversed_by').references(() => users.id, {
+      onDelete: 'restrict',
+    }),
+    reversalReason: text('reversal_reason'),
+    reversalKey: uuid('reversal_key').unique(),
     ...timestamps(),
   },
   (table) => [
@@ -309,6 +319,14 @@ export const payments = pgTable(
       table.paidAt,
     ),
     check('payments_amount_positive', sql`${table.amountCents} > 0`),
+    check(
+      'payments_reversal_complete',
+      sql`
+      (${table.reversedAt} is null and ${table.reversedBy} is null and ${table.reversalReason} is null and ${table.reversalKey} is null)
+      or (${table.reversedAt} is not null and ${table.reversedBy} is not null and ${table.reversalReason} is not null and
+          nullif(btrim(${table.reversalReason}), '') is not null and ${table.reversalKey} is not null)
+    `,
+    ),
   ],
 );
 

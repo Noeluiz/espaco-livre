@@ -16,6 +16,8 @@ A Etapa 6 acrescenta a home comercial, o catálogo público com filtros e mapa e
 
 A Etapa 7 acrescenta o calendário com solicitação pública de reserva e a gestão de reservas e bloqueios no painel do proprietário. [Reservas e disponibilidade](docs/BOOKING_MANAGEMENT.md)
 
+A Etapa 8 acrescenta indicadores, gestão de recebimentos e estornos manuais e exportação CSV. [Dashboard e gestão financeira](docs/FINANCIAL_MANAGEMENT.md)
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:

@@ -1,6 +1,7 @@
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { seedPublicCatalog } from '../src/features/catalog/demo-seed';
 import { seedBookingDemo } from '../src/features/bookings/demo-seed';
+import { seedFinanceDemo } from '../src/features/finance/demo-seed';
 import { localDatabaseUrl } from '../src/server/db/config';
 import { connectDatabase } from '../src/server/db/connection';
 import { seedDevelopment, seedManagedSpaces } from '../src/server/db/seed';
@@ -23,6 +24,7 @@ async function main() {
       await seedManagedSpaces(db);
       await seedPublicCatalog(db);
       await seedBookingDemo(db);
+      await seedFinanceDemo(db);
       console.log('Seed fictício verificado no banco local espaco_livre.');
     }
   } finally {

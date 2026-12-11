@@ -37,6 +37,7 @@ O valor de `TEST_DATABASE_URL` aponta para o banco de manutenção `postgres` us
 - `drizzle/0003_space_management.sql` acrescenta categoria, endereço, cidade, UF e regras de utilização a `spaces`, preservando as 13 tabelas. [Gestão de espaços](SPACE_MANAGEMENT.md)
 - `drizzle/0004_public_catalog.sql` acrescenta o par aproximado opcional e índices parciais de espaços ativos. [Catálogo público](PUBLIC_CATALOG.md)
 - `drizzle/0005_booking_requests.sql` acrescenta convidados, tipo de evento, cotação e idempotência à reserva, preservando as linhas existentes. [Reservas](BOOKING_MANAGEMENT.md)
+- `drizzle/0006_finance_ledger.sql` acrescenta informações de auditoria em pagamentos e gatilhos para saldo e estorno. [Financeiro](FINANCIAL_MANAGEMENT.md)
 
 Mantenha os arquivos SQL e o diretório `drizzle/meta` no Git. Registre evoluções em uma nova migration e aplique-a em um banco vazio durante os testes. O fluxo usa geração e aplicação de migrations versionadas.
 

@@ -28,11 +28,23 @@ Home comercial, catálogo público com busca e filtros, detalhes com galeria e e
 
 Calendário público, envio de solicitação sem conta, lista e detalhes para o proprietário e calendário de ocupação com bloqueios manuais. Confirmações usam as regras de concorrência e histórico do PostgreSQL. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
 
+## Etapa 8 · Dashboard e gestão financeira
+
+Indicadores com filtros e comparação temporal, gráficos, saldos, recebimentos manuais, estornos rastreáveis e CSV. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
+
+## Etapa 9 · Revisão planejada
+
+- Tornar as referências públicas de reservas mais amigáveis e acrescentar o botão de cópia.
+- Padronizar campos de data em português do Brasil e melhorar a visualização de períodos no calendário.
+- Elaborar filtros mobile expansíveis, reduzir os títulos administrativos e revisar a orientação após uma solicitação.
+- Revisar o erro de stream observado no servidor de desenvolvimento durante a simulação de falha da cartografia.
+- Investigar a ocorrência intermitente de `_leaflet_pos` registrada no Chromium durante a suíte do catálogo.
+- Reavaliar os limites locais contra abuso e a resistência ao abuso distribuído.
+
 ## Etapas seguintes · Proposta para aprovação
 
-| Etapa                  | Escopo planejado                                                          |
-| ---------------------- | ------------------------------------------------------------------------- |
-| Financeiro e dashboard | Registro manual de pagamentos e visão operacional dos espaços e reservas. |
-| Preparação de entrega  | Revisão de acessibilidade, testes e publicação autorizada.                |
+| Etapa                 | Escopo planejado                                           |
+| --------------------- | ---------------------------------------------------------- |
+| Preparação de entrega | Revisão de acessibilidade, testes e publicação autorizada. |
 
 A execução de cada etapa depende de aprovação.

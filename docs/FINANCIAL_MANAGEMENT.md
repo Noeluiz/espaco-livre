@@ -1,0 +1,34 @@
+# Dashboard e gestão financeira
+
+A Visão geral em `/admin` apresenta os indicadores do proprietário, evolução financeira, distribuição por status, próximas reservas, atividades recentes e atalhos. O Financeiro em `/admin/financeiro` tem as visões **Saldos por reserva** e **Movimentações**. O detalhe reúne valor acordado, recebimentos, saldo e histórico. O proprietário escolhe uma reserva para registrar pagamento manual parcial ou integral e pode estornar o lançamento com motivo. Para corrigir um registro, estorne o original e lance o valor correto quando aplicável.
+
+As telas usam o Design System e as referências existentes do EspaçoLivre. A exibição usa dados do PostgreSQL, e os gráficos em CSS oferecem uma tabela de valores legível por teclado, sem acrescentar uma biblioteca de gráficos. Dashboard no Figma · Financeiro no Figma
+
+## Períodos e indicadores
+
+O fuso do relatório é `America/Sao_Paulo`. O filtro seleciona datas civis inclusivas. A consulta converte o início para meia-noite local e o fim para a meia-noite do dia seguinte. Os atalhos usam o mês e o ano completos ou os últimos 30 e 90 dias incluindo hoje. O personalizado aceita até 366 dias. O período anterior tem o mesmo número de dias e termina na véspera do período selecionado.
+
+| Indicador                          | Cálculo                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Receita recebida                   | Soma dos recebimentos pela data declarada do pagamento, menos os estornos pela data em que foram registrados. Cada evento entra no seu próprio período.                                                                                                                                                               |
+| Receita prevista                   | Soma do preço acordado de reservas confirmadas ou concluídas com início no período. Solicitações pendentes, recusadas e canceladas ficam fora da previsão.                                                                                                                                                            |
+| Pagamentos pendentes               | Soma, para as mesmas reservas da previsão, de `máximo(0, acordado − recebimentos vigentes)`. Considera recebimentos vinculados mesmo que tenham sido registrados fora do período.                                                                                                                                     |
+| Confirmadas e aguardando aprovação | Contagem dos estados atuais `confirmed` e `pending` para reservas com início no período.                                                                                                                                                                                                                              |
+| Espaços ativos                     | Total de espaços atualmente ativos no recorte por proprietário ou espaço. O cadastro não guarda uma série histórica da ativação.                                                                                                                                                                                      |
+| Ocupação                           | Segundos de reservas confirmadas ou concluídas que se sobrepõem ao período, divididos pelos segundos do período multiplicados pelos espaços ativos, descontados os bloqueios manuais vigentes. Usa somente espaços ativos e recorta cada intervalo aos limites do período. Se o denominador for zero, exibe um traço. |
+
+O gráfico usa as mesmas regras de receita e agrega por semana para até 90 dias, ou por mês em períodos maiores. A comparação mostra a diferença absoluta e mede ocupação em pontos percentuais. Próximas reservas incluem pendentes e confirmadas com início futuro no recorte. Atividades usam o horário de registro da alteração de status, do lançamento ou do estorno. Contagens e ocupação históricas são reconstruídas com os estados atuais. Uma alteração posterior pode modificar a leitura de um período anterior.
+
+## Lançamentos, integridade e acesso
+
+A migration `0006_finance_ledger` acrescenta campos anuláveis em `payments` para observações, autor do lançamento e informações do estorno. A estrutura guarda valores inteiros em centavos. O servidor rejeita datas futuras de recebimento e valida preço e saldo dentro de uma transação que bloqueia a reserva. Um gatilho no PostgreSQL revalida o limite mesmo em inserções fora da interface. Uma segunda regra mantém os campos originais e permite registrar o estorno uma única vez. O motivo, o autor e a data ficam no mesmo registro; o relatório exibe o estorno como movimento separado. Cancelamentos preservam todos os lançamentos. [Bloqueios de linha no PostgreSQL](https://www.postgresql.org/docs/18/explicit-locking.html)
+
+A chave de idempotência de um pagamento identifica a própria linha. A de estorno tem unicidade própria. Uma repetição da operação e do conteúdo recupera o resultado, e a reutilização indevida da chave retorna conflito. O saldo é recalculado depois de adquirir o bloqueio da reserva. O preço acordado vem da reserva e permanece independente das movimentações.
+
+O Financeiro exige sessão, confere titularidade nas consultas e valida a origem nas operações POST. As buscas por nome ou referência seguem no corpo da requisição. A visão de saldos filtra pela data do evento. A de movimentações filtra pela data do recebimento ou do estorno. A situação, em aberto, parcial ou quitada, é o saldo atual da reserva. Os dados enviados à lista e ao CSV incluem o nome do cliente, sem contatos.
+
+A exportação usa os filtros aplicados à visão e abrange todas as páginas, até 10.000 linhas. Valores monetários seguem em centavos e o arquivo usa UTF-8 com BOM e separador ponto e vírgula. O gerador delimita e escapa cada campo de texto, neutraliza caracteres de controle e prefixa texto com início de fórmula com um apóstrofo tipográfico visível. [Injeção de fórmulas no CSV e diferenças entre planilhas](https://owasp.org/www-community/attacks/CSV_Injection)
+
+## Revisão local
+
+O seed de desenvolvimento acrescenta somente lançamentos fictícios aos exemplos, com chaves estáveis. O histórico de revisão em `out/finance-review/` usa uma base temporária isolada. A prévia do projeto usa a porta `3003`. A etapa registra recebimentos que ocorreram fora do sistema e depende da conferência manual do proprietário.
