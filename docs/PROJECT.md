@@ -8,7 +8,7 @@ O projeto também faz parte de um portfólio para oportunidades de desenvolvimen
 
 A Etapa 1 oferece uma página temporária e a infraestrutura local de desenvolvimento. Ela usa Next.js com App Router, React, TypeScript estrito e Tailwind CSS. Node.js executa a aplicação e as ferramentas. ESLint, Prettier, Vitest e Playwright apoiam a validação, e Git registra o histórico local.
 
-A Etapa 2 acrescenta tokens de interface, a tipografia Inter, ícones Lucide React e primitivas Radix para os componentes reutilizáveis. O planejamento inclui PostgreSQL com Neon, Prisma ORM, Auth.js, Zod, GitHub, GitHub Actions e Vercel. A adoção de GSAP depende de uma necessidade concreta de animação.
+A Etapa 2 acrescenta tokens de interface, a tipografia Inter, ícones Lucide React e primitivas Radix para os componentes reutilizáveis. A Etapa 3 instala o modelo de persistência no PostgreSQL local, com Drizzle ORM e Drizzle Kit. O planejamento segue com Auth.js, Zod, GitHub, GitHub Actions e Vercel. A adoção de GSAP depende de uma necessidade concreta de animação.
 
 ## Referências
 
