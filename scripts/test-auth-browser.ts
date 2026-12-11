@@ -5,6 +5,7 @@ import { readdir, rmdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { localImageStorage } from '../src/features/spaces/storage';
+import { seedPublicCatalog } from '../src/features/catalog/demo-seed';
 import { provisionDemoOwners } from '../src/server/auth/provision-demo';
 import { seedDevelopment, seedManagedSpaces } from '../src/server/db/seed';
 import { openScratchDatabase } from '../tests/support/postgres';
@@ -18,6 +19,7 @@ async function main() {
     await migrate(scratch.db, { migrationsFolder: './drizzle' });
     await seedDevelopment(scratch.db);
     await seedManagedSpaces(scratch.db);
+    await seedPublicCatalog(scratch.db);
     await provisionDemoOwners(scratch.db, password);
 
     const child = spawn(

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { mapLocationInput } from './map-location';
 
 export const spaceListPath = '/admin/espacos';
 export const spaceWritePath = '/api/owner/spaces';
@@ -111,6 +112,7 @@ export const spaceInput = z.strictObject({
   price: priceInReais,
   usageRules: optional(3000),
   isActive: z.boolean(),
+  mapLocation: mapLocationInput.optional(),
   amenityIds: z
     .array(spaceId)
     .max(50, 'Selecione até 50 comodidades.')

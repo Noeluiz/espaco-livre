@@ -29,6 +29,13 @@
       "when": 1796993577725,
       "tag": "0003_space_management",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796996342061,
+      "tag": "0004_public_catalog",
+      "breakpoints": true
     }
   ]
 }

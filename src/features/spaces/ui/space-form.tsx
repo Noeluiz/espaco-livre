@@ -22,6 +22,7 @@ import { Dialog, DialogClose } from '@/components/ui/dialog';
 import { Alert, Badge } from '@/components/ui/feedback';
 import { Checkbox, Input, Label, Select, Textarea } from '@/components/ui/form';
 import { Card } from '@/components/ui/layout';
+import type { MapLocationDraft } from '../map-location';
 import {
   spaceId,
   spaceInput,
@@ -35,7 +36,10 @@ import {
 import { GalleryEditor, type GalleryImage } from './gallery-editor';
 import { SpaceLink } from './space-links';
 
-type Values = Omit<SpaceDraft, 'images' | 'revision' | 'state'> & {
+type Values = Omit<
+  SpaceDraft,
+  'images' | 'revision' | 'state' | 'mapLocation'
+> & {
   state: string;
 };
 type TextField = Exclude<keyof Values, 'isActive' | 'amenityIds' | 'state'>;
@@ -54,6 +58,7 @@ const empty: Values = {
 };
 
 export type SpaceFormInitial = {
+  mapLocation?: MapLocationDraft;
   id: string;
   revision: string;
   values: Values;
@@ -96,6 +101,9 @@ export function SpaceForm({
 }) {
   const router = useRouter();
   const [values, setValues] = useState(initial?.values ?? empty);
+  const [location, setLocation] = useState<MapLocationDraft>(
+    initial?.mapLocation ?? { enabled: false, latitude: '', longitude: '' },
+  );
   const [images, setImages] = useState(initial?.images ?? []);
   const [problem, setProblem] = useState<{
     message: string;
@@ -115,6 +123,7 @@ export function SpaceForm({
   function draft() {
     return {
       ...values,
+      mapLocation: location,
       revision: initial?.revision ?? null,
       images: images.map(({ file, id, altText }) => ({
         kind: file ? 'upload' : 'stored',
@@ -267,7 +276,7 @@ export function SpaceForm({
             <Card>
               <FormHeading
                 icon={<Info />}
-                description="Identificação, diária e capacidade do local."
+                description="Identificação, diária e capacidade do local para o catálogo."
               >
                 Informações do espaço
               </FormHeading>
@@ -349,6 +358,87 @@ export function SpaceForm({
             </Card>
             <Card>
               <FormHeading
+                icon={<MapPin />}
+                description="A cidade e a UF aparecem no catálogo. O endereço cadastrado fica restrito ao painel."
+              >
+                Localização no mapa
+              </FormHeading>
+              <Label className="mt-4 flex min-h-ui-target cursor-pointer items-center gap-3">
+                <Checkbox
+                  checked={location.enabled}
+                  onChange={(event) =>
+                    setLocation({ ...location, enabled: event.target.checked })
+                  }
+                />
+                Mostrar área aproximada no mapa público
+              </Label>
+              {location.enabled && (
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <p
+                    id="approximate-point-help"
+                    className="text-sm text-ui-muted sm:col-span-2"
+                  >
+                    Use uma referência da região. O servidor arredonda os dois
+                    valores para uma grade de 0,1°.
+                  </p>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="space-latitude">Latitude aproximada</Label>
+                    <Input
+                      id="space-latitude"
+                      value={location.latitude}
+                      onChange={(event) =>
+                        setLocation({
+                          ...location,
+                          latitude: event.target.value,
+                        })
+                      }
+                      inputMode="decimal"
+                      maxLength={16}
+                      placeholder="Ex.: -22,9"
+                      required
+                      aria-invalid={
+                        Boolean(problem?.fields?.mapLocation) || undefined
+                      }
+                      aria-describedby={
+                        problem?.fields?.mapLocation
+                          ? 'approximate-point-help error-mapLocation'
+                          : 'approximate-point-help'
+                      }
+                    />
+                  </div>
+                  <div className="grid gap-1.5">
+                    <Label htmlFor="space-longitude">
+                      Longitude aproximada
+                    </Label>
+                    <Input
+                      id="space-longitude"
+                      value={location.longitude}
+                      onChange={(event) =>
+                        setLocation({
+                          ...location,
+                          longitude: event.target.value,
+                        })
+                      }
+                      inputMode="decimal"
+                      maxLength={16}
+                      placeholder="Ex.: -47,1"
+                      required
+                      aria-invalid={
+                        Boolean(problem?.fields?.mapLocation) || undefined
+                      }
+                      aria-describedby={
+                        problem?.fields?.mapLocation
+                          ? 'approximate-point-help error-mapLocation'
+                          : 'approximate-point-help'
+                      }
+                    />
+                  </div>
+                  <div className="sm:col-span-2">{errors('mapLocation')}</div>
+                </div>
+              )}
+            </Card>
+            <Card>
+              <FormHeading
                 icon={<Images />}
                 description="A primeira foto será a capa. Reordene as imagens antes de salvar."
               >
@@ -391,7 +481,8 @@ export function SpaceForm({
                 Espaço ativo
               </Label>
               <p className="text-sm leading-5 text-ui-muted">
-                Desativar preserva os dados e as reservas existentes.
+                Espaços ativos aparecem no catálogo. Desativar preserva os dados
+                e as reservas existentes.
               </p>
             </Card>
             <Card>
@@ -467,8 +558,8 @@ export function SpaceForm({
         }
         description={
           values.isActive
-            ? 'O espaço ficará marcado como elegível para visibilidade pública.'
-            : 'O espaço ficará inativo. As reservas e o histórico serão preservados.'
+            ? 'O catálogo mostrará os dados do espaço, as fotos e o ponto aproximado que você autorizar. O endereço cadastrado continua privado.'
+            : 'O espaço e suas fotos sairão do catálogo. As reservas e o histórico serão preservados.'
         }
         actions={
           <>

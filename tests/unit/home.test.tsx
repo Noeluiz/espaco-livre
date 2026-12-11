@@ -1,12 +1,15 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import Home from '../../src/app/page';
+import { HomeView } from '../../src/features/catalog/ui/home-view';
 
 describe('Página inicial', () => {
-  it('apresenta a marca no título principal e informa o estado do projeto', () => {
-    const html = renderToStaticMarkup(<Home />);
+  it('apresenta a marca, uma proposta para eventos e a busca pública', () => {
+    const html = renderToStaticMarkup(<HomeView facets={null} spaces={[]} />);
 
-    expect(html).toMatch(/<h1\b[^>]*>EspaçoLivre<\/h1>/u);
-    expect(html).toContain('Projeto em desenvolvimento');
+    expect(html).toMatch(
+      /<h1\b[^>]*>Grandes momentos começam no lugar certo\.<\/h1>/u,
+    );
+    expect(html).toContain('EspaçoLivre');
+    expect(html).toContain('action="/espacos"');
   });
 });

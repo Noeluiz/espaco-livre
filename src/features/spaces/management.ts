@@ -95,6 +95,8 @@ export function getManagedSpace(db: Database, owner: Owner, id: string) {
         city: spaces.city,
         state: spaces.state,
         usageRules: spaces.usageRules,
+        publicLatitude: spaces.publicLatitude,
+        publicLongitude: spaces.publicLongitude,
         capacity: spaces.capacity,
         priceCents: spaces.priceCents,
         isActive: spaces.isActive,
@@ -258,6 +260,7 @@ export async function saveManagedSpace(
         priceCents,
         usageRules: usageRules || null,
         isActive,
+        ...input.mapLocation,
       };
       if (id) {
         await tx.update(spaces).set(values).where(ownerSpace(owner, id));

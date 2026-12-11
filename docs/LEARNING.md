@@ -182,3 +182,50 @@ A interface reúne dados e apresenta respostas. O Route Handler valida sessão, 
 6. Rode o teste de isolamento entre as contas fictícias. Acompanhe qual condição protege o `PATCH` e como a consulta de imagem confirma o vínculo entre espaço, foto e proprietário.
 
 [Fluxos de espaços, contratos e armazenamento](SPACE_MANAGEMENT.md)
+
+## Etapa 6 · Catálogo público e mapa
+
+### URL, consulta e paginação
+
+`catalogFilters` transforma o texto da URL em um objeto tipado. `catalogQuery` faz o caminho de volta com `URLSearchParams`, inclusive quando existem várias ocorrências de `comodidade`. Guardar a seleção na URL permite recarregar, compartilhar e voltar de um detalhe sem perder o contexto.
+
+Em `browseCatalog`, cada filtro opcional acrescenta uma condição tipada à consulta SQL. A função sempre inclui a condição de espaço ativo. O nome e a localização usam texto normalizado de busca. A combinação de comodidades exige todos os vínculos solicitados. A contagem e a página usam a mesma transação de leitura. O navegador recebe somente os itens da página e os valores públicos usados pelo formulário.
+
+### Coordenadas e estado sincronizado
+
+Latitude e longitude descrevem posições geográficas. O formulário valida os dois campos e conserva décimos de grau. A interface deixa o proprietário autorizar o ponto aproximado separadamente da ativação do espaço. O mapa apresenta a região sobre os polígonos do Natural Earth. Um espaço sem coordenadas continua na lista.
+
+O catálogo e os detalhes consultam o banco em Server Components. O Leaflet depende do DOM e é carregado no cliente conforme a visualização. Em `MapResults`, o slug selecionado é o estado compartilhado entre marcador, card e prévia. Clicar num marcador ou no botão do card atualiza o mesmo valor.
+
+### SEO, imagens e acessibilidade
+
+Os metadados de detalhes usam o título e a descrição do espaço ativo. Em desenvolvimento, `noindex` mantém a intenção de revisão local. A imagem do hero é uma apresentação do produto. As fotos do catálogo usam URLs próprias e dimensões reservadas para manter o layout estável, e o navegador só carrega as imagens mais abaixo quando precisa delas.
+
+Um endpoint público ainda tem regras de autorização. O Route Handler consulta atividade, vínculo da foto e identificador, e usa `no-store` para que novas solicitações respeitem a desativação. A galeria usa um diálogo com retorno de foco ao botão que o abriu. Os marcadores são botões com rótulos próprios, e o catálogo mantém uma visualização em lista.
+
+### Exercícios no código do projeto
+
+1. Monte uma busca com duas comodidades. Use `URLSearchParams.getAll` para recuperar os dois valores e explique onde a consulta exige a presença de ambos.
+2. Abra a segunda página, entre num detalhe e volte ao catálogo. Siga `catalogQuery` para descobrir por que a ordenação continua aplicada.
+3. Digite latitude `-22,91234` e longitude `-47.05432` na validação local. Confira os inteiros calculados e como eles voltam ao formato decimal para o Leaflet.
+4. Selecione o mesmo espaço pelo mapa e pelo card. Localize a variável de estado compartilhada e veja como ela altera o botão e a prévia.
+5. Leia o teste que desativa um espaço com uma foto. Compare como a página e o endpoint deixam de responder ao visitante.
+6. Abra a galeria com o teclado, troque a foto e pressione Escape. Observe onde o foco retorna. Compare os metadados do catálogo e de um detalhe nas ferramentas do navegador.
+
+[Arquitetura e operação do catálogo](PUBLIC_CATALOG.md)
+
+## Etapa 6.1 · Experiência pública
+
+### CSS Grid e posicionamento fixo durante a rolagem
+
+No hero, `grid-template-columns` organiza texto e foto acima do breakpoint médio. A galeria define a proporção da foto principal e usa as linhas e colunas remanescentes para fotos secundárias. `minmax(0, …)` permite encolher as colunas e acomodar o conteúdo na largura disponível. No mapa, `position: sticky` prende a coluna ao topo visível enquanto os cards rolam. O limite do grid continua determinando quando a coluna pode sair de cena. A altura baseada em `dvh` acompanha o espaço disponível e reserva lugar para a atribuição e o seletor.
+
+### Imagens responsivas e desempenho
+
+`sizes` informa ao navegador a largura prevista da foto estática do hero em cada tela. Ele pode então escolher um arquivo menor entre as variantes do Next.js. `aspect-ratio` reserva espaço antes do carregamento. O hero é prioritário, e a maior parte dos cards e miniaturas carrega conforme entra na área de interesse. A mídia dos espaços passa pelo endpoint com verificação de publicação e sem cache compartilhado. O diálogo amplia uma foto por vez e preserva o enquadramento inteiro com `object-fit: contain`.
+
+### Leaflet, cartografia e acessibilidade
+
+O Leaflet converte latitude e longitude em posições na tela. Os rótulos de preço próximos podem ganhar pequenos deslocamentos em pixels com traços de referência, preservando a posição geográfica aproximada de origem. A base e as rodovias principais são GeoJSON locais. A leitura dos pontos usa os mesmos filtros da lista, fecha o limite em 36 e conserva os pontos da página atual. O slug selecionado liga marcador, card, seletor nativo e prévia. Os estados ativos dos controles usam atributos ARIA e a galeria restaura o foco ao fechar.
+
+Para acompanhar no navegador, mude o tamanho da janela entre desktop, tablet e mobile. Confira a largura da imagem escolhida na aba Rede, percorra os filtros e a galeria com Tab e setas e role os resultados no modo Mapa. Compare a seleção de um ponto de outra página com o card da página atual. [Catálogo público](PUBLIC_CATALOG.md) · [Referência do Leaflet](https://leafletjs.com/reference.html)

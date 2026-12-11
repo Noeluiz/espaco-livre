@@ -15,4 +15,4 @@ A Etapa 2 acrescenta tokens de interface, a tipografia Inter, ícones Lucide Rea
 - Planejamento de arquitetura, regras e fluxogramas. Quadro do EspaçoLivre no Miro
 - Seis wireframes do MVP e 16 telas desktop de alta fidelidade, do catálogo público ao bloqueio de datas. Arquivo do EspaçoLivre no Figma
 
-O quadro do Miro detalha o fluxo do catálogo até a confirmação pelo proprietário, os critérios de aceite e a proposta de integridade no banco. O Figma reúne telas públicas de catálogo e solicitação e telas do proprietário para espaços, agenda, reservas e financeiro. A página inicial desta etapa é provisória.
+O quadro do Miro detalha o fluxo do catálogo até a confirmação pelo proprietário, os critérios de aceite e a proposta de integridade no banco. O Figma reúne telas públicas de catálogo e solicitação e telas do proprietário para espaços, agenda, reservas e financeiro. A Etapa 6 entrega a home pública, a exploração por lista e mapa e os detalhes dos espaços ativos. [Catálogo público](PUBLIC_CATALOG.md)

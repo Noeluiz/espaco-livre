@@ -5,6 +5,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'EspaçoLivre',
   description: 'Plataforma de gestão e reservas de espaços para eventos.',
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
