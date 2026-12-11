@@ -1,4 +1,9 @@
-import { Building2, LayoutDashboard } from 'lucide-react';
+import {
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  LayoutDashboard,
+} from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { classes } from '@/components/ui/classes';
@@ -19,13 +24,25 @@ const navigation = [
     label: 'Meus espaços',
     icon: Building2,
   },
+  {
+    section: 'bookings',
+    href: '/admin/reservas',
+    label: 'Reservas',
+    icon: ClipboardList,
+  },
+  {
+    section: 'calendar',
+    href: '/admin/calendario',
+    label: 'Calendário',
+    icon: CalendarDays,
+  },
 ] as const;
 
 export function AdminFrame({
   section,
   children,
 }: {
-  section: 'overview' | 'spaces';
+  section: (typeof navigation)[number]['section'];
   children: ReactNode;
 }) {
   return (
@@ -46,7 +63,7 @@ export function AdminFrame({
         <aside className="bg-ui-primary px-4 py-3 text-ui-on-primary lg:px-5 lg:py-8">
           <nav
             aria-label="Painel do proprietário"
-            className="flex flex-wrap gap-1 lg:grid"
+            className="grid grid-cols-4 gap-1 lg:grid-cols-1"
           >
             {navigation.map(({ section: item, href, label, icon: Icon }) => (
               <Link
@@ -54,13 +71,13 @@ export function AdminFrame({
                 href={href}
                 aria-current={section === item ? 'page' : undefined}
                 className={classes(
-                  'flex min-h-ui-target items-center gap-2.5 rounded-ui-control px-3 text-sm hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-3',
+                  'flex min-h-ui-target min-w-0 flex-col items-center justify-center gap-0.5 rounded-ui-control px-1 py-1 text-center text-[0.7rem] leading-tight hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-offset-3 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm lg:justify-start lg:text-left',
                   section === item
                     ? 'bg-white/12 font-semibold'
                     : 'text-ui-on-primary-muted',
                 )}
               >
-                <Icon aria-hidden="true" className="size-4" /> {label}
+                <Icon aria-hidden="true" className="size-4 shrink-0" /> {label}
               </Link>
             ))}
           </nav>

@@ -2,6 +2,8 @@
 
 A Home em `/` busca por localização, categoria e capacidade e encaminha a seleção para `/espacos`. Ela apresenta os destaques do banco, atalhos de categoria, uma explicação da plataforma e acesso à área administrativa. O catálogo independente combina busca por nome ou localização, cidade, UF, categoria, capacidade mínima, faixa em reais, comodidades e três ordens. Os filtros ativos podem ser removidos individualmente pela URL. O resultado mostra somente espaços ativos. As páginas de detalhes usam slugs estáveis e únicos do cadastro.
 
+Na Etapa 7, a página de detalhes passa a consultar a disponibilidade do espaço e pode receber solicitações pendentes. O painel mostra o total estimado e o calendário revela apenas os dias ocupados. A confirmação depende do proprietário. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
+
 A composição segue os fluxos de descoberta, cards e detalhes do projeto. As referências externas orientaram a hierarquia do hero, da galeria e da exploração por mapa. Home e catálogo no Figma · Detalhes no Figma · Fluxos no Miro
 
 ## Consultas e filtros

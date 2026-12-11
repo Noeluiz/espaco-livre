@@ -217,6 +217,12 @@ export const reservations = pgTable(
     customerEmail: text('customer_email').notNull(),
     customerPhone: text('customer_phone'),
     notes: text('notes'),
+    guestCount: integer('guest_count'),
+    eventType: text('event_type'),
+    dailyPriceCents: integer('daily_price_cents'),
+    bookedDays: integer('booked_days'),
+    submissionKey: uuid('submission_key').unique(),
+    submissionDigest: text('submission_digest'),
     startsAt: instant('starts_at').notNull(),
     endsAt: instant('ends_at').notNull(),
     status: reservationStatus('status').notNull().default('pending'),
@@ -234,6 +240,20 @@ export const reservations = pgTable(
       sql`isfinite(${table.startsAt}) and isfinite(${table.endsAt}) and ${table.startsAt} < ${table.endsAt}`,
     ),
     check('reservations_price_nonnegative', sql`${table.priceCents} >= 0`),
+    check('reservations_guest_count_positive', sql`${table.guestCount} > 0`),
+    check(
+      'reservations_quote_valid',
+      sql`
+      (${table.bookedDays} is null and ${table.dailyPriceCents} is null) or
+      (${table.bookedDays} is not null and ${table.dailyPriceCents} is not null and
+      ${table.bookedDays} between 1 and 30 and ${table.dailyPriceCents} >= 0 and
+      ${table.bookedDays}::bigint * ${table.dailyPriceCents} = ${table.priceCents})
+    `,
+    ),
+    check(
+      'reservations_submission_pair',
+      sql`(${table.submissionKey} is null) = (${table.submissionDigest} is null)`,
+    ),
   ],
 );
 

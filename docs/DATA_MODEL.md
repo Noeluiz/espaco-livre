@@ -91,10 +91,12 @@ As tabelas mutáveis têm `created_at` e `updated_at`. Os vínculos de comodidad
 
 Use `spaces.is_active` para desativar um espaço, `users.archived_at` para indicar arquivamento e `occupancies.released_at` para liberar um bloqueio manual. As chaves estrangeiras usam `RESTRICT` para evitar exclusões em cascata de registros relacionados. Uma reserva cancelada conserva sua linha, seu histórico e os registros de pagamentos. [Comportamento das migrations e da concorrência](DATABASE.md)
 
-Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. O protocolo público de consulta fica para a etapa do fluxo de reservas. Solicitação · Cadastro · Financeiro · Bloqueio de datas
+Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. Solicitação · Cadastro · Financeiro · Bloqueio de datas
 
 A Etapa 4 acrescenta `auth_accounts` e `auth_sessions`, com vínculos de vários registros para um usuário. A tabela `auth_verifications` integra o schema do adaptador. A tabela `auth_login_attempts` mantém os contadores com expiração. [Migration e fluxo de autenticação](AUTHENTICATION.md)
 
 A Etapa 5 acrescenta `category`, `address`, `city`, `state` e `usage_rules` a `spaces`. Os campos são anuláveis para manter registros anteriores válidos. Os uploads usam referências opacas em `space_images.url`. A menor posição representa a capa. [Contrato de espaços e imagens](SPACE_MANAGEMENT.md)
 
 A Etapa 6 usa `spaces.is_active` como critério de publicação e acrescenta `public_latitude_tenths` e `public_longitude_tenths`. O par é opcional, arredondado a 0,1° e verificado pelo PostgreSQL. Os limites em décimos são −900 a 900 e −1800 a 1800. Índices parciais apoiam faixa de preço e localização para espaços ativos. [Projeção pública e privacidade](PUBLIC_CATALOG.md)
+
+A migration `0005_booking_requests` acrescenta campos anuláveis em `reservations` para convidados, tipo de evento, diária, quantidade de diárias, chave de submissão exclusiva e impressão digital do pedido. A nulabilidade preserva as reservas anteriores. Quando há cotação, a quantidade e a diária devem existir juntas e reproduzir `price_cents`. Quando há chave de submissão, seu resumo é obrigatório. A referência pública usa o `id` já gerado aleatoriamente. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)

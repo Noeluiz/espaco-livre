@@ -294,6 +294,7 @@ export async function getPublicSpace(db: Database, slug: string) {
         id: spaces.id,
         description: spaces.description,
         usageRules: spaces.usageRules,
+        timeZone: spaces.timeZone,
       })
       .from(spaces)
       .where(and(published, eq(spaces.slug, slug)));
