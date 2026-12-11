@@ -12,13 +12,17 @@ Tokens semânticos, tipografia local, ícones e componentes reutilizáveis para 
 
 PostgreSQL local com Drizzle, migrations e seed fictício. O banco preserva o histórico e coordena reservas e bloqueios concorrentes com a mesma restrição de integridade. A suíte de integração valida a persistência em uma base temporária. [Guia do banco](DATABASE.md) · [Modelo de dados](DATA_MODEL.md)
 
+## Etapa 4 · Autenticação, autorização e segurança
+
+Login e logout de proprietários, sessões persistentes, painel inicial protegido e consultas restritas por titularidade. [Autenticação](AUTHENTICATION.md) · [Segurança](SECURITY.md)
+
 ## Etapas seguintes · Proposta para aprovação
 
-| Etapa                                     | Escopo planejado                                                                                                                     |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 4 · Identidade, espaços e disponibilidade | Planejar a integração do Auth.js para proprietários, cadastro e gestão dos espaços, consulta de disponibilidade e bloqueios manuais. |
-| 5 · Reservas                              | Solicitação pública sem conta, análise pelo proprietário, confirmação sem sobreposição e cancelamento com histórico.                 |
-| 6 · Financeiro e dashboard                | Registro manual de pagamentos e visão operacional dos espaços e reservas.                                                            |
-| 7 · Preparação de entrega                 | Revisar as telas aprovadas, acessibilidade e testes. Avaliar GitHub Actions e publicação autorizada na Vercel.                       |
+| Etapa                         | Escopo planejado                                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 5 · Espaços e disponibilidade | Cadastro e gestão de espaços, consulta de disponibilidade e gestão de bloqueios.                                     |
+| 6 · Reservas                  | Solicitação pública sem conta, análise pelo proprietário, confirmação sem sobreposição e cancelamento com histórico. |
+| 7 · Financeiro e dashboard    | Registro manual de pagamentos e visão operacional dos espaços e reservas.                                            |
+| 8 · Preparação de entrega     | Revisão de acessibilidade, testes e publicação autorizada.                                                           |
 
-A partir da Etapa 4, a divisão é uma proposta técnica sujeita à aprovação de cada etapa.
+A divisão após a Etapa 4 depende da aprovação de cada etapa.

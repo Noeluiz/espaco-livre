@@ -33,6 +33,7 @@ O valor de `TEST_DATABASE_URL` aponta para o banco de manutenção `postgres` us
 
 - `drizzle/0000_initial_schema.sql` cria tabelas, enums, chaves, índices e checks. O schema TypeScript é a fonte do SQL gerado pelo Drizzle Kit.
 - `drizzle/0001_reservation_integrity.sql` instala `btree_gist`, aplica a exclusão de períodos e define os gatilhos de status, histórico e atualização. O SQL explícito cobre recursos específicos do PostgreSQL.
+- `drizzle/0002_owner_authentication.sql` acrescenta campos de compatibilidade ao usuário e quatro tabelas para contas, sessões, verificações e limites.
 
 Mantenha os arquivos SQL e o diretório `drizzle/meta` no Git. Registre evoluções em uma nova migration e aplique-a em um banco vazio durante os testes. O fluxo usa geração e aplicação de migrations versionadas.
 
@@ -59,4 +60,4 @@ O espaço e o período podem ser editados enquanto a solicitação está pendent
 
 O ponto de entrada para futuros Server Components ou Route Handlers fica em `src/server/db/index.ts`, protegido por `server-only`. Os scripts Node usam o driver diretamente com validação do destino local. As URLs ficam em arquivos ignorados pelo Git. Os comandos de seed e de migrations restringem o banco de destino a `espaco_livre`. O seed usa UUIDs reservados e contatos `example.test`.
 
-O PostgreSQL local usa a conta do Compose. A camada de autorização por proprietário, o acesso público por protocolo protegido e o processamento de pagamentos pertencem a etapas futuras.
+O PostgreSQL local usa a conta do Compose. A autorização por proprietário fica no servidor. O protocolo público protegido e o processamento de pagamentos pertencem a etapas futuras. [Autenticação](AUTHENTICATION.md)

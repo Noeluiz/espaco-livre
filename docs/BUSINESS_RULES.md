@@ -1,6 +1,6 @@
 # Regras de negócio
 
-Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade. A autorização e os fluxos públicos e administrativos ficam para etapas futuras.
+Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade. A Etapa 4 implementa sessão e titularidade no portal inicial de proprietários.
 
 ## Acesso e privacidade
 
@@ -26,4 +26,4 @@ Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade
 
 ## Decisões para futuras etapas
 
-Intervalos opcionais de preparação, protocolo público de consulta e autorização por proprietário dependem dos fluxos futuros. Critérios de aceite no Miro · [Implementação do banco](DATABASE.md)
+Intervalos opcionais de preparação e protocolo público de consulta dependem dos fluxos futuros. Critérios de aceite no Miro · [Implementação do banco](DATABASE.md)

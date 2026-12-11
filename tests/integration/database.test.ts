@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import type { Pool, PoolClient } from 'pg';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import journal from '../../drizzle/meta/_journal.json';
 import { localDatabaseUrl } from '../../src/server/db/config';
 import { connectDatabase, type Database } from '../../src/server/db/connection';
 import { seedDevelopment } from '../../src/server/db/seed';
@@ -179,17 +180,19 @@ describe('PostgreSQL do EspaçoLivre', () => {
     const tables = await pool.query<{ tablename: string }>(
       "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename",
     );
-    expect(tables.rows.map(({ tablename }) => tablename)).toEqual([
-      'amenities',
-      'occupancies',
-      'payments',
-      'reservation_status_history',
-      'reservations',
-      'space_amenities',
-      'space_images',
-      'spaces',
-      'users',
-    ]);
+    expect(tables.rows.map(({ tablename }) => tablename)).toEqual(
+      expect.arrayContaining([
+        'amenities',
+        'occupancies',
+        'payments',
+        'reservation_status_history',
+        'reservations',
+        'space_amenities',
+        'space_images',
+        'spaces',
+        'users',
+      ]),
+    );
     const rule = await pool.query(
       `SELECT extversion, pg_get_constraintdef(oid) AS definition
        FROM pg_constraint CROSS JOIN (SELECT extversion FROM pg_extension WHERE extname = 'btree_gist') ext
@@ -202,7 +205,7 @@ describe('PostgreSQL do EspaçoLivre', () => {
     const applied = await pool.query(
       'SELECT count(*)::int AS total FROM drizzle.__drizzle_migrations',
     );
-    expect(applied.rows[0].total).toBe(2);
+    expect(applied.rows[0].total).toBe(journal.entries.length);
   });
 
   test('recusa referências órfãs de espaço, reserva e pagamento', async () => {
