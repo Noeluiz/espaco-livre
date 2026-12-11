@@ -118,3 +118,32 @@ ROLLBACK;
 ```
 
 Compare esses comandos com `drizzle/0001_reservation_integrity.sql` e com os testes de concorrência. [Guia do banco](DATABASE.md) · [Diagrama do modelo](DATA_MODEL.md)
+
+## Etapa 4 · Autenticação e segurança
+
+### Identidade, permissão e sessão
+
+**Autenticação** identifica quem está fazendo a requisição. **Autorização** verifica o que essa pessoa pode acessar. No portal, uma sessão válida identifica o proprietário, e a consulta em `owners.ts` filtra a reserva pelo dono do espaço. O identificador no endereço informa qual recurso foi pedido.
+
+Uma **sessão** liga requisições sucessivas à mesma pessoa. O navegador guarda o token em um cookie HttpOnly, e o servidor consulta a sessão no PostgreSQL. No logout, o Better Auth revoga a sessão e limpa o cookie. `Secure` restringe o envio a HTTPS e `SameSite=Lax` limita o envio em parte dos acessos entre sites.
+
+**Hashing** transforma a senha em um valor verificável com sal. O Better Auth delega à biblioteca Argon2id em `password.ts` para tornar cada tentativa custosa. **Criptografia** é reversível com a chave correta e tem outra finalidade. A senha fica como hash no banco. A origem, a senha fictícia de desenvolvimento e o segredo de sessão vêm de variáveis de ambiente.
+
+### Validação e ameaças comuns
+
+O schema Zod em `owner-credentials.ts` valida o e-mail normalizado e o tamanho da senha no servidor. Em `http.ts`, requisições de login e logout precisam vir da origem autorizada. Essa verificação ajuda a impedir **CSRF**, em que outro site tenta disparar uma ação usando os cookies do usuário. **XSS** ocorre quando um conteúdo controlado por alguém acaba executado como JavaScript no próprio site. Renderizar texto com os componentes React preserva o escape normal.
+
+**IDOR** e **BOLA** descrevem acesso a um objeto por falta de autorização ao usar um identificador direto. Nos testes, o proprietário da Serra solicita o ID do Vale e recebe 404. O servidor limita a consulta pela sessão a cada requisição. Dados vindos do cliente servem como entrada. Os checks da interface melhoram a experiência, e a permissão é decidida no servidor.
+
+**SQL Injection** aparece quando uma entrada é interpretada como parte da instrução SQL. Os operadores Drizzle usam parâmetros para os valores de proprietário, e-mail e identificador. **Rate limiting** limita tentativas em um período. O upsert em `rate-limit.ts` mantém contagens consistentes mesmo com requisições simultâneas.
+
+O **princípio do menor privilégio** orienta a liberar apenas as operações indispensáveis. O portal consulta e revoga sessões próprias, e as rotas de leitura devolvem apenas os campos necessários. Em produção, o usuário do banco usado para aplicar migrations deve ser diferente do usuário que atende requisições.
+
+### Exercícios no ambiente local
+
+1. Abra `/admin` em uma janela privativa. Observe o redirecionamento, entre com uma conta fictícia e compare o que cada proprietário vê no painel.
+2. Leia o teste de isolamento em `tests/auth-e2e/owner-auth.spec.ts`. Siga a consulta até `findOwnerReservation` e identifique de onde vem o filtro de titularidade.
+3. Execute `npm run test:integration`. Compare os testes de sessão vencida e logout e acompanhe onde cada um altera a sessão no banco temporário.
+4. Leia `rate-limit.ts` e localize a decisão de reiniciar a janela. Compare com o teste de tentativas concorrentes para entender por que o incremento é feito no PostgreSQL.
+
+[Fluxo de autenticação](AUTHENTICATION.md) · [Política de segurança](SECURITY.md)

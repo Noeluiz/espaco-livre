@@ -37,6 +37,8 @@ Deixe a porta 3100 disponível para o servidor temporário dos testes de navega�
 
 Para trabalhar no banco, use o Docker Desktop e os comandos `npm run db:up`, `npm run db:migrate` e `npm run db:seed`. O comando `npm run test:integration` utiliza o PostgreSQL local e isola os testes em uma base nova. `npm run db:psql` abre o terminal do banco de desenvolvimento. [Guia do banco local](DATABASE.md)
 
+Para trabalhar no portal, configure a origem e o segredo do ambiente local e execute `npm run auth:seed` após as migrations e o seed de dados. `npm run test:e2e:auth` cria seu banco isolado e testa o portal nos perfis desktop e mobile. [Guia de autenticação](AUTHENTICATION.md)
+
 Use `git status --short --branch` para revisar o estado local antes de registrar alterações. Versione `package-lock.json` junto das mudanças em dependências. Execute `npm run format:check`, lint, tipos, testes e build antes de concluir uma etapa. Para mudanças de persistência, execute também a suíte de integração.
 
 O `.gitattributes` mantém arquivos de texto com finais de linha LF em diferentes sistemas, de acordo com a formatação do Prettier.

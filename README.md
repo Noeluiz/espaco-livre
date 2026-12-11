@@ -8,6 +8,8 @@ A Etapa 2 acrescenta uma biblioteca de componentes e uma demonstração em [/des
 
 A Etapa 3 acrescenta PostgreSQL local e persistência com Drizzle, migrations versionadas, seed fictício e testes reais de integridade. [Banco de dados local](docs/DATABASE.md) · [Modelo de dados](docs/DATA_MODEL.md)
 
+A Etapa 4 acrescenta login e painel inicial do proprietário com sessões persistentes e consultas limitadas à conta. [Autenticação](docs/AUTHENTICATION.md) · [Segurança](docs/SECURITY.md)
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
@@ -17,7 +19,7 @@ npm ci --cache .npm-cache
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). As páginas atuais continuam disponíveis sem conexão ao banco. As variáveis do PostgreSQL ficam em `.env`, conforme o [.env.example](.env.example).
+Abra [http://localhost:3000](http://localhost:3000). A página inicial funciona sem conexão ao banco. O portal do proprietário usa as variáveis do [.env.example](.env.example) e as contas fictícias provisionadas pelo guia de autenticação.
 
 ## Validar a fundação
 
@@ -34,6 +36,8 @@ npm run build
 O Playwright instala o Chromium no diretório local de dependências e inicia seu próprio servidor na porta 3100 para executar os testes. Depois do build, use `npm run start` para iniciar a versão de produção.
 
 Para validar o PostgreSQL, inicie o serviço com `npm run db:up` e execute `npm run test:integration`. A suíte cria e migra seu próprio banco temporário.
+
+Para testar a navegação do portal, execute também `npm run test:e2e:auth` com o PostgreSQL local em execução.
 
 ## Documentação
 

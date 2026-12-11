@@ -35,8 +35,8 @@ Somente `src/app` contém código da aplicação na fundação. Os outros diret�
 
 Os componentes compartilhados da Etapa 2 ficam em `src/components/ui`. A demonstração vive em `src/app/design-system` e usa componentes de cliente para as interações de diálogo, menu e paginação. Os tokens e a verificação de acesso à demonstração estão descritos no [guia do design system](DESIGN_SYSTEM.md).
 
-A Etapa 3 adota Drizzle ORM para as tabelas e consultas tipadas, Drizzle Kit para gerar migrations e SQL explícito para a integridade temporal. O acesso da aplicação fica em `src/server/db/index.ts` e a configuração local do PostgreSQL fica no Compose. As páginas atuais são independentes da conexão.
+A Etapa 3 adota Drizzle ORM para as tabelas e consultas tipadas, Drizzle Kit para gerar migrations e SQL explícito para a integridade temporal. O acesso da aplicação fica em `src/server/db/index.ts` e a configuração local do PostgreSQL fica no Compose. A página inicial e a demonstração do design system continuam independentes da conexão.
 
-Os módulos futuros chamarão essa infraestrutura pelo servidor e validarão o vínculo com o proprietário. O banco já garante a atomicidade da transição de status, da ocupação e do histórico e arbitra conflitos por uma constraint GiST. [Banco de dados local](DATABASE.md)
+Os módulos chamam essa infraestrutura pelo servidor. A Etapa 4 centraliza a sessão do proprietário e exige o vínculo de titularidade em cada consulta administrativa. O banco garante a atomicidade da transição de status, da ocupação e do histórico e arbitra conflitos por uma constraint GiST. [Banco de dados local](DATABASE.md) · [Autenticação](AUTHENTICATION.md)
 
 A tabela `occupancies` concretiza o modelo proposto no Miro. O Postgres local usa `btree_gist` para combinar o espaço com o período em uma única restrição. O roteiro anterior previa Prisma. A Etapa 3 adota Drizzle conforme o novo escopo, com validação da extensão e da concorrência no ambiente local. Modelo de dados e integridade no Miro
