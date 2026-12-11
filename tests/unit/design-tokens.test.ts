@@ -50,6 +50,11 @@ describe('Contraste dos tokens do design system', () => {
     ['border-control', 'surface', 3],
     ['focus', 'surface', 3],
     ['focus', 'background', 3],
+    ['fg', 'paper', 4.5],
+    ['fg-muted', 'paper', 4.5],
+    ['nav', 'accent', 4.5],
+    ['muted-on-primary', 'nav', 4.5],
+    ['focus', 'paper', 3],
   ] as const)(
     '%s sobre %s atende à razão mínima de %s',
     (first, second, minimum) => {

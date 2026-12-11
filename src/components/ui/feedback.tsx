@@ -66,13 +66,13 @@ export function Alert({
       {...props}
       role={announce ? (tone === 'danger' ? 'alert' : 'status') : props.role}
       className={classes(
-        'flex items-start gap-3 rounded-ui-control p-4 text-sm leading-6',
+        'flex items-start gap-3 rounded-ui-control border border-current/15 px-3.5 py-3 text-sm leading-6',
         tones[tone],
         className,
       )}
     >
       <Icon aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-      <div>
+      <div className="min-w-0 wrap-anywhere">
         <p className="font-semibold">{title}</p>
         {children}
       </div>
@@ -97,7 +97,7 @@ export function EmptyState({
     <div
       {...props}
       className={classes(
-        'flex flex-col items-center gap-3 rounded-ui-panel border border-dashed border-ui-control bg-ui-subtle p-ui-gutter text-center',
+        'flex flex-col items-center gap-2.5 rounded-ui-panel border border-dashed border-ui-control bg-ui-subtle p-4 text-center sm:p-ui-gutter',
         className,
       )}
     >

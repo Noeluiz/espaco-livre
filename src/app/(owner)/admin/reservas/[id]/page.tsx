@@ -5,6 +5,7 @@ import { displayDay } from '@/features/bookings/dates';
 import { ownerBooking } from '@/features/bookings/owner';
 import { bookingId, statusLabels } from '@/features/bookings/schema';
 import { BookingActions } from '@/features/bookings/ui/booking-actions';
+import { ReservationReference } from '@/features/bookings/ui/reservation-reference';
 import { BookingBadge } from '@/features/bookings/ui/status';
 import { requireSpaceOwner } from '@/features/spaces/portal-access';
 import { formatSpacePrice } from '@/features/spaces/schema';
@@ -14,8 +15,11 @@ import { AdminFrame } from '../../admin-frame';
 
 export const metadata = { title: 'Detalhes da reserva · EspaçoLivre' };
 const when = new Intl.DateTimeFormat('pt-BR', {
-  dateStyle: 'short',
-  timeStyle: 'short',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
   timeZone: 'America/Sao_Paulo',
 });
 
@@ -59,9 +63,9 @@ export default async function BookingDetail({
           </>
         }
       />
-      <p className="mt-2 text-sm wrap-anywhere text-ui-muted">
-        {reservation.id}
-      </p>
+      <div className="mt-2">
+        <ReservationReference id={reservation.id} />
+      </div>
       <div className="mt-6 grid items-start gap-5 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <Card>
           <h2 className="text-xl font-bold tracking-tight">

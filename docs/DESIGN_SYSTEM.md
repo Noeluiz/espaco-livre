@@ -1,5 +1,7 @@
 # Design system
 
+A Etapa 9 usa Inter nos controles e no painel, e Georgia nos títulos editoriais do catálogo. O verde escuro ancora a navegação e as ações principais. O acento claro distingue a seção administrativa atual, com texto e `aria-current`. As superfícies de destaque identificam grupos como saldo, recebimento ou estado de confirmação. O componente `DateInput` apresenta DD/MM/AAAA com teclado numérico, mensagem associada e envio do dia civil em ISO. [Revisão visual](VISUAL_REFINEMENT.md)
+
 Os calendários de reserva usam uma grade de sete colunas, botões de dia com rótulos completos e diferenciação adicional de ocupação por traço, texto ou marcadores da legenda. A seleção usa `aria-pressed`. O calendário público aceita setas dentro do mês. Formulários e confirmações reutilizam `Dialog`, com Escape e retorno de foco. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
 
 O painel financeiro usa cards de valores com unidades e comparação textual, cores de status acompanhadas de rótulos e um gráfico com tabela acessível. A lista apresenta os mesmos dados em desktop e mobile. Os lançamentos e estornos reutilizam controles do Design System. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
@@ -16,10 +18,11 @@ Edite `src/app/tokens.css` para mudar a identidade. Os tokens `--ds-*` são prop
 
 | Função                        | Token                                                            | Valor inicial                                                       |
 | ----------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Ação principal                | `--ds-primary`                                                   | `#174D3B`                                                           |
-| Texto secundário              | `--ds-fg-muted`                                                  | `#52665D`                                                           |
-| Fundo da página               | `--ds-background`                                                | `#F5F7F3`                                                           |
-| Texto principal               | `--ds-fg`                                                        | `#172E29`                                                           |
+| Ação principal                | `--ds-primary`                                                   | `#1B513B`                                                           |
+| Texto secundário              | `--ds-fg-muted`                                                  | `#4E6257`                                                           |
+| Fundo da página               | `--ds-background`                                                | `#F6F7F3`                                                           |
+| Texto principal               | `--ds-fg`                                                        | `#192D24`                                                           |
+| Editorial e navegação         | `--ds-paper`, `--ds-accent`, `--ds-nav`                          | `#F7F4EB`, `#E1EDC6`, `#142F25`                                     |
 | Superfície                    | `--ds-surface`                                                   | `#FFFFFF`                                                           |
 | Tipografia                    | `--ds-font`, `--ds-text-*`, `--ds-tracking-heading`              | Família Inter Variable, escala de tamanhos e espaçamento de títulos |
 | Espaçamento e alvo interativo | `--ds-space`, `--ds-target-size`                                 | Base de 4 px e alvos de 44 px nos botões e na navegação             |

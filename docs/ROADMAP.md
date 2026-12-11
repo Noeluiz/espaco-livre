@@ -32,14 +32,11 @@ Calendário público, envio de solicitação sem conta, lista e detalhes para o 
 
 Indicadores com filtros e comparação temporal, gráficos, saldos, recebimentos manuais, estornos rastreáveis e CSV. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
 
-## Etapa 9 · Revisão planejada
+## Etapa 9 · Refinamento visual e experiência
 
-- Tornar as referências públicas de reservas mais amigáveis e acrescentar o botão de cópia.
-- Padronizar campos de data em português do Brasil e melhorar a visualização de períodos no calendário.
-- Elaborar filtros mobile expansíveis, reduzir os títulos administrativos e revisar a orientação após uma solicitação.
-- Revisar o erro de stream observado no servidor de desenvolvimento durante a simulação de falha da cartografia.
-- Investigar a ocorrência intermitente de `_leaflet_pos` registrada no Chromium durante a suíte do catálogo.
-- Reavaliar os limites locais contra abuso e a resistência ao abuso distribuído.
+Identidade verde com superfícies neutras, tipografia editorial no catálogo e navegação compacta no painel. As datas civis usam DD/MM/AAAA e a solicitação apresenta uma referência copiável. A revisão do mapa trata redimensionamento, desmontagem e indisponibilidade da base. [Revisão visual](VISUAL_REFINEMENT.md)
+
+A proteção contra abuso conserva os limites locais existentes. A resistência a abuso distribuído segue como pendência técnica.
 
 ## Etapas seguintes · Proposta para aprovação
 

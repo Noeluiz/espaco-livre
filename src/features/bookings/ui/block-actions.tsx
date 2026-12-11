@@ -6,7 +6,8 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Alert } from '@/components/ui/feedback';
-import { Input, Label, Textarea } from '@/components/ui/form';
+import { DateInput } from '@/components/ui/date-input';
+import { Label, Textarea } from '@/components/ui/form';
 import { addDays, bookingHorizon } from '../dates';
 import { blockInput } from '../schema';
 
@@ -121,28 +122,24 @@ export function BlockActions({
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="grid min-w-0 gap-1">
                   <Label htmlFor="block-start">Primeiro dia</Label>
-                  <Input
+                  <DateInput
                     id="block-start"
                     name="start"
-                    type="date"
                     required
                     min={today}
                     max={last}
                     defaultValue={validDay}
-                    className="min-w-0"
                   />
                 </div>
                 <div className="grid min-w-0 gap-1">
                   <Label htmlFor="block-end">Último dia</Label>
-                  <Input
+                  <DateInput
                     id="block-end"
                     name="end"
-                    type="date"
                     required
                     min={today}
                     max={last}
                     defaultValue={validDay}
-                    className="min-w-0"
                   />
                 </div>
               </div>

@@ -1,5 +1,7 @@
 # Gestão de espaços
 
+O cadastro e a edição agrupam dados do espaço, localização, fotos, visibilidade e comodidades. No editor de imagens, as ações de capa, ordenação e remoção ficam abaixo da miniatura e do texto alternativo nas larguras menores.
+
 O proprietário autenticado acessa [Meus espaços](http://127.0.0.1:3003/admin/espacos) para consultar, cadastrar e editar seus locais. A listagem combina busca por trecho do nome, filtro de status e páginas de oito registros. A ordem usa nome e UUID. Os filtros ficam na URL e são preservados durante a paginação. Uma nova busca volta à primeira página.
 
 ## Cadastro, edição e visibilidade

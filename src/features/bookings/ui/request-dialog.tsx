@@ -9,6 +9,7 @@ import { Input, Label, Select, Textarea } from '@/components/ui/form';
 import { formatSpacePrice } from '@/features/spaces/schema';
 import { displayDay, type DateRange } from '../dates';
 import { bookingInput, eventTypes, type BookingReply } from '../schema';
+import { ReservationReference } from './reservation-reference';
 
 type Failure = {
   message?: string;
@@ -126,14 +127,21 @@ export function BookingRequestDialog({
       }}
     >
       {receipt ? (
-        <div className="grid gap-4" role="status">
+        <div className="grid gap-4">
           <div className="flex items-start gap-3 rounded-ui-panel bg-ui-success-bg p-4 text-ui-success">
             <CheckCircle2 className="size-5 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <p className="font-semibold">Guarde sua referência</p>
-              <p className="mt-1 text-sm break-all">{receipt.id}</p>
+              <p className="mt-1 text-sm leading-6">
+                Informe este código se precisar falar sobre a solicitação.
+              </p>
             </div>
           </div>
+          <ReservationReference id={receipt.id} />
+          <p className="text-sm leading-6 text-ui-muted">
+            O espaço ainda precisa aprovar as datas. Nenhum pagamento foi
+            cobrado.
+          </p>
           <p className="text-sm text-ui-muted">
             {receipt.bookedDays}{' '}
             {receipt.bookedDays === 1 ? 'diária' : 'diárias'} ·{' '}

@@ -10,7 +10,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Alert, EmptyState } from '@/components/ui/feedback';
 import { Container } from '@/components/ui/layout';
-import { Skeleton, Spinner } from '@/components/ui/loading';
+import { Skeleton } from '@/components/ui/loading';
 import {
   catalogFilters,
   catalogQuery,
@@ -32,37 +32,6 @@ export const metadata: Metadata = {
     'Explore espaços para eventos no catálogo. Compare capacidade, localização, comodidades e diária.',
 };
 const href = (filters: CatalogFilters) => '/espacos' + catalogQuery(filters);
-
-function CatalogLoading() {
-  return (
-    <div
-      role="status"
-      aria-label="Carregando catálogo"
-      className="mt-5 grid gap-5"
-    >
-      <div className="flex items-center gap-3 text-ui-muted">
-        <Spinner /> Carregando espaços…
-      </div>
-      <div
-        aria-hidden="true"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-      >
-        {['first', 'second', 'third'].map((slot) => (
-          <div
-            key={slot}
-            className="overflow-hidden rounded-ui-panel border border-ui-border bg-ui-surface"
-          >
-            <Skeleton className="aspect-[16/10] rounded-none bg-ui-subtle" />
-            <div className="grid gap-3 p-5">
-              <Skeleton className="h-4 w-2/3 bg-ui-subtle" />
-              <Skeleton className="h-4 w-1/3 bg-ui-subtle" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 async function Results({ filters }: { filters: CatalogFilters }) {
   const map = filters.view === 'mapa';
@@ -182,7 +151,7 @@ async function Results({ filters }: { filters: CatalogFilters }) {
           )}
         </div>
       )}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-t border-ui-border pt-4">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p role="status" className="font-semibold">
             {data.total === 1
@@ -273,17 +242,32 @@ export default async function CatalogPage({
 }: PageProps<'/espacos'>) {
   const filters = catalogFilters(await searchParams);
   return (
-    <main id="conteudo">
-      <Container className="min-h-[67vh] max-w-[90rem] pt-7 pb-14 sm:pt-10">
-        <header className="mb-6">
-          <h1 className="text-[clamp(2rem,4.7vw,3.15rem)] leading-[1.04] font-bold tracking-[-0.045em]">
+    <main id="conteudo" tabIndex={-1}>
+      <div className="border-b border-ui-border bg-ui-paper">
+        <Container className="max-w-[90rem] py-6 sm:py-9">
+          <h1 className="font-display text-[clamp(2.6rem,5.1vw,4.5rem)] leading-none tracking-[-0.055em] text-ui-nav">
             Explore espaços
           </h1>
-          <p className="mt-2 text-ui-muted">
+          <p className="mt-2 text-sm leading-6 text-ui-muted sm:text-base">
             Encontre o local certo por região, capacidade e diária.
           </p>
-        </header>
-        <Suspense key={catalogQuery(filters)} fallback={<CatalogLoading />}>
+        </Container>
+      </div>
+      <Container className="min-h-[67vh] max-w-[90rem] pt-7 pb-14 sm:pt-10">
+        <Suspense
+          key={catalogQuery(filters)}
+          fallback={
+            <div role="status" className="grid gap-4">
+              <span className="sr-only">Carregando espaços…</span>
+              <Skeleton className="h-24" />
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <Skeleton className="aspect-[1.48] h-auto" />
+                <Skeleton className="aspect-[1.48] h-auto" />
+                <Skeleton className="aspect-[1.48] h-auto" />
+              </div>
+            </div>
+          }
+        >
           <Results filters={filters} />
         </Suspense>
       </Container>

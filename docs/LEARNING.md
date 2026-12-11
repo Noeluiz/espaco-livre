@@ -279,3 +279,26 @@ CSV depende de delimitadores, escapamento e codificação. Campos de texto que c
 3. Registre um parcial, complete o saldo e estorne uma das parcelas na base fictícia. Compare o histórico, o caixa líquido e o saldo.
 4. Filtre um único espaço, compare a ocupação com e sem um bloqueio manual e verifique os valores do gráfico pela tabela usando o teclado.
 5. Leia o teste de CSV com aspas e caracteres de fórmula. Compare a saída com os dados originais e identifique quais células são numéricas.
+
+## Etapa 9 · Refinamento visual e experiência do usuário
+
+### Tokens, composição e layout
+
+Associe tokens semânticos à intenção do componente. O mesmo verde pode ter funções diferentes em um fundo de navegação, botão principal e indicador de seleção. Use composição para agrupar o cabeçalho, controles, feedback e conteúdo, sem vincular a interface às consultas do banco. Grid organiza as regiões do painel e as colunas da lista. Flexbox mantém alinhados ícones, ações e textos que podem quebrar a linha.
+
+### Acessibilidade, datas e estados
+
+Percorra formulários e modais pelo teclado. Observe ordem de tabulação, foco devolvido ao acionador, labels, nomes acessíveis, mensagens anunciadas e contraste. Compare o estado vazio, o carregamento, a falha e a confirmação com a mesma estrutura de informação. Nos campos de data, separe dia civil, representação brasileira e instantes com fuso. Teste um navegador em inglês salvando a mesma data de um navegador em português.
+
+### Visualização de dados e cartografia
+
+Compare a escala e a legenda do gráfico com os mesmos dados na tabela. Verifique que o sinal dos estornos continua visível tanto no eixo quanto no valor. No mapa, siga o ciclo do efeito desde a medição do elemento até a remoção de listeners, observador e requisições. Use o console e as interações repetidas para diferenciar falha da rede, interrupção de navegação e erro de desmontagem.
+
+### Exercícios futuros e buscas para o YouTube
+
+1. Ajuste um token semântico, calcule os contrastes sobre papel e verde escuro e refaça duas capturas. Busque `design tokens CSS Tailwind v4 tokens semânticos`.
+2. Compare a mesma lista em 320 px e 1440 px com a fonte ampliada. Busque `CSS Grid minmax zero Flexbox min-width responsividade`.
+3. Execute a jornada de login, filtros e estorno usando teclado e movimento reduzido. Busque `Playwright acessibilidade foco teclado WCAG 2.2 axe`.
+4. Entregue a mesma data com teclado numérico, colagem ISO e navegador em inglês. Busque `JavaScript data civil ISO Intl DateTimeFormat pt-BR`.
+5. Alterne o mapa, redimensione a tela e simule um arquivo GeoJSON indisponível. Busque `Leaflet React ResizeObserver invalidateSize cleanup`.
+6. Compare uma captura desktop e outra mobile antes e depois de mudar o gráfico. Busque `Playwright visual regression toHaveScreenshot fixed test data CSS charts`.

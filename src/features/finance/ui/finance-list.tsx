@@ -3,11 +3,13 @@ import { ArrowUpRight, Download, ListFilter, Search } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Alert, Badge, EmptyState } from '@/components/ui/feedback';
+import { DateInput } from '@/components/ui/date-input';
 import { Input, Label, Select } from '@/components/ui/form';
 import { Pagination } from '@/components/ui/pagination';
 import { formatSpacePrice } from '@/features/spaces/schema';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { displayDay, localToday } from '@/features/bookings/dates';
+import { reservationReference } from '@/features/bookings/reference';
 import {
   financialStatuses,
   formatInstant,
@@ -116,7 +118,7 @@ export function FinanceListView({
     <div className="mt-5 grid gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
-          className="flex flex-wrap gap-1 rounded-ui-control border border-ui-border bg-ui-surface p-1"
+          className="grid w-full grid-cols-2 gap-1 rounded-ui-control border border-ui-border bg-ui-surface p-1 sm:flex sm:w-auto"
           role="group"
           aria-label="Visão financeira"
         >
@@ -126,6 +128,7 @@ export function FinanceListView({
               size="sm"
               variant={applied.view === view ? 'primary' : 'ghost'}
               aria-pressed={applied.view === view}
+              className="min-w-0 px-1.5 sm:px-3"
               disabled={busy}
               onClick={() => {
                 if (applied.view !== view)
@@ -150,7 +153,7 @@ export function FinanceListView({
         method="post"
         onSubmit={submit}
         aria-label="Filtros financeiros"
-        className="grid min-w-0 gap-3 rounded-ui-panel border border-ui-border bg-ui-surface p-3 sm:p-4"
+        className="grid min-w-0 gap-3 rounded-ui-panel border border-ui-border bg-ui-surface p-3 shadow-ui-panel sm:p-4"
       >
         <fieldset disabled={busy} className="grid min-w-0 gap-3">
           <div className="grid min-w-0 items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
@@ -195,21 +198,11 @@ export function FinanceListView({
               </div>
               <div className="grid min-w-0 gap-1">
                 <Label htmlFor="finance-start">De</Label>
-                <Input
-                  id="finance-start"
-                  className="min-w-0"
-                  name="start"
-                  type="date"
-                />
+                <DateInput id="finance-start" name="start" />
               </div>
               <div className="grid min-w-0 gap-1">
                 <Label htmlFor="finance-end">Até</Label>
-                <Input
-                  id="finance-end"
-                  className="min-w-0"
-                  name="end"
-                  type="date"
-                />
+                <DateInput id="finance-end" name="end" />
               </div>
               <div className="flex flex-wrap gap-1 sm:col-span-2 xl:col-span-4">
                 <Button type="submit" size="sm">
@@ -244,11 +237,14 @@ export function FinanceListView({
               (result.total === 1 ? 'reserva' : 'reservas')}
       </p>
       {result.rows.length > 0 ? (
-        <ul aria-busy={busy} className="grid gap-2">
+        <ul
+          aria-busy={busy}
+          className="grid gap-2 lg:gap-0 lg:divide-y lg:divide-ui-border lg:rounded-ui-panel lg:border lg:border-ui-border lg:bg-ui-surface"
+        >
           {result.rows.map((row) => (
             <li
               key={row.movementId ? row.movementId + row.kind : row.id}
-              className="grid min-w-0 gap-3 rounded-ui-panel border border-ui-border bg-white p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto] lg:items-center"
+              className="grid min-w-0 gap-2.5 rounded-ui-panel border border-ui-border bg-ui-surface p-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_auto] lg:items-center lg:rounded-none lg:border-0 lg:px-4 lg:py-2.5"
             >
               <div className="min-w-0">
                 <p className="font-bold wrap-anywhere">{row.customer}</p>
@@ -258,13 +254,20 @@ export function FinanceListView({
                     ? formatInstant(row.date)
                     : displayDay(localToday(reportZone, new Date(row.date)))}
                 </p>
-                <p className="mt-0.5 text-xs wrap-anywhere text-ui-muted">
-                  {row.id}
+                <p className="mt-0.5 font-mono text-[0.7rem] wrap-anywhere text-ui-muted">
+                  {reservationReference(row.id)}
                 </p>
               </div>
               {movements ? (
                 <div className="min-w-0">
-                  <p className="text-sm font-bold">
+                  <p
+                    className={
+                      'text-sm font-bold tabular-nums ' +
+                      (row.kind === 'receipt'
+                        ? 'text-ui-success'
+                        : 'text-ui-danger')
+                    }
+                  >
                     {formatSpacePrice(row.cents ?? 0)} ·{' '}
                     {row.kind === 'receipt' ? 'Recebimento' : 'Estorno'}
                   </p>
@@ -274,7 +277,7 @@ export function FinanceListView({
                   </p>
                 </div>
               ) : (
-                <dl className="grid min-w-0 grid-cols-3 gap-2 text-xs leading-tight sm:text-sm">
+                <dl className="grid min-w-0 grid-cols-3 gap-2 rounded-ui-control bg-ui-canvas p-2 text-xs leading-tight tabular-nums sm:text-sm lg:bg-transparent lg:p-0">
                   <div className="min-w-0">
                     <dt className="text-ui-muted">Acordado</dt>
                     <dd className="mt-0.5 font-semibold wrap-anywhere">
@@ -283,13 +286,18 @@ export function FinanceListView({
                   </div>
                   <div className="min-w-0">
                     <dt className="text-ui-muted">Recebido</dt>
-                    <dd className="mt-0.5 font-semibold wrap-anywhere">
+                    <dd className="mt-0.5 font-semibold wrap-anywhere text-ui-success">
                       {formatSpacePrice(row.received)}
                     </dd>
                   </div>
                   <div className="min-w-0">
                     <dt className="text-ui-muted">Saldo</dt>
-                    <dd className="mt-0.5 font-bold wrap-anywhere text-ui-primary">
+                    <dd
+                      className={
+                        'mt-0.5 font-bold wrap-anywhere ' +
+                        (row.balance > 0 ? 'text-ui-warning' : 'text-ui-muted')
+                      }
+                    >
                       {formatSpacePrice(row.balance)}
                     </dd>
                   </div>

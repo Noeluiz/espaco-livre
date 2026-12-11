@@ -41,23 +41,20 @@ export function HomeView({
 }) {
   return (
     <PublicFrame home>
-      <main id="conteudo">
-        <section className="bg-ui-primary text-ui-on-primary">
-          <Container className="max-w-[90rem] pt-5 pb-5 md:pt-7 md:pb-7">
-            <div className="grid items-center gap-5 md:grid-cols-[0.9fr_1.1fr] md:gap-8 lg:gap-12">
-              <div className="min-w-0 pt-7 pb-2 md:py-10">
-                <p className="mb-4 text-xs font-semibold tracking-[0.14em] text-ui-on-primary-muted uppercase">
-                  Encontre seu próximo espaço
-                </p>
-                <h1 className="max-w-[18ch] text-[clamp(2.4rem,5.2vw,4.25rem)] leading-[1.01] font-bold tracking-[-0.055em] text-balance">
+      <main id="conteudo" tabIndex={-1}>
+        <section className="bg-ui-paper">
+          <Container className="max-w-[90rem] pt-6 pb-4 sm:pt-9 md:pb-6">
+            <div className="grid items-center gap-4 md:grid-cols-[0.85fr_1.15fr] md:gap-8 lg:gap-14">
+              <div className="min-w-0 py-3 md:py-9 lg:pl-3">
+                <h1 className="max-w-[15ch] font-display text-[clamp(2.7rem,6.1vw,6rem)] leading-[0.98] tracking-[-0.063em] text-balance text-ui-nav">
                   Grandes momentos começam no lugar certo.
                 </h1>
-                <p className="mt-5 max-w-[39ch] text-base leading-relaxed text-ui-on-primary-muted lg:text-lg">
+                <p className="mt-4 max-w-[38ch] text-sm leading-relaxed text-ui-muted sm:mt-6 sm:text-base lg:text-lg">
                   Descubra chácaras, salões e jardins para celebrar, reunir e
                   criar memórias.
                 </p>
               </div>
-              <div className="relative aspect-[16/9] overflow-hidden rounded-ui-hero md:aspect-[4/3] lg:aspect-[1.56]">
+              <figure className="relative aspect-[1.8] overflow-hidden rounded-ui-hero bg-ui-nav md:aspect-[1.26] lg:aspect-[1.43]">
                 <Image
                   src="/catalog/hero.webp"
                   alt="Chácara brasileira com piscina, terraço e jardim em meio às colinas"
@@ -66,15 +63,15 @@ export function HomeView({
                   sizes="(min-width: 1440px) 720px, (min-width: 768px) 56vw, calc(100vw - 32px)"
                   className="object-cover object-[center_58%]"
                 />
-                <span className="absolute right-3 bottom-3 rounded-full bg-ui-fg/85 px-2.5 py-1 text-xs text-white">
+                <figcaption className="absolute top-3 right-3 rounded-full bg-ui-nav px-2.5 py-1 text-xs text-white">
                   Imagem ilustrativa
-                </span>
-              </div>
+                </figcaption>
+              </figure>
             </div>
             <form
               action="/espacos"
               aria-label="Busca inicial"
-              className="mt-4 grid grid-cols-2 gap-3 rounded-ui-panel bg-ui-surface p-3 text-ui-fg sm:p-4 md:grid-cols-[1.25fr_1fr_0.65fr_auto] md:items-end lg:gap-4"
+              className="relative z-10 mt-3 grid grid-cols-2 gap-3 rounded-ui-panel border border-ui-border bg-ui-surface p-3 text-ui-fg shadow-ui-panel sm:p-4 md:mt-[-1.8rem] md:mr-8 md:ml-3 md:grid-cols-[1.25fr_1fr_0.65fr_auto] md:items-end lg:mr-14 lg:gap-4 lg:p-5"
             >
               <div className="col-span-2 grid min-w-0 gap-1.5 sm:col-span-1">
                 <Label htmlFor="home-location">Localização</Label>
@@ -135,11 +132,11 @@ export function HomeView({
           {Boolean(facets?.categories.length) && (
             <section
               aria-labelledby="home-categories-title"
-              className="mt-8 sm:mt-11"
+              className="mt-8 sm:mt-12"
             >
               <h2
                 id="home-categories-title"
-                className="text-2xl font-bold tracking-tight"
+                className="font-display text-3xl tracking-tight sm:text-4xl"
               >
                 Encontre o espaço ideal
               </h2>
@@ -150,7 +147,7 @@ export function HomeView({
                     <li key={id}>
                       <Link
                         href={'/espacos?categoria=' + id}
-                        className="ui-focus group flex min-h-22 flex-col items-center justify-center gap-2 rounded-ui-panel border border-ui-border bg-ui-surface p-3 text-center text-sm font-semibold motion-safe:transition-colors hover:border-ui-primary hover:bg-ui-subtle"
+                        className="ui-focus group flex min-h-20 flex-col items-start justify-center gap-2 rounded-ui-panel border border-ui-border bg-ui-surface p-3.5 text-left text-sm font-semibold motion-safe:transition-colors hover:border-ui-primary hover:bg-ui-subtle sm:p-4"
                       >
                         <span className="grid size-8 shrink-0 place-items-center rounded-ui-control bg-ui-subtle text-ui-primary group-hover:bg-ui-selected">
                           <Icon
@@ -173,7 +170,7 @@ export function HomeView({
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <h2
                 id="home-featured"
-                className="text-2xl font-bold tracking-tight sm:text-[1.9rem]"
+                className="font-display text-3xl tracking-tight sm:text-4xl"
               >
                 Espaços em destaque
               </h2>

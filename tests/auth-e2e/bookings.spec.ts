@@ -114,6 +114,15 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
   await dialog.getByRole('button', { name: 'Enviar solicitação' }).click();
   const receipt = page.getByRole('dialog', { name: 'Solicitação recebida' });
   await expect(receipt.getByText('Guarde sua referência')).toBeVisible();
+  const code = receipt.getByText(/^EL-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/u);
+  await expect(code).toBeVisible();
+  const reference = await code.innerText();
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await receipt.getByRole('button', { name: 'Copiar referência' }).click();
+  await expect(receipt.getByRole('status')).toHaveText('Referência copiada.');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    reference,
+  );
   expect((await availability(page)).unavailable).not.toContain(day);
   await receipt.getByRole('button', { name: 'Voltar ao espaço' }).click();
 
@@ -134,6 +143,17 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
     page.getByText('1 reserva encontrada', { exact: true }),
   ).toBeVisible();
   await expect(page).toHaveURL(/\/admin\/reservas$/u);
+  await page.getByLabel('Referência ou cliente').fill(reference.toLowerCase());
+  await Promise.all([
+    page.waitForResponse(
+      (response) =>
+        response.url().endsWith('/api/owner/reservations') && response.ok(),
+    ),
+    page.getByRole('button', { name: 'Buscar reservas' }).click(),
+  ]);
+  await expect(
+    page.getByText('1 reserva encontrada', { exact: true }),
+  ).toBeVisible();
   await page.getByRole('link', { name, exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/reservas\/[a-f0-9-]+$/u, {
     timeout: 15_000,
@@ -142,6 +162,10 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
     page.getByRole('heading', { name: 'Detalhes da reserva' }),
   ).toBeVisible();
   await expect(page.getByText('Observação fictícia de teste.')).toBeVisible();
+  await page.getByText('Referência completa', { exact: true }).click();
+  await expect(
+    page.getByText(page.url().split('/').at(-1)!, { exact: true }),
+  ).toBeVisible();
   await page
     .getByRole('button', { name: 'Confirmar reserva', exact: true })
     .click();

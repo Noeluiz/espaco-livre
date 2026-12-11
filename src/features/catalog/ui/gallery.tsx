@@ -46,12 +46,12 @@ export function CatalogGallery({ photos }: { photos: Image[] }) {
             className={
               'rounded-ui-panel ' +
               (multiple
-                ? 'aspect-[16/10] md:aspect-[16/9]'
-                : 'aspect-[16/10] md:aspect-[16/7]')
+                ? 'aspect-[4/3] md:aspect-[16/9]'
+                : 'aspect-[4/3] md:aspect-[16/7]')
             }
           />
           <span
-            className="absolute top-3 right-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-ui-primary shadow-ui-panel group-hover:bg-ui-subtle"
+            className="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-semibold text-ui-primary shadow-ui-panel group-hover:bg-ui-subtle"
             aria-hidden="true"
           >
             <Maximize2 className="size-4" />

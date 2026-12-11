@@ -35,7 +35,7 @@ function metricData({ current, previous }: Dashboard) {
         formatSpacePrice,
       ),
       icon: Wallet,
-      emphasis: true,
+      tone: 'receipt',
     },
     {
       label: 'Receita prevista',
@@ -51,6 +51,7 @@ function metricData({ current, previous }: Dashboard) {
       value: formatSpacePrice(current.balance),
       comparison: signed(current.balance - previous.balance, formatSpacePrice),
       icon: ArrowDownToLine,
+      tone: 'balance',
     },
     {
       label: 'Reservas confirmadas',
@@ -91,6 +92,80 @@ function metricData({ current, previous }: Dashboard) {
   ];
 }
 
+function MetricCards({
+  metrics,
+  money,
+}: {
+  metrics: ReturnType<typeof metricData>;
+  money?: boolean;
+}) {
+  return (
+    <div
+      className={
+        money
+          ? 'grid grid-cols-2 gap-2.5 sm:grid-cols-3'
+          : 'grid grid-cols-2 gap-2.5 md:grid-cols-4'
+      }
+    >
+      {metrics.map(({ label, value, comparison, icon: Icon, tone }) => (
+        <Card
+          as="article"
+          key={label}
+          className={
+            'grid min-w-0 content-start gap-1.5 !p-3.5 sm:!p-4 ' +
+            (tone === 'receipt'
+              ? 'col-span-2 !border-ui-nav !bg-ui-nav text-white sm:col-span-1'
+              : tone === 'balance'
+                ? '!bg-ui-warning-bg'
+                : '')
+          }
+        >
+          <h3 className="flex min-w-0 items-center gap-2 text-xs leading-tight font-semibold sm:text-sm">
+            <span
+              className={
+                tone === 'receipt'
+                  ? 'grid size-7 shrink-0 place-items-center rounded-md bg-white/12 text-ui-accent'
+                  : 'grid size-7 shrink-0 place-items-center rounded-md bg-ui-subtle text-ui-primary'
+              }
+            >
+              <Icon className="size-4" aria-hidden="true" />
+            </span>
+            {label}
+          </h3>
+          <p
+            className={
+              money
+                ? 'text-[clamp(1.375rem,2.35vw,2.2rem)] leading-tight font-bold tracking-ui-heading wrap-anywhere tabular-nums'
+                : 'text-xl leading-tight font-bold tracking-tight tabular-nums'
+            }
+          >
+            {value}
+          </p>
+          <p
+            className={
+              'text-xs leading-snug ' +
+              (tone === 'receipt'
+                ? 'text-ui-on-primary-muted'
+                : 'text-ui-muted')
+            }
+          >
+            {comparison ? (
+              <>
+                <strong className="font-semibold">{comparison}</strong> vs.
+                anterior
+              </>
+            ) : label === 'Espaços ativos' ? (
+              'Posição atual'
+            ) : (
+              'Conforme horas disponíveis'
+            )}
+          </p>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
 export function DashboardView({
   data,
   current,
@@ -100,56 +175,35 @@ export function DashboardView({
   current: ReportPeriod;
   previous: ReportPeriod;
 }) {
+  const metrics = metricData(data);
   return (
     <>
-      <p className="mt-4 mb-3 text-sm leading-snug text-ui-muted">
-        <strong className="text-ui-fg">
-          {displayDay(current.start)} a {displayDay(current.end)}
-        </strong>
-        {' · '}Anterior de {displayDay(previous.start)} a{' '}
-        {displayDay(previous.end)}
-      </p>
-      <section
-        aria-label="Indicadores do painel"
-        className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 xl:grid-cols-4"
-      >
-        {metricData(data).map(
-          ({ label, value, comparison, icon: Icon, emphasis }) => (
-            <Card
-              as="article"
-              key={label}
-              className={
-                'grid min-w-0 content-start gap-1.5 !p-3.5 sm:!p-4 ' +
-                (emphasis ? 'bg-ui-subtle' : '')
-              }
-            >
-              <h2 className="flex min-w-0 items-start gap-1.5 text-xs leading-tight font-semibold text-ui-muted sm:text-sm">
-                <Icon
-                  className="size-4 shrink-0 text-ui-primary"
-                  aria-hidden="true"
-                />
-                {label}
-              </h2>
-              <p className="text-[clamp(1rem,2.2vw,1.65rem)] leading-tight font-bold tracking-tight wrap-anywhere text-ui-fg tabular-nums">
-                {value}
-              </p>
-              <p className="text-[0.65rem] leading-tight text-ui-muted">
-                {comparison ? (
-                  <>
-                    <strong className="font-semibold text-ui-primary">
-                      {comparison}
-                    </strong>{' '}
-                    vs. anterior
-                  </>
-                ) : label === 'Espaços ativos' ? (
-                  'Posição atual'
-                ) : (
-                  'Conforme horas disponíveis'
-                )}
-              </p>
-            </Card>
-          ),
-        )}
+      <section aria-label="Indicadores do painel" className="mt-6 grid gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-1">
+          <h2 className="text-lg font-bold tracking-tight">
+            Resultado do período
+          </h2>
+          <p className="text-xs leading-relaxed text-ui-muted">
+            <strong className="text-ui-fg">
+              {displayDay(current.start)} a {displayDay(current.end)}
+            </strong>
+            {' · Anterior de '}
+            {displayDay(previous.start)} a {displayDay(previous.end)}
+          </p>
+        </div>
+        <MetricCards metrics={metrics.slice(0, 3)} money />
+        <MetricCards metrics={metrics.slice(3)} />
+        <details className="rounded-ui-control">
+          <summary className="ui-focus min-h-8 cursor-pointer rounded-sm py-1.5 text-xs font-semibold text-ui-primary">
+            Como os valores são calculados
+          </summary>
+          <p className="max-w-prose text-sm leading-6 text-ui-muted">
+            A receita recebida segue as datas dos recebimentos e dos estornos. A
+            previsão e o saldo pendente seguem o início das reservas confirmadas
+            e concluídas. O saldo desconta os pagamentos líquidos já registrados
+            para essas reservas.
+          </p>
+        </details>
       </section>
       <div className="mt-5 grid items-start gap-4 xl:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)]">
         <FinancialChart series={data.series} />

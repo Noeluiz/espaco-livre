@@ -31,6 +31,7 @@ type Runtime = {
   >;
   fit: () => void;
 };
+const baseTimeoutMs = 8_000;
 const shortPrice = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
   currency: 'BRL',
@@ -102,13 +103,44 @@ export default function MapPanel({
   >('loading');
 
   useEffect(() => {
+    const target = host.current;
+    if (!target) return;
+    const element = target;
     const abort = new AbortController();
     let map: MapInstance | undefined;
-    let observer: ResizeObserver | undefined;
+    let started = false;
+    let frame = 0;
+    let detach = () => {};
+    const visible = () => element.clientWidth > 0 && element.clientHeight > 0;
+    const canRender = () =>
+      !abort.signal.aborted && element.isConnected && visible();
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    function resize() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!canRender()) return;
+        if (map) {
+          map.invalidateSize({ pan: false });
+          return;
+        }
+        if (started) return;
+        started = true;
+        void mount().catch(() => {
+          if (!abort.signal.aborted) setStatus('failed');
+        });
+      });
+    }
+
     async function mount() {
       const Leaflet = await import('leaflet');
-      if (abort.signal.aborted || !host.current) return;
-      map = Leaflet.map(host.current, {
+      if (!canRender()) {
+        started = false;
+        return;
+      }
+      map = Leaflet.map(element, {
         center: [-22.9, -47.1],
         zoom: 6,
         minZoom: 3,
@@ -116,6 +148,11 @@ export default function MapPanel({
         scrollWheelZoom: false,
         zoomControl: false,
         attributionControl: false,
+        trackResize: false,
+        // Leaflet's zoom-transition timeout can run after the map pane is removed.
+        zoomAnimation: false,
+        fadeAnimation: !reduceMotion,
+        inertia: !reduceMotion,
       });
       const current = map;
       const markers: Runtime['markers'] = new Map();
@@ -144,9 +181,13 @@ export default function MapPanel({
             event.stopPropagation();
             onSelect(point.slug);
           });
-          button.addEventListener('focus', () =>
-            current.panInside(position, { padding: [55, 52], animate: false }),
-          );
+          button.addEventListener('focus', () => {
+            if (canRender())
+              current.panInside(position, {
+                padding: [55, 52],
+                animate: false,
+              });
+          });
         }
         const content = document.createElement('span');
         content.className = 'catalog-pin-content';
@@ -177,24 +218,33 @@ export default function MapPanel({
           current.setView([points[0].latitude, points[0].longitude], 8);
       };
       fit();
-      separateLabels(current, markers);
-      current.on('moveend', () => separateLabels(current, markers));
-      const labelCities = () =>
-        host.current?.classList.toggle(
-          'catalog-map-show-cities',
-          current.getZoom() >= 7,
-        );
+      const placeLabels = () => {
+        if (canRender()) separateLabels(current, markers);
+      };
+      placeLabels();
+      current.on('moveend', placeLabels);
+      const labelCities = () => {
+        if (canRender())
+          element.classList.toggle(
+            'catalog-map-show-cities',
+            current.getZoom() >= 7,
+          );
+      };
       labelCities();
       current.on('zoomend', labelCities);
+      detach = () => {
+        current.off('moveend', placeLabels);
+        current.off('zoomend', labelCities);
+        element.classList.remove('catalog-map-show-cities');
+      };
       runtime.current = { map: current, markers, fit };
-      observer = new ResizeObserver(() =>
-        current.invalidateSize({ pan: false, debounceMoveend: true }),
-      );
-      observer.observe(host.current);
       setStatus('ready');
       try {
         const response = await fetch('/maps/brasil.geojson', {
-          signal: abort.signal,
+          signal: AbortSignal.any([
+            abort.signal,
+            AbortSignal.timeout(baseTimeoutMs),
+          ]),
         });
         if (!response.ok) throw new Error('Base indisponível');
         const areas: FeatureCollection<Geometry, Area> = await response.json();
@@ -242,7 +292,10 @@ export default function MapPanel({
       }
       try {
         const response = await fetch('/maps/rodovias.geojson', {
-          signal: abort.signal,
+          signal: AbortSignal.any([
+            abort.signal,
+            AbortSignal.timeout(baseTimeoutMs),
+          ]),
         });
         if (!response.ok) return;
         const roads: Feature<MultiLineString> = await response.json();
@@ -260,20 +313,23 @@ export default function MapPanel({
         // A camada complementar pode faltar sem afetar o mapa regional.
       }
     }
-    void mount().catch(() => {
-      if (!abort.signal.aborted) setStatus('failed');
-    });
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
+    resize();
     return () => {
       abort.abort();
-      observer?.disconnect();
-      map?.remove();
+      observer.disconnect();
+      cancelAnimationFrame(frame);
       runtime.current = null;
+      detach();
+      map?.remove();
     };
   }, [points, onSelect, browse]);
 
   useEffect(() => {
     const active = runtime.current;
-    if (!active) return;
+    if (!active || !host.current?.clientWidth || !host.current.clientHeight)
+      return;
     for (const [slug, { marker, button }] of active.markers) {
       const chosen = selected === slug;
       if (onSelect) button.setAttribute('aria-pressed', String(chosen));

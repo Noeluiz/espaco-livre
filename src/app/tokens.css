@@ -1,20 +1,23 @@
 @layer base {
   :root {
-    --ds-primary: #174d3b;
-    --ds-primary-hover: #123f30;
-    --ds-primary-active: #0e3427;
+    --ds-primary: #1b513b;
+    --ds-primary-hover: #174331;
+    --ds-primary-active: #112f24;
     --ds-on-primary: #fff;
-    --ds-background: #f5f7f3;
+    --ds-background: #f6f7f3;
     --ds-surface: #fff;
-    --ds-surface-subtle: #edf2ed;
-    --ds-hover: #e6eee7;
-    --ds-selected: #dcebe0;
-    --ds-fg: #172e29;
-    --ds-fg-muted: #52665d;
-    --ds-border: #dce5dc;
-    --ds-border-control: #718679;
-    --ds-focus: #236451;
+    --ds-surface-subtle: #edf3eb;
+    --ds-hover: #e5eee4;
+    --ds-selected: #dcebdc;
+    --ds-fg: #192d24;
+    --ds-fg-muted: #4e6257;
+    --ds-border: #dbe4da;
+    --ds-border-control: #75867a;
+    --ds-focus: #276b50;
     --ds-muted-on-primary: #d8eadd;
+    --ds-paper: #f7f4eb;
+    --ds-accent: #e1edc6;
+    --ds-nav: #142f25;
     --ds-disabled: #ebf0eb;
     --ds-disabled-fg: #52665d;
     --ds-success: #225c3b;
@@ -38,10 +41,10 @@
     --ds-space: 0.25rem;
     --ds-target-size: 2.75rem;
     --ds-radius-control: 0.625rem;
-    --ds-radius-panel: 0.875rem;
-    --ds-radius-hero: 1.25rem;
-    --ds-shadow-panel: 0 1px 2px #172e290a;
-    --ds-shadow-overlay: 0 16px 56px #142e2933;
+    --ds-radius-panel: 1rem;
+    --ds-radius-hero: 1.5rem;
+    --ds-shadow-panel: 0 1px 2px #192d2408, 0 4px 12px #192d2405;
+    --ds-shadow-overlay: 0 14px 42px #142e2929;
     --ds-focus-width: 2px;
     --ds-focus-offset: 3px;
   }
@@ -63,6 +66,9 @@
   --color-ui-control: var(--ds-border-control);
   --color-ui-focus: var(--ds-focus);
   --color-ui-on-primary-muted: var(--ds-muted-on-primary);
+  --color-ui-paper: var(--ds-paper);
+  --color-ui-accent: var(--ds-accent);
+  --color-ui-nav: var(--ds-nav);
   --color-ui-disabled: var(--ds-disabled);
   --color-ui-disabled-fg: var(--ds-disabled-fg);
   --color-ui-success: var(--ds-success);

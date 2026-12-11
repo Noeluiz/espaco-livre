@@ -36,6 +36,35 @@ async function pay(page: Page, value: string) {
   return modal;
 }
 
+test.describe('datas brasileiras', () => {
+  test.use({ locale: 'en-US' });
+  test('valida a apresentação DD/MM/AAAA e envia apenas a data civil em ISO', async ({
+    page,
+  }) => {
+    await login(page);
+    await page.getByLabel('Período', { exact: true }).selectOption('custom');
+    const start = page.getByLabel('Data inicial');
+    const end = page.getByLabel('Data final');
+    await expect(start).toHaveValue(/^\d{2}\/\d{2}\/\d{4}$/u);
+    await start.fill('31/02/2026');
+    await end.focus();
+    await expect(page.getByRole('main').getByRole('alert')).toContainText(
+      'Informe uma data válida',
+    );
+    await expect(start).toHaveAttribute('aria-invalid', 'true');
+    await start.fill('01022001');
+    await expect(start).toHaveValue('01/02/2001');
+    await end.fill('04/02/2001');
+    await page
+      .getByRole('button', { name: 'Aplicar filtros', exact: true })
+      .click();
+    await expect(page).toHaveURL(/start=2001-02-01&end=2001-02-04/u);
+    await expect(
+      page.getByText('01/02/2001 a 04/02/2001', { exact: true }),
+    ).toBeVisible();
+  });
+});
+
 test('registra parcial e integral, orienta excesso de saldo e preserva estorno no histórico', async ({
   page,
 }, info) => {

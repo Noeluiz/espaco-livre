@@ -1,6 +1,8 @@
 # Reservas e disponibilidade
 
-Na página de um espaço ativo, o visitante escolhe o primeiro e o último dia, indica os convidados e envia nome, e-mail, telefone, tipo de evento e observações opcionais. Uma única data corresponde a uma diária. A confirmação apresenta uma referência aleatória e o valor calculado pelo servidor. A solicitação nasce pendente, e a confirmação depende do proprietário.
+A confirmação pública apresenta um código copiável no formato `EL-XXXX-XXXX-XXXX`, derivado dos 12 últimos dígitos hexadecimais do UUID. **Referência completa** exibe o UUID da solicitação. O código e o UUID funcionam nas buscas administrativas com o escopo de titularidade existente. Se duas reservas tiverem o mesmo código curto, a busca lista ambas e o UUID distingue cada uma. Os calendários exibem o dia selecionado e os limites do período, preservando as regras de fuso do espaço.
+
+Na página de um espaço ativo, o visitante escolhe o primeiro e o último dia, indica os convidados e envia nome, e-mail, telefone, tipo de evento e observações opcionais. Uma única data corresponde a uma diária. A confirmação informa o valor calculado pelo servidor. A solicitação nasce pendente, e a confirmação depende do proprietário.
 
 No painel, **Reservas** permite buscar por referência ou nome, filtrar por espaço, status e intervalo, ordenar e navegar pelas páginas. Os detalhes exibem período, contato, valor e histórico ao proprietário do espaço. O **Calendário de ocupação** separa pendentes, confirmadas, concluídas e bloqueios manuais. Selecionar um dia mostra os eventos e permite abrir os detalhes da reserva ou liberar um bloqueio. [Rotas e módulos](ARCHITECTURE.md)
 

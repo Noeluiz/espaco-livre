@@ -45,17 +45,24 @@ export function CatalogForm({
       {filters.view === 'mapa' && (
         <input type="hidden" name="vista" value="mapa" />
       )}
-      <div className="grid grid-cols-2 items-end gap-3 p-3 sm:p-4 lg:grid-cols-[1.5fr_1fr_0.75fr_0.95fr_auto]">
+      <div className="grid grid-cols-2 items-end gap-2.5 p-3 sm:p-4 lg:grid-cols-[1.65fr_1fr_0.75fr_0.95fr_auto]">
         <div className="col-span-2 lg:col-span-1">
           <Field id="catalog-term" label="Nome ou localização">
-            <Input
-              id="catalog-term"
-              name="q"
-              type="search"
-              defaultValue={filters.term}
-              placeholder="Ex.: chácara ou Campinas"
-              maxLength={120}
-            />
+            <div className="relative">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 left-3 size-4 text-ui-muted"
+              />
+              <Input
+                id="catalog-term"
+                name="q"
+                type="search"
+                defaultValue={filters.term}
+                placeholder="Ex.: chácara ou Campinas"
+                maxLength={120}
+                className="pl-9"
+              />
+            </div>
           </Field>
         </div>
         <Field id="catalog-type" label="Categoria">
@@ -103,7 +110,7 @@ export function CatalogForm({
         open={(advanced && filters.view !== 'mapa') || undefined}
         className="group border-t border-ui-border"
       >
-        <summary className="ui-focus flex min-h-ui-target cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-sm font-semibold text-ui-primary [&::-webkit-details-marker]:hidden">
+        <summary className="ui-focus flex min-h-ui-target cursor-pointer list-none items-center gap-2 rounded-b-ui-panel bg-ui-subtle/60 px-4 py-2.5 text-sm font-semibold text-ui-primary hover:bg-ui-subtle group-open:rounded-none [&::-webkit-details-marker]:hidden">
           <SlidersHorizontal className="size-4" aria-hidden="true" /> Mais
           filtros
           <ChevronDown

@@ -5,13 +5,14 @@ import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { Avatar } from '@/components/ui/avatar';
 import { Alert, Badge, EmptyState } from '@/components/ui/feedback';
-import { Card } from '@/components/ui/layout';
-import { Spinner } from '@/components/ui/loading';
+import { Card, PageHeader } from '@/components/ui/layout';
+import { Skeleton } from '@/components/ui/loading';
 import { bookingSpaces } from '@/features/bookings/owner';
 import { dashboard } from '@/features/finance/dashboard';
 import { financeId, periodFromQuery } from '@/features/finance/contracts';
 import { DashboardFilters } from '@/features/finance/ui/dashboard-filters';
 import { DashboardView } from '@/features/finance/ui/dashboard-view';
+import { SpaceLink } from '@/features/spaces/ui/space-links';
 import type { Database } from '@/server/db/connection';
 import { getOwner, ownerAuthContext } from '@/server/auth';
 import { listOwnerSpaces } from '@/server/auth/owners';
@@ -99,49 +100,52 @@ export default async function OwnerPage({ searchParams }: PageProps<'/admin'>) {
 
   return (
     <AdminFrame section="overview">
-      <header>
-        <h1 className="text-[clamp(1.65rem,3.5vw,2.2rem)] leading-tight font-bold tracking-ui-heading">
-          Painel do proprietário
-        </h1>
-        <p className="mt-1 text-sm text-ui-muted">
-          Acompanhe reservas, ocupação e recebimentos dos seus espaços.
-        </p>
-      </header>
+      <PageHeader
+        title="Painel do proprietário"
+        description="Acompanhe reservas, ocupação e recebimentos dos seus espaços."
+        actions={
+          <div className="flex items-center gap-2">
+            <Avatar decorative name={owner.name} />
+            <span className="text-sm font-semibold">{owner.name}</span>
+          </div>
+        }
+      />
       <Suspense
         fallback={
-          <p role="status" className="mt-5 flex items-center gap-2">
-            <Spinner /> Carregando indicadores…
-          </p>
+          <div role="status" className="mt-5 grid gap-3">
+            <span className="sr-only">Carregando indicadores…</span>
+            <Skeleton className="h-20" />
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <Skeleton className="h-25" />
+              <Skeleton className="h-25" />
+              <Skeleton className="h-25" />
+            </div>
+          </div>
         }
       >
         <Overview db={db} ownerId={owner.id} query={query} />
       </Suspense>
-      <Card as="article" className="mt-6 flex flex-wrap items-center gap-4">
-        <Avatar decorative name={owner.name} />
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold">{owner.name}</p>
-          <p className="break-all text-sm text-ui-muted">{owner.email}</p>
-        </div>
-        <Badge tone="success" dot>
-          Sessão ativa
-        </Badge>
-      </Card>
       <section
         id="seus-espacos"
         aria-labelledby="owner-spaces-title"
         className="mt-8 scroll-mt-5"
       >
-        <h2
-          id="owner-spaces-title"
-          className="mb-3 text-ui-heading font-bold tracking-ui-heading"
-        >
-          Seus espaços
-        </h2>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3">
+          <h2
+            id="owner-spaces-title"
+            className="text-lg font-bold tracking-tight"
+          >
+            Seus espaços
+          </h2>
+          <SpaceLink href="/admin/espacos" kind="text">
+            Gerenciar espaços
+          </SpaceLink>
+        </div>
         {spaces.length ? (
-          <ul className="grid gap-3">
+          <ul className="grid gap-2 sm:grid-cols-2">
             {spaces.map((space) => (
               <li key={space.id}>
-                <Card className="flex flex-wrap items-center justify-between gap-3">
+                <Card className="flex flex-wrap items-center justify-between gap-2 !p-3.5">
                   <Link
                     href={`/admin/espacos/${space.id}`}
                     className="ui-focus inline-flex items-center gap-2 rounded-ui-control font-medium hover:underline"

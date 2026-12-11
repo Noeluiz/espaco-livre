@@ -11,6 +11,7 @@ import {
   sql,
 } from 'drizzle-orm';
 import { z } from 'zod';
+import { referenceSuffix } from './reference';
 import type { Database } from '../../server/db/connection';
 import {
   occupancies,
@@ -86,6 +87,7 @@ export async function listBookings(
   filters: z.infer<typeof ownerFilters>,
 ) {
   const pattern = '%' + filters.q.replace(/[\\_%]/gu, '\\$&') + '%';
+  const reference = referenceSuffix(filters.q);
   const where = and(
     eq(spaces.ownerId, ownerId),
     filters.space ? eq(spaces.id, filters.space) : undefined,
@@ -100,6 +102,9 @@ export async function listBookings(
       ? or(
           sql`${reservations.id}::text ilike ${pattern}`,
           sql`${reservations.customerName} ilike ${pattern}`,
+          reference
+            ? sql`right(${reservations.id}::text, 12) = ${reference}`
+            : undefined,
         )
       : undefined,
   );

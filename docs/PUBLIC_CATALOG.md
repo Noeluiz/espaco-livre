@@ -1,5 +1,7 @@
 # Catálogo público
 
+A página inicial usa uma composição editorial com fotografia de demonstração e a busca reunida em uma faixa. Catálogo, galeria e detalhes repetem a mesma hierarquia de localização, capacidade e diária. Os detalhes mantêm disponibilidade, comodidades e regras de utilização acessíveis em tela estreita.
+
 A Home em `/` busca por localização, categoria e capacidade e encaminha a seleção para `/espacos`. Ela apresenta os destaques do banco, atalhos de categoria, uma explicação da plataforma e acesso à área administrativa. O catálogo independente combina busca por nome ou localização, cidade, UF, categoria, capacidade mínima, faixa em reais, comodidades e três ordens. Os filtros ativos podem ser removidos individualmente pela URL. O resultado mostra somente espaços ativos. As páginas de detalhes usam slugs estáveis e únicos do cadastro.
 
 Na Etapa 7, a página de detalhes passa a consultar a disponibilidade do espaço e pode receber solicitações pendentes. O painel mostra o total estimado e o calendário revela apenas os dias ocupados. A confirmação depende do proprietário. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)

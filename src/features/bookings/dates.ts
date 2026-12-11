@@ -1,3 +1,7 @@
+import { formatCivilDay } from '../../lib/civil-date';
+
+export { validCalendarDay } from '../../lib/civil-date';
+
 const dayMs = 86_400_000;
 export const bookingHorizon = 365;
 export const maximumDays = 30;
@@ -12,19 +16,6 @@ export function addDays(day: string, amount: number) {
 export function daysBetween(start: string, end: string) {
   return (
     (Date.parse(end + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / dayMs
-  );
-}
-
-export function validCalendarDay(value: string) {
-  if (
-    !/^\d{4}-\d{2}-\d{2}$/u.test(value) ||
-    value < '1900-01-01' ||
-    value > '9998-12-31'
-  )
-    return false;
-  const time = Date.parse(value + 'T00:00:00Z');
-  return (
-    Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value
   );
 }
 
@@ -54,17 +45,13 @@ export function monthDays(month: string) {
   };
 }
 
-const dateLabel = new Intl.DateTimeFormat('pt-BR', {
+export const displayDay = formatCivilDay;
+const longDate = new Intl.DateTimeFormat('pt-BR', {
   timeZone: 'UTC',
-  dateStyle: 'medium',
+  dateStyle: 'full',
 });
-export const displayDay = (day: string) =>
-  dateLabel.format(new Date(day + 'T00:00:00Z'));
 export const longDay = (day: string) =>
-  new Intl.DateTimeFormat('pt-BR', {
-    timeZone: 'UTC',
-    dateStyle: 'full',
-  }).format(new Date(day + 'T00:00:00Z'));
+  longDate.format(new Date(day + 'T00:00:00Z'));
 export const displayMonth = (month: string) =>
   new Intl.DateTimeFormat('pt-BR', {
     timeZone: 'UTC',

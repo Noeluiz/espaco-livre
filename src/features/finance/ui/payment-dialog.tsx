@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Alert } from '@/components/ui/feedback';
+import { DateInput } from '@/components/ui/date-input';
 import { Input, Label, Select, Textarea } from '@/components/ui/form';
 import { formatSpacePrice, priceInReais } from '@/features/spaces/schema';
 import { methods, paymentInput, reversalInput } from '../contracts';
@@ -138,8 +139,10 @@ export function PaymentDialog({
           reversal
             ? 'O estorno de ' +
               formatSpacePrice(reversal.amount) +
-              ' recompõe o saldo e preserva o lançamento original.'
-            : 'Saldo disponível de ' + formatSpacePrice(balance) + '.'
+              ' recompõe o saldo deste controle e preserva o lançamento original.'
+            : 'Registre um pagamento já recebido por fora do EspaçoLivre. Saldo disponível de ' +
+              formatSpacePrice(balance) +
+              '.'
         }
         open={open}
         onOpenChange={(next) => {
@@ -201,11 +204,9 @@ export function PaymentDialog({
                 </div>
                 <div className="grid min-w-0 gap-1">
                   <Label htmlFor="finance-day">Data do recebimento</Label>
-                  <Input
-                    className="min-w-0"
+                  <DateInput
                     id="finance-day"
                     name="day"
-                    type="date"
                     max={today}
                     defaultValue={today}
                     required

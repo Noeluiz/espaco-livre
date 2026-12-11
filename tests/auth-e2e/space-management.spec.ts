@@ -20,6 +20,9 @@ async function signIn(page: Page, account: 'serra' | 'vale') {
   await page.getByLabel('Senha', { exact: true }).fill(password!);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/admin$/);
+  await expect(
+    page.getByRole('heading', { name: 'Painel do proprietário' }),
+  ).toBeVisible();
 }
 
 async function expectResponsive(page: Page) {

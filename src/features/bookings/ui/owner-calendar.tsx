@@ -53,7 +53,7 @@ export function OwnerCalendar({
 
   return (
     <>
-      <div className="mt-5 flex flex-wrap items-end justify-between gap-3">
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-3 rounded-ui-panel border border-ui-border bg-ui-surface p-3 shadow-ui-panel sm:p-4">
         <div className="grid w-full max-w-xs gap-1">
           <Label htmlFor="calendar-space">Espaço</Label>
           <Select
@@ -71,7 +71,7 @@ export function OwnerCalendar({
         <BlockActions spaceId={spaceId} day={day} today={today} />
       </div>
       <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
-        <Card>
+        <Card className="!p-3 sm:!p-5">
           <div className="mb-4 flex items-center justify-between gap-1">
             <SpaceLink
               kind="text"
@@ -108,14 +108,25 @@ export function OwnerCalendar({
                     items.length +
                     (items.length === 1 ? ' evento' : ' eventos')
                   }
+                  aria-current={date === today ? 'date' : undefined}
                   className={
-                    'ui-focus grid min-h-11 min-w-0 place-content-start rounded-md border p-0.5 text-left text-xs font-semibold sm:min-h-16 sm:p-2 ' +
+                    'ui-focus grid min-h-[2.65rem] min-w-0 place-content-start rounded-md border p-1 text-left text-xs font-semibold tabular-nums sm:min-h-16 sm:p-2 ' +
                     (date === day
                       ? 'border-ui-primary bg-ui-selected text-ui-primary'
-                      : 'border-ui-border bg-ui-surface hover:bg-ui-subtle')
+                      : types.length
+                        ? 'border-ui-border bg-ui-subtle hover:bg-ui-selected'
+                        : 'border-ui-border bg-ui-surface hover:bg-ui-subtle')
                   }
                 >
-                  <span>{Number(date.slice(-2))}</span>
+                  <span
+                    className={
+                      date === today
+                        ? 'underline decoration-2 underline-offset-2'
+                        : undefined
+                    }
+                  >
+                    {Number(date.slice(-2))}
+                  </span>
                   <span
                     className="mt-1 flex flex-wrap gap-0.5"
                     aria-hidden="true"
@@ -135,7 +146,7 @@ export function OwnerCalendar({
           />
           <div className="mt-4 flex flex-wrap gap-2" aria-label="Legenda">
             {Object.entries(eventTypes).map(([type, spec]) => (
-              <Badge key={type} tone={spec.tone} dot>
+              <Badge key={type} tone={spec.tone}>
                 <span
                   className={'size-1.5 rounded-full ' + spec.dot}
                   aria-hidden="true"

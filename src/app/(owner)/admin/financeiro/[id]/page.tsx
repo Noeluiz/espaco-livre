@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Badge, EmptyState } from '@/components/ui/feedback';
 import { Card } from '@/components/ui/layout';
 import { displayDay, localToday } from '@/features/bookings/dates';
+import { ReservationReference } from '@/features/bookings/ui/reservation-reference';
 import {
   financeId,
   formatInstant,
@@ -36,9 +37,17 @@ export default async function ReservationFinance({
   if (!reservation) notFound();
   const today = localToday(reportZone);
   const values = [
-    ['Valor acordado', reservation.agreed],
-    ['Recebido líquido', reservation.received],
-    ['Saldo restante', reservation.balance],
+    ['Valor acordado', reservation.agreed, ''],
+    [
+      'Recebido líquido',
+      reservation.received,
+      '!bg-ui-success-bg !border-ui-success/25 text-ui-success',
+    ],
+    [
+      'Saldo restante',
+      reservation.balance,
+      '!bg-ui-warning-bg !border-ui-warning/20 text-ui-warning',
+    ],
   ] as const;
   return (
     <AdminFrame section="finance">
@@ -53,17 +62,17 @@ export default async function ReservationFinance({
           <p className="mt-1 text-sm wrap-anywhere text-ui-muted">
             {reservation.name} · {reservation.space}
           </p>
-          <p className="mt-1 text-xs wrap-anywhere text-ui-muted">
-            {reservation.id}
-          </p>
+          <div className="mt-2">
+            <ReservationReference id={reservation.id} />
+          </div>
         </div>
         <FinanceBadge situation={reservation.situation} />
       </header>
       <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-        {values.map(([label, value]) => (
-          <Card key={label} className="!p-4">
-            <dt className="text-sm font-semibold text-ui-muted">{label}</dt>
-            <dd className="mt-1 text-xl font-bold tracking-tight wrap-anywhere text-ui-primary">
+        {values.map(([label, value, tone]) => (
+          <Card key={label} className={'!p-4 ' + tone}>
+            <dt className="text-sm font-semibold">{label}</dt>
+            <dd className="mt-1 text-xl font-bold tracking-tight wrap-anywhere tabular-nums">
               {formatSpacePrice(value)}
             </dd>
           </Card>
@@ -111,7 +120,7 @@ export default async function ReservationFinance({
                         </p>
                       </div>
                       {entry.reversedAt ? (
-                        <Badge tone="neutral">Estornado</Badge>
+                        <Badge tone="danger">Estornado</Badge>
                       ) : (
                         <PaymentDialog
                           key={entry.id}
@@ -133,7 +142,7 @@ export default async function ReservationFinance({
                       </p>
                     )}
                     {entry.reversedAt && (
-                      <div className="rounded-ui-control bg-ui-subtle p-3">
+                      <div className="rounded-ui-control border-l-3 border-ui-danger bg-ui-danger-bg p-3 text-ui-danger">
                         <p className="text-sm font-semibold">
                           Estorno de {formatSpacePrice(entry.amountCents)}
                         </p>
