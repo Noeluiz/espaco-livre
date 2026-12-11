@@ -40,7 +40,7 @@ export function CatalogCard({
           picture={space.photo}
           eager={eager}
           className={
-            (compact ? 'h-full min-h-28 w-full ' : 'aspect-[16/10] ') +
+            (compact ? 'h-full min-h-28 w-full ' : 'aspect-[1.48] ') +
             '[&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-300 group-hover:[&_img]:motion-safe:scale-[1.035]'
           }
         />
@@ -58,7 +58,7 @@ export function CatalogCard({
       >
         <div>
           {space.category && (
-            <p className="mb-1.5 text-xs font-semibold text-ui-primary">
+            <p className="mb-1 inline-flex rounded-full bg-ui-subtle px-2.5 py-1 text-[0.7rem] font-semibold text-ui-primary">
               {space.category}
             </p>
           )}
@@ -82,9 +82,9 @@ export function CatalogCard({
             </span>
           </p>
         </div>
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ui-border pt-3">
+        <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 border-t border-ui-border pt-2.5">
           <p className="text-ui-primary">
-            <strong className="text-lg">
+            <strong className="text-lg tabular-nums">
               {formatSpacePrice(space.priceCents)}
             </strong>{' '}
             <span className="text-xs text-ui-muted">/ diária</span>

@@ -109,7 +109,7 @@ export function GalleryEditor({
           {images.map((image, position) => (
             <li
               key={image.id}
-              className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 rounded-ui-control border border-ui-border p-3 sm:grid-cols-[6rem_minmax(0,1fr)_auto]"
+              className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-3 rounded-ui-control border border-ui-border bg-ui-canvas p-3 sm:grid-cols-[6rem_minmax(0,1fr)] 2xl:grid-cols-[6rem_minmax(0,1fr)_auto]"
             >
               <SpaceCover
                 url={image.preview}
@@ -140,7 +140,7 @@ export function GalleryEditor({
                   }
                 />
               </div>
-              <div className="col-span-2 flex flex-wrap items-center justify-end gap-1 sm:col-span-1 sm:self-center">
+              <div className="col-span-2 flex flex-wrap items-center justify-end gap-1 2xl:col-span-1 2xl:self-center">
                 <IconButton
                   label={'Definir imagem ' + (position + 1) + ' como capa'}
                   icon={<Star />}

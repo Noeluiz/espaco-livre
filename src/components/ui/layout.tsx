@@ -87,7 +87,7 @@ export function PageHeader({
           className={classes(
             'font-bold tracking-ui-heading',
             Heading === 'h1'
-              ? 'text-ui-display leading-[1.05] sm:text-ui-display-md lg:text-ui-display-lg'
+              ? 'ui-page-title text-ui-display leading-[1.05] sm:text-ui-display-md lg:text-ui-display-lg'
               : 'text-ui-heading leading-tight',
             tone === 'inverted' ? 'text-ui-on-primary' : 'text-ui-fg',
           )}

@@ -111,7 +111,7 @@ export default async function SpacesPage({
               <option value="inativos">Inativos</option>
             </Select>
           </div>
-          <Button type="submit" variant="outline">
+          <Button type="submit" variant="secondary" leadingIcon={<Search />}>
             Filtrar
           </Button>
         </form>
@@ -173,13 +173,13 @@ export default async function SpacesPage({
                 <li
                   key={space.id}
                   className={
-                    'grid grid-cols-2 gap-x-4 gap-y-3 border-ui-border px-4 py-4 sm:px-5 ' +
+                    'grid grid-cols-2 gap-x-4 gap-y-3 border-ui-border px-4 py-4 even:bg-ui-canvas/60 sm:px-5 md:py-3 ' +
                     columns
                   }
                 >
                   <div className="col-span-2 flex min-w-0 items-center gap-3 md:col-span-1">
                     <SpaceCover
-                      className="h-14 w-[4.5rem] sm:h-16 sm:w-[5.5rem]"
+                      className="h-16 w-[5.25rem] sm:h-17 sm:w-[5.5rem]"
                       alt={space.imageAlt ?? ''}
                       url={
                         space.imageId &&
@@ -207,11 +207,15 @@ export default async function SpacesPage({
                     </div>
                   </div>
                   <p className="text-sm text-ui-muted">
-                    <span className="sr-only">Capacidade </span>
+                    <span className="mb-0.5 block text-xs text-ui-muted md:sr-only">
+                      Capacidade{' '}
+                    </span>
                     {space.capacity} pessoas
                   </p>
-                  <p className="text-sm font-semibold">
-                    <span className="sr-only">Diária </span>
+                  <p className="text-sm font-semibold tabular-nums">
+                    <span className="mb-0.5 block text-xs font-normal text-ui-muted md:sr-only">
+                      Diária{' '}
+                    </span>
                     {formatSpacePrice(space.priceCents)}
                   </p>
                   <p>

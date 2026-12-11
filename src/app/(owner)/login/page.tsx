@@ -1,5 +1,6 @@
 import { Building2, LockKeyhole } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Card, Container } from '@/components/ui/layout';
@@ -35,16 +36,16 @@ export default async function LoginPage() {
           </p>
         </Container>
       </header>
-      <main>
-        <Container className="grid items-center gap-7 pt-8 pb-12 sm:pt-14 lg:grid-cols-[minmax(24rem,1fr)_minmax(0,1fr)] lg:gap-8">
-          <Card className="w-full max-w-xl sm:p-8">
+      <main className="min-h-[calc(100svh-4.25rem)] bg-ui-paper">
+        <Container className="grid min-h-[calc(100svh-4.25rem)] items-center gap-8 py-8 sm:py-12 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-14">
+          <Card className="mx-auto w-full max-w-md !p-5 sm:!p-9">
             <span
               aria-hidden="true"
               className="mb-5 grid size-11 place-items-center rounded-ui-control bg-ui-selected text-ui-primary"
             >
               <LockKeyhole className="size-5" />
             </span>
-            <h1 className="text-[clamp(1.8rem,5vw,2.65rem)] leading-[1.1] font-bold tracking-ui-heading">
+            <h1 className="text-[clamp(1.8rem,4vw,2.45rem)] leading-[1.1] font-bold tracking-ui-heading text-balance">
               Bem-vindo de volta
             </h1>
             <p className="mt-2 mb-7 text-sm leading-6 text-ui-muted">
@@ -52,14 +53,19 @@ export default async function LoginPage() {
             </p>
             <LoginForm />
           </Card>
-          <div
-            aria-hidden="true"
-            className="relative hidden min-h-104 overflow-hidden rounded-ui-hero bg-ui-primary lg:block [background-image:radial-gradient(ellipse_at_80%_18%,var(--ds-primary),var(--ds-primary-active))]"
-          >
-            <div className="absolute inset-0 opacity-45 [background-image:linear-gradient(to_right,#ffffff1f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff1f_1px,transparent_1px)] [background-size:30px_30px] [mask-image:linear-gradient(110deg,transparent,#000)]" />
-            <div className="absolute right-[12%] bottom-[-32%] aspect-square w-[70%] rounded-full border-29 border-white/12" />
-            <div className="absolute right-[27%] bottom-[-20%] aspect-square w-[54%] rounded-full border-2 border-white/24" />
-          </div>
+          <figure className="relative hidden min-h-[34rem] overflow-hidden rounded-ui-hero bg-ui-nav lg:block">
+            <Image
+              src="/catalog/hero.webp"
+              alt="Chácara com piscina e terraço ao entardecer"
+              fill
+              loading="eager"
+              sizes="(min-width: 1280px) 620px, (min-width: 1024px) 50vw, 0px"
+              className="object-cover"
+            />
+            <figcaption className="absolute right-4 bottom-4 rounded-full bg-ui-nav px-3 py-1.5 text-xs text-ui-on-primary">
+              Imagem ilustrativa
+            </figcaption>
+          </figure>
         </Container>
       </main>
     </>

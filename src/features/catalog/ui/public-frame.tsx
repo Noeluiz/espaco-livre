@@ -86,22 +86,22 @@ export function PublicFrame({
         </Container>
       </header>
       {children}
-      <footer className="border-t border-ui-border bg-ui-surface">
-        <Container className="flex max-w-[90rem] flex-wrap items-start justify-between gap-5 py-8">
+      <footer className="border-t border-white/15 bg-ui-nav text-ui-on-primary [--ds-focus:var(--ds-accent)]">
+        <Container className="flex max-w-[90rem] flex-wrap items-start justify-between gap-5 py-9 sm:py-12">
           <div>
             <Link
               href="/"
-              className="ui-focus rounded-sm font-bold text-ui-primary"
+              className="ui-focus rounded-sm font-extrabold text-ui-on-primary"
             >
               EspaçoLivre
             </Link>
-            <p className="mt-1 text-sm text-ui-muted">
+            <p className="mt-1 text-sm text-ui-on-primary-muted">
               Espaços para encontros e celebrações.
             </p>
           </div>
           <nav
             aria-label="Rodapé"
-            className="flex flex-wrap gap-x-5 gap-y-2 text-sm"
+            className="flex flex-wrap items-center gap-x-5 text-sm"
           >
             <Link className="ui-focus rounded-sm py-2 hover:underline" href="/">
               Início

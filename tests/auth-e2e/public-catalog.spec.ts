@@ -240,3 +240,28 @@ test('serve apenas os detalhes e as fotos publicados sem sessão', async ({
     ).status(),
   ).toBe(401);
 });
+
+test('monta e desmonta o mapa após redimensionar sem erros do Leaflet', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.stack ?? error.message));
+  await page.goto(fixture);
+  const map = page.getByRole('region', {
+    name: 'Mapa interativo de localização aproximada',
+  });
+  for (const width of [320, 768, 390]) {
+    await page.getByRole('button', { name: 'Mostrar mapa' }).click();
+    await expect(map.getByText(/R\$\s*850/)).toBeVisible();
+    await page.setViewportSize({ width, height: 900 });
+    await page.getByRole('button', { name: 'Aproximar mapa' }).click();
+    await page.getByRole('button', { name: 'Ocultar mapa' }).click();
+    await expect(map).toHaveCount(0);
+  }
+  await page.getByRole('link', { name: 'Voltar ao catálogo' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Explore espaços' }),
+  ).toBeVisible();
+  await fits(page);
+  expect(errors).toEqual([]);
+});

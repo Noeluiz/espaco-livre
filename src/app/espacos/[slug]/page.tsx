@@ -10,6 +10,7 @@ import {
   Wifi,
   Warehouse,
   Bath,
+  CalendarDays,
   Check,
 } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -73,7 +74,7 @@ export default async function DetailPage({
   const back = '/espacos' + catalogQuery(filters);
   const locality = publicPlace(space.city, space.state);
   return (
-    <main id="conteudo">
+    <main id="conteudo" tabIndex={-1}>
       <Container className="max-w-[90rem] pt-6 pb-14 sm:pt-8">
         <SpaceLink
           href={back}
@@ -83,13 +84,13 @@ export default async function DetailPage({
         >
           <ArrowLeft aria-hidden="true" className="size-4" /> Voltar ao catálogo
         </SpaceLink>
-        <header className="mb-6 grid gap-2">
+        <header className="mb-6 grid justify-items-start gap-2.5 sm:mb-8">
           {space.category && (
-            <p className="text-sm font-semibold text-ui-primary">
+            <p className="rounded-full bg-ui-selected px-3 py-1 text-xs font-semibold text-ui-primary">
               {space.category}
             </p>
           )}
-          <h1 className="text-[clamp(2.2rem,4.7vw,3.6rem)] leading-[1.03] font-bold tracking-[-0.05em] break-words">
+          <h1 className="font-display text-[clamp(2.25rem,5.2vw,4.25rem)] leading-[1.03] tracking-[-0.045em] wrap-anywhere text-ui-nav">
             {space.name}
           </h1>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ui-muted">
@@ -101,10 +102,17 @@ export default async function DetailPage({
               {space.capacity} pessoas
             </span>
           </p>
+          <a
+            href="#disponibilidade"
+            className="ui-focus inline-flex min-h-ui-target items-center gap-2 rounded-ui-control px-1 text-sm font-semibold text-ui-primary underline-offset-4 hover:underline lg:hidden"
+          >
+            <CalendarDays aria-hidden="true" className="size-4" />
+            Ver disponibilidade
+          </a>
         </header>
         <CatalogGallery photos={space.photos} />
         <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_23rem]">
-          <div className="grid min-w-0 gap-6 rounded-ui-panel border border-ui-border bg-ui-surface p-5 sm:p-7 lg:col-start-1 lg:row-start-1">
+          <div className="grid min-w-0 gap-6 rounded-ui-panel border border-ui-border bg-ui-surface p-4 shadow-ui-panel sm:p-7 lg:col-start-1 lg:row-start-1">
             <section aria-labelledby="about-space-title">
               <h2
                 id="about-space-title"
@@ -133,7 +141,7 @@ export default async function DetailPage({
                     return (
                       <li
                         key={slug}
-                        className="flex items-center gap-2 rounded-ui-control bg-ui-subtle px-3 py-2.5 text-sm font-medium"
+                        className="flex items-center gap-2.5 rounded-ui-control border border-ui-border bg-ui-subtle px-3 py-2.5 text-sm font-medium"
                       >
                         <Icon
                           className="size-4 shrink-0 text-ui-primary"

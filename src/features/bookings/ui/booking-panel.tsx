@@ -148,14 +148,18 @@ export function BookingPanel({
   }
 
   return (
-    <Card className="order-first grid gap-4 lg:top-4 lg:order-none lg:row-start-1 lg:col-start-2 [@media(min-height:940px)]:lg:sticky">
-      <div>
+    <Card
+      id="disponibilidade"
+      tabIndex={-1}
+      className="order-first grid scroll-mt-4 gap-4 border-t-4 !border-t-ui-primary !p-4 sm:!p-5 lg:top-4 lg:order-none lg:row-start-1 lg:col-start-2 [@media(min-height:940px)]:lg:sticky"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-x-3">
         <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight">
           <CalendarDays className="size-5 text-ui-primary" aria-hidden="true" />{' '}
           Disponibilidade
         </h2>
-        <p className="mt-2 text-ui-primary">
-          <strong className="text-[1.7rem] tracking-tight">
+        <p className="text-ui-primary">
+          <strong className="text-xl tracking-tight tabular-nums">
             {formatSpacePrice(priceCents)}
           </strong>{' '}
           <span className="text-sm text-ui-muted">por diária</span>
@@ -214,12 +218,14 @@ export function BookingPanel({
                   onClick={() => choose(day)}
                   onKeyDown={(event) => focusDay(event, day)}
                   className={
-                    'ui-focus min-h-10 min-w-0 rounded-md text-xs font-semibold sm:min-h-11 ' +
+                    'ui-focus min-h-10 min-w-0 rounded-md text-xs font-semibold tabular-nums sm:min-h-11 ' +
                     (off
                       ? 'cursor-not-allowed bg-ui-disabled text-ui-muted line-through '
                       : 'cursor-pointer hover:bg-ui-selected ') +
                     (selected && !off
-                      ? 'bg-ui-primary text-white hover:bg-ui-primary'
+                      ? day === range?.start || day === range?.end
+                        ? 'bg-ui-primary text-ui-on-primary hover:bg-ui-primary'
+                        : 'bg-ui-selected text-ui-primary'
                       : '')
                   }
                 >

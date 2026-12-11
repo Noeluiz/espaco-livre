@@ -6,7 +6,13 @@
 }
 
 body {
-  background-color: #f8f6ee;
+  background-color: var(--ds-background);
+}
+
+.admin-frame .ui-page-title {
+  font-size: clamp(1.675rem, 2.65vw, 2.25rem);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
 }
 
 .landing-art {

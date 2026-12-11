@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm';
 import type { Database } from '../../server/db/connection';
 import type { BookingStatus } from '../bookings/schema';
+import { referenceSuffix } from '../bookings/reference';
 import { displayDay, localToday } from '../bookings/dates';
 import {
   exportLimit,
@@ -39,6 +40,7 @@ type ReportRow = {
 
 function reportQuery(owner: string, filters: ListFilters) {
   const search = filters.q.toLowerCase();
+  const reference = referenceSuffix(filters.q);
   const base = sql`
     WITH scoped_spaces AS (${scopedSpaces(owner, filters.space)}),
     scoped_reservations AS (
@@ -49,6 +51,7 @@ function reportQuery(owner: string, filters: ListFilters) {
         filters.q
           ? sql`AND (
         strpos(lower(r.customer_name), ${search}) > 0 OR strpos(r.id::text,${search}) > 0
+        ${reference ? sql`OR right(r.id::text, 12) = ${reference}` : sql.empty()}
       )`
           : sql.empty()
       }

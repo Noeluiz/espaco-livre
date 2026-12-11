@@ -1,6 +1,7 @@
 import { Card } from '@/components/ui/layout';
 import { formatSpacePrice } from '@/features/spaces/schema';
 import { bookingStatuses, statusLabels } from '@/features/bookings/schema';
+import { formatCivilDay } from '@/lib/civil-date';
 import { reportZone } from '../contracts';
 import type { Dashboard } from '../dashboard';
 
@@ -27,7 +28,7 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
   const min = Math.min(0, ...numbers);
   const scale = max - min || 1;
   const zero = max ? (max / scale) * 100 : 0;
-  const tickEvery = Math.ceil(series.length / 5);
+  const tickEvery = Math.max(1, Math.ceil(series.length / 5));
   return (
     <Card>
       <h2 className="text-lg font-bold tracking-tight">Evolução financeira</h2>
@@ -55,7 +56,7 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
           className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:gap-3"
           aria-hidden="true"
         >
-          <div className="relative flex h-36 flex-col justify-between text-[0.6rem] tabular-nums text-ui-muted sm:h-44">
+          <div className="relative flex h-36 flex-col justify-between text-[0.7rem] tabular-nums text-ui-muted sm:h-44">
             <span>{compact.format(max / 100)}</span>
             {zero > 14 && zero < 86 && (
               <span
@@ -68,7 +69,7 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
             <span>{compact.format(min / 100)}</span>
           </div>
           <div className="relative min-w-0">
-            <div className="relative flex h-36 gap-[2px] border-y border-ui-border sm:h-44 sm:gap-2">
+            <div className="relative flex h-36 gap-[2px] border-y border-ui-border bg-[repeating-linear-gradient(to_bottom,transparent_0_24.5%,var(--ds-border)_24.5%_25%)] sm:h-44 sm:gap-2">
               <span
                 className="absolute inset-x-0 border-t border-ui-control/60"
                 style={{ top: zero + '%' }}
@@ -141,7 +142,7 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
         </p>
       )}
       <details className="mt-4 border-t border-ui-border pt-2">
-        <summary className="ui-focus cursor-pointer rounded-sm py-2 text-sm font-semibold text-ui-primary">
+        <summary className="ui-focus min-h-ui-target cursor-pointer rounded-sm py-2.5 text-sm font-semibold text-ui-primary">
           Ver dados do gráfico
         </summary>
         <table
@@ -158,7 +159,9 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
           <tbody>
             {series.map((item) => (
               <tr key={item.day} className="border-t border-ui-border">
-                <td className="py-1.5">{pointLabel(item.day)}</td>
+                <td className="py-1.5 tabular-nums">
+                  {formatCivilDay(item.day)}
+                </td>
                 <td className="py-1.5 text-right wrap-anywhere">
                   {formatSpacePrice(item.received)}
                 </td>

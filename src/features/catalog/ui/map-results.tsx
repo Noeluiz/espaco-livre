@@ -1,28 +1,17 @@
 'use client';
 
 import { ArrowUpRight, MapPin, X } from 'lucide-react';
-import dynamic from 'next/dynamic';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { IconButton } from '@/components/ui/button';
 import { Select } from '@/components/ui/form';
 import { EmptyState } from '@/components/ui/feedback';
-import { Spinner } from '@/components/ui/loading';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { formatSpacePrice } from '@/features/spaces/schema';
 import { detailUrl, publicPlace, type CatalogFilters } from '../filters';
 import type { PublicCard } from '../queries';
 import { CatalogCard } from './space-card';
 import { CatalogPhoto } from './photo';
-
-const waiting = () => (
-  <div className="grid h-[22rem] place-items-center rounded-ui-panel border border-ui-border bg-ui-subtle">
-    <Spinner label="Carregando mapa" />
-  </div>
-);
-const MapPanel = dynamic(() => import('./map-panel'), {
-  ssr: false,
-  loading: waiting,
-});
+import MapPanel from './map-panel';
 
 export function ApproximateMap({
   space,

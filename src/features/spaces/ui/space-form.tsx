@@ -75,17 +75,17 @@ function FormHeading({
   description?: string;
 }) {
   return (
-    <header className="flex items-start gap-3">
+    <header className="flex items-start gap-3 border-b border-ui-border pb-3">
       <span
         aria-hidden="true"
         className="grid size-10 shrink-0 place-items-center rounded-ui-control bg-ui-subtle text-ui-primary [&_svg]:size-5"
       >
         {icon}
       </span>
-      <div>
+      <div className="min-w-0">
         <h2 className="text-lg leading-tight font-bold">{children}</h2>
         {description && (
-          <p className="mt-1 text-sm text-ui-muted">{description}</p>
+          <p className="mt-1 text-sm leading-6 text-ui-muted">{description}</p>
         )}
       </div>
     </header>
@@ -273,7 +273,7 @@ export function SpaceForm({
           className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1.85fr)_minmax(17rem,1fr)]"
         >
           <div className="grid min-w-0 gap-5">
-            <Card>
+            <Card className="border-t-4 !border-t-ui-primary">
               <FormHeading
                 icon={<Info />}
                 description="Identificação, diária e capacidade do local para o catálogo."
@@ -459,7 +459,7 @@ export function SpaceForm({
             </Card>
           </div>
           <div className="grid min-w-0 gap-5">
-            <Card>
+            <Card tone="muted">
               <FormHeading icon={<Settings2 />}>Visibilidade</FormHeading>
               <Badge
                 tone={values.isActive ? 'success' : 'neutral'}
@@ -488,7 +488,7 @@ export function SpaceForm({
             <Card>
               <fieldset>
                 <legend className="text-lg font-bold">Comodidades</legend>
-                <div className="mt-2 grid grid-cols-1 gap-x-3 min-[360px]:grid-cols-2 xl:grid-cols-1">
+                <div className="mt-2 grid grid-cols-1 gap-x-3 divide-y divide-ui-border min-[360px]:grid-cols-2 min-[360px]:divide-y-0 xl:grid-cols-1 xl:divide-y">
                   {amenities.map(({ id, name }) => (
                     <Label
                       key={id}
