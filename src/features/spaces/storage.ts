@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, open, readFile, unlink } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
 import sharp from 'sharp';
 import { SpaceIssue } from './errors';
 import { imageMaxBytes } from './schema';
@@ -77,6 +77,14 @@ export function localImageStorage(directory: string): SpaceImageStorage {
 }
 
 export function imageStorage() {
+  if (process.env.NODE_ENV === 'production') {
+    const directory = process.env.SPACE_IMAGE_DIRECTORY;
+    if (!directory || !isAbsolute(directory) || process.env.SPACE_IMAGE_SCOPE)
+      throw new Error(
+        'Use SPACE_IMAGE_DIRECTORY absoluto e dedicado à produção.',
+      );
+    return localImageStorage(resolve(directory));
+  }
   const scope = process.env.SPACE_IMAGE_SCOPE ?? 'development';
   if (!/^(development|test-[a-f0-9]{32})$/.test(scope))
     throw new Error('Escopo inválido para o armazenamento de imagens.');

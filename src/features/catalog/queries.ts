@@ -248,7 +248,7 @@ export async function similarSpaces(
   return rows.map(summarize);
 }
 
-export async function catalogFacets(db: Database) {
+export async function catalogFacets(db: Database, includeAmenities = true) {
   const [types, locations, features] = await Promise.all([
     db
       .selectDistinct({ value: spaces.category })
@@ -262,13 +262,15 @@ export async function catalogFacets(db: Database) {
       )
       .orderBy(asc(spaces.city), asc(spaces.state))
       .limit(250),
-    db
-      .selectDistinct({ slug: amenities.slug, name: amenities.name })
-      .from(amenities)
-      .innerJoin(spaceAmenities, eq(spaceAmenities.amenityId, amenities.id))
-      .innerJoin(spaces, eq(spaces.id, spaceAmenities.spaceId))
-      .where(published)
-      .orderBy(asc(amenities.name)),
+    includeAmenities
+      ? db
+          .selectDistinct({ slug: amenities.slug, name: amenities.name })
+          .from(amenities)
+          .innerJoin(spaceAmenities, eq(spaceAmenities.amenityId, amenities.id))
+          .innerJoin(spaces, eq(spaces.id, spaceAmenities.spaceId))
+          .where(published)
+          .orderBy(asc(amenities.name))
+      : [],
   ]);
   const ids = new Set(
     types.flatMap(({ value }) => (value ? [categoryFor(value)?.id] : [])),

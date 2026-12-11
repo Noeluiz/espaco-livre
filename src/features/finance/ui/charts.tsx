@@ -29,6 +29,7 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
   const scale = max - min || 1;
   const zero = max ? (max / scale) * 100 : 0;
   const tickEvery = Math.max(1, Math.ceil(series.length / 5));
+  const ticks = [0, 25, 50, 75, 100];
   return (
     <Card>
       <h2 className="text-lg font-bold tracking-tight">Evolução financeira</h2>
@@ -56,17 +57,19 @@ export function FinancialChart({ series }: { series: Dashboard['series'] }) {
           className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-2 sm:gap-3"
           aria-hidden="true"
         >
-          <div className="relative flex h-36 flex-col justify-between text-[0.7rem] tabular-nums text-ui-muted sm:h-44">
-            <span>{compact.format(max / 100)}</span>
-            {zero > 14 && zero < 86 && (
+          <div className="relative h-36 text-right text-[0.7rem] tabular-nums text-ui-muted sm:h-44">
+            <span className="invisible">
+              {compact.format((Math.abs(min) > max ? min : max) / 100)}
+            </span>
+            {ticks.map((tick) => (
               <span
-                className="absolute -translate-y-1/2"
-                style={{ top: zero + '%' }}
+                key={tick}
+                className="absolute right-0 -translate-y-1/2 whitespace-nowrap"
+                style={{ top: tick + '%' }}
               >
-                {compact.format(0)}
+                {compact.format((max - (scale * tick) / 100) / 100)}
               </span>
-            )}
-            <span>{compact.format(min / 100)}</span>
+            ))}
           </div>
           <div className="relative min-w-0">
             <div className="relative flex h-36 gap-[2px] border-y border-ui-border bg-[repeating-linear-gradient(to_bottom,transparent_0_24.5%,var(--ds-border)_24.5%_25%)] sm:h-44 sm:gap-2">

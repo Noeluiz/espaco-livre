@@ -1,4 +1,8 @@
 import { publicSlug } from '@/features/catalog/filters';
+import {
+  previewWidth,
+  readPublicPhoto,
+} from '@/features/catalog/photo-variant';
 import { publicImageReference } from '@/features/catalog/queries';
 import { spaceId } from '@/features/spaces/schema';
 import { imageStorage } from '@/features/spaces/storage';
@@ -11,7 +15,7 @@ const headers = {
 };
 
 export async function GET(
-  _: Request,
+  request: Request,
   { params }: RouteContext<'/api/catalogo/espacos/[slug]/fotos/[id]'>,
 ) {
   const { slug, id } = await params;
@@ -19,7 +23,13 @@ export async function GET(
     return new Response(null, { status: 404, headers });
   try {
     const reference = await publicImageReference(getDatabase(), slug, id);
-    const bytes = reference ? await imageStorage().read(reference) : null;
+    const shape = new URL(request.url).searchParams.get('w');
+    const width = previewWidth(shape);
+    if (shape !== null && width === null)
+      return new Response(null, { status: 400, headers });
+    const bytes = reference
+      ? await readPublicPhoto(imageStorage(), reference, width)
+      : null;
     return bytes
       ? new Response(new Uint8Array(bytes), {
           headers: { ...headers, 'Content-Type': 'image/webp' },

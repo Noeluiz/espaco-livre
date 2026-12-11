@@ -55,3 +55,21 @@ export async function loginRetryAfter(
     Math.ceil((account.expiresAt.getTime() - Date.now()) / 1000),
   );
 }
+
+const ownerLimits = { export: 12, spaceWrite: 20 };
+
+export async function ownerRequestRetryAfter(
+  db: Database,
+  operation: keyof typeof ownerLimits,
+  ownerId: string,
+) {
+  const limit = ownerLimits[operation];
+  const bucket = await consumeRequestBucket(
+    db,
+    `owner:${operation}:${ownerId}`,
+    limit,
+  );
+  return bucket.count <= limit
+    ? null
+    : Math.max(1, Math.ceil((bucket.expiresAt.getTime() - Date.now()) / 1000));
+}

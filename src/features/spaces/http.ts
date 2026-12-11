@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { ownerAuthContext } from '@/server/auth';
 import { privateHeaders } from '@/server/auth/http';
 import { readOwner } from '@/server/auth/owners';
+import { ownerRequestRetryAfter } from '@/server/auth/rate-limit';
 import { SpaceIssue } from './errors';
 import { getSpaceImage, saveManagedSpace } from './management';
 import { imageMaxBytes, imagesPerSpace, spaceId, spaceInput } from './schema';
@@ -63,6 +64,15 @@ export async function writeSpace(request: Request, id: string | null) {
         'Identificador do cadastro inválido. Reabra o formulário.',
       );
 
+    const wait = await ownerRequestRetryAfter(db, 'spaceWrite', owner.id);
+    if (wait !== null)
+      return Response.json(
+        { message: 'Aguarde antes de salvar novamente.' },
+        {
+          status: 429,
+          headers: { ...privateHeaders, 'Retry-After': String(wait) },
+        },
+      );
     const body = await multipart(request);
     const [payload] = body.getAll('space');
     if (

@@ -22,8 +22,13 @@ export function ownerAuthContext() {
 
 export async function getOwner() {
   const requestHeaders = await headers();
-  const { db, auth } = ownerAuthContext();
-  return readOwner(db, auth, requestHeaders);
+  try {
+    const { db, auth } = ownerAuthContext();
+    return await readOwner(db, auth, requestHeaders);
+  } catch {
+    // O erro original do driver pode carregar parâmetros da consulta de sessão.
+    throw new Error('Não foi possível validar a sessão.');
+  }
 }
 
 const resourceId = z.uuid();

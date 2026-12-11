@@ -16,6 +16,7 @@ import {
   type FormEvent,
   type ReactNode,
 } from 'react';
+import '@/lib/zod';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose } from '@/components/ui/dialog';
@@ -365,6 +366,7 @@ export function SpaceForm({
               </FormHeading>
               <Label className="mt-4 flex min-h-ui-target cursor-pointer items-center gap-3">
                 <Checkbox
+                  id="space-map-visible"
                   checked={location.enabled}
                   onChange={(event) =>
                     setLocation({ ...location, enabled: event.target.checked })
@@ -470,6 +472,7 @@ export function SpaceForm({
               </Badge>
               <Label className="mt-3 flex min-h-ui-target cursor-pointer items-center gap-3">
                 <Checkbox
+                  id="space-active"
                   checked={values.isActive}
                   onChange={(event) =>
                     setValues((previous) => ({
@@ -495,6 +498,7 @@ export function SpaceForm({
                       className="flex min-h-ui-target cursor-pointer items-center gap-2.5"
                     >
                       <Checkbox
+                        id={'space-amenity-' + id}
                         checked={values.amenityIds.includes(id)}
                         onChange={(event) =>
                           setValues((previous) => ({

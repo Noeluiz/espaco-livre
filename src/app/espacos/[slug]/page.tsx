@@ -31,6 +31,7 @@ import { CatalogGallery } from '@/features/catalog/ui/gallery';
 import { CatalogCard } from '@/features/catalog/ui/space-card';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { getDatabase } from '@/server/db';
+import { publicSiteOrigin } from '@/server/public-metadata';
 
 const lookup = cache(async (slug: string) =>
   publicSlug.safeParse(slug).success
@@ -53,10 +54,13 @@ export async function generateMetadata({
 }: PageProps<'/espacos/[slug]'>): Promise<Metadata> {
   const space = await lookup((await params).slug);
   if (!space) return { title: 'Espaço indisponível · EspaçoLivre' };
+  const origin = publicSiteOrigin();
   return {
     title: space.name + ' · EspaçoLivre',
     description: space.description.replace(/\s+/g, ' ').slice(0, 155),
-    alternates: { canonical: '/espacos/' + space.slug },
+    alternates: origin
+      ? { canonical: new URL('/espacos/' + space.slug, origin) }
+      : undefined,
   };
 }
 

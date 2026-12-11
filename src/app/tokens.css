@@ -30,7 +30,9 @@
     --ds-info: #304f7c;
     --ds-info-surface: #e9eff9;
     --ds-overlay: #102b23a6;
-    --ds-font: 'Inter Variable', Inter, system-ui, sans-serif;
+    --ds-font:
+      var(--ds-inter-latin, 'Inter Variable'), 'Inter Variable', Inter,
+      system-ui, sans-serif;
     --ds-text-control: 0.875rem;
     --ds-text-body: 1rem;
     --ds-text-heading: 1.7rem;

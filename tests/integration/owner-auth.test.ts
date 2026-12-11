@@ -11,6 +11,7 @@ import {
 } from 'vitest';
 import { createOwnerAuth } from '../../src/server/auth/engine';
 import { handleOwnerAuth } from '../../src/server/auth/http';
+import { ownerRequestRetryAfter } from '../../src/server/auth/rate-limit';
 import {
   findOwnerReservation,
   findOwnerSpace,
@@ -94,6 +95,23 @@ async function owner(cookie: string) {
 }
 
 describe('Autenticação de proprietários com PostgreSQL', () => {
+  test('limita exportações concorrentes por proprietário sem afetar outras operações', async () => {
+    const owner = randomUUID();
+    const results = await Promise.all(
+      Array.from({ length: 14 }, () =>
+        ownerRequestRetryAfter(scratch.db, 'export', owner),
+      ),
+    );
+    expect(results.filter((result) => result === null)).toHaveLength(12);
+    expect(results.filter((result) => result !== null)).toHaveLength(2);
+    expect(
+      await ownerRequestRetryAfter(scratch.db, 'export', randomUUID()),
+    ).toBeNull();
+    expect(
+      await ownerRequestRetryAfter(scratch.db, 'spaceWrite', owner),
+    ).toBeNull();
+  });
+
   test('autentica o proprietário e persiste uma sessão sem devolver o token no corpo', async () => {
     const response = await submit({
       email: '  SERRA@EXAMPLE.TEST  ',

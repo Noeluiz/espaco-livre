@@ -239,12 +239,12 @@ export function FinanceListView({
       {result.rows.length > 0 ? (
         <ul
           aria-busy={busy}
-          className="grid gap-2 lg:gap-0 lg:divide-y lg:divide-ui-border lg:rounded-ui-panel lg:border lg:border-ui-border lg:bg-ui-surface"
+          className="grid gap-2 lg:gap-0 lg:rounded-ui-panel lg:border lg:border-ui-border lg:bg-ui-surface"
         >
           {result.rows.map((row) => (
             <li
               key={row.movementId ? row.movementId + row.kind : row.id}
-              className="grid min-w-0 gap-2.5 rounded-ui-panel border border-ui-border bg-ui-surface p-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_auto] lg:items-center lg:rounded-none lg:border-0 lg:px-4 lg:py-2.5"
+              className="grid min-w-0 gap-2.5 rounded-ui-panel border border-ui-border bg-ui-surface p-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.1fr)_auto] lg:items-center lg:rounded-none lg:border-x-0 lg:border-t-0 lg:px-4 lg:py-2.5 lg:last:border-b-0"
             >
               <div className="min-w-0">
                 <p className="font-bold wrap-anywhere">{row.customer}</p>
@@ -277,7 +277,7 @@ export function FinanceListView({
                   </p>
                 </div>
               ) : (
-                <dl className="grid min-w-0 grid-cols-3 gap-2 rounded-ui-control bg-ui-canvas p-2 text-xs leading-tight tabular-nums sm:text-sm lg:bg-transparent lg:p-0">
+                <dl className="grid min-w-0 grid-cols-3 gap-2 rounded-ui-control bg-ui-canvas p-2 text-xs leading-tight tabular-nums sm:text-sm lg:bg-transparent lg:p-0 lg:text-right">
                   <div className="min-w-0">
                     <dt className="text-ui-muted">Acordado</dt>
                     <dd className="mt-0.5 font-semibold wrap-anywhere">

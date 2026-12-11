@@ -1,3 +1,4 @@
+import './zod';
 import { z } from 'zod';
 
 export const ownerCredentials = z.strictObject({

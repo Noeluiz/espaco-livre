@@ -8,7 +8,7 @@ import {
   authVerifications,
   users,
 } from '../db/schema';
-import type { AuthSettings } from './settings';
+import { demoAccountBlocked, type AuthSettings } from './settings';
 import { hashOwnerPassword, verifyOwnerPassword } from './password';
 
 export const sessionLifetime = 8 * 60 * 60;
@@ -53,11 +53,11 @@ export function createOwnerAuth(db: Database, settings: AuthSettings) {
         create: {
           before: async ({ userId }) => {
             const [active] = await db
-              .select({ id: users.id })
+              .select({ email: users.email })
               .from(users)
               .where(and(eq(users.id, userId), isNull(users.archivedAt)))
               .limit(1);
-            if (!active) return false;
+            if (!active || demoAccountBlocked(active.email)) return false;
           },
         },
       },

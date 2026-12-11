@@ -114,7 +114,7 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
   await dialog.getByRole('button', { name: 'Enviar solicitação' }).click();
   const receipt = page.getByRole('dialog', { name: 'Solicitação recebida' });
   await expect(receipt.getByText('Guarde sua referência')).toBeVisible();
-  const code = receipt.getByText(/^EL-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/u);
+  const code = receipt.getByText(/^EL-(?:[0-9A-Z]{5}-){4}[0-9A-Z]{6}$/u);
   await expect(code).toBeVisible();
   const reference = await code.innerText();
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);

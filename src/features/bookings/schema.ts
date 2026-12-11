@@ -1,3 +1,4 @@
+import '../../lib/zod';
 import { z } from 'zod';
 import { daysBetween, maximumDays, validCalendarDay } from './dates';
 

@@ -101,6 +101,7 @@ export function DateInput({
         />
         <input
           ref={picker}
+          id={id + '-native-picker'}
           type="date"
           tabIndex={-1}
           aria-hidden="true"
