@@ -1,0 +1,5 @@
+ALTER TABLE "spaces" ADD COLUMN "public_latitude_tenths" integer;--> statement-breakpoint
+ALTER TABLE "spaces" ADD COLUMN "public_longitude_tenths" integer;--> statement-breakpoint
+CREATE INDEX "spaces_public_area_idx" ON "spaces" USING btree ("state","city") WHERE "spaces"."is_active";--> statement-breakpoint
+CREATE INDEX "spaces_public_price_idx" ON "spaces" USING btree ("price_cents","slug") WHERE "spaces"."is_active";--> statement-breakpoint
+ALTER TABLE "spaces" ADD CONSTRAINT "spaces_public_point_valid" CHECK (("spaces"."public_latitude_tenths" IS NULL AND "spaces"."public_longitude_tenths" IS NULL) OR ("spaces"."public_latitude_tenths" IS NOT NULL AND "spaces"."public_longitude_tenths" IS NOT NULL AND "spaces"."public_latitude_tenths" BETWEEN -900 AND 900 AND "spaces"."public_longitude_tenths" BETWEEN -1800 AND 1800));

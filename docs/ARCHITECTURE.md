@@ -42,3 +42,5 @@ Os módulos chamam essa infraestrutura pelo servidor. A Etapa 4 centraliza a ses
 A tabela `occupancies` concretiza o modelo proposto no Miro. O Postgres local usa `btree_gist` para combinar o espaço com o período em uma única restrição. O roteiro anterior previa Prisma. A Etapa 3 adota Drizzle conforme o novo escopo, com validação da extensão e da concorrência no ambiente local. Modelo de dados e integridade no Miro
 
 O módulo `src/features/spaces` organiza o contrato Zod, o serviço de persistência, os handlers e o adaptador de imagens. Server Components compõem páginas e consultam o serviço. O formulário de cliente mantém campos e prévias. Operações de escrita e mídia entram pelos Route Handlers e autenticam a conta antes de acessar o recurso protegido. [Gestão de espaços](SPACE_MANAGEMENT.md)
+
+`src/features/catalog` concentra parâmetros de URL, projeções públicas do banco e a interface do catálogo. O endpoint de mídia pública verifica publicação a cada pedido e compartilha o adaptador de armazenamento com o portal. O mapa roda no cliente e usa GeoJSON estático da própria aplicação. [Catálogo público](PUBLIC_CATALOG.md)

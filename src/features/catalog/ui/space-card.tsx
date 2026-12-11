@@ -1,0 +1,116 @@
+import { ArrowUpRight, MapPin, UsersRound } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { formatSpacePrice } from '@/features/spaces/schema';
+import { detailUrl, publicPlace, type CatalogFilters } from '../filters';
+import type { PublicCard } from '../queries';
+import { CatalogPhoto } from './photo';
+
+export function CatalogCard({
+  space,
+  filters,
+  selected,
+  onLocate,
+  eager = false,
+  compact = false,
+}: {
+  space: PublicCard;
+  filters?: CatalogFilters;
+  selected?: boolean;
+  onLocate?: () => void;
+  eager?: boolean;
+  compact?: boolean;
+}) {
+  return (
+    <article
+      className={
+        'group grid min-w-0 overflow-hidden rounded-ui-panel border bg-ui-surface shadow-ui-panel ' +
+        (compact
+          ? 'grid-cols-[5.75rem_minmax(0,1fr)] lg:grid-cols-[9.5rem_minmax(0,1fr)] '
+          : 'grid-rows-[auto_1fr] ') +
+        (selected
+          ? 'border-ui-primary ring-1 ring-ui-primary'
+          : 'border-ui-border')
+      }
+    >
+      <Link
+        href={detailUrl(space.slug, filters)}
+        prefetch={false}
+        className="ui-focus relative block"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        <CatalogPhoto
+          picture={space.photo}
+          eager={eager}
+          className={
+            (compact ? 'h-full w-full ' : 'aspect-[16/10] ') +
+            '[&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-300 group-hover:[&_img]:motion-safe:scale-[1.035]'
+          }
+        />
+      </Link>
+      <div
+        className={
+          'grid min-w-0 grid-rows-[1fr_auto] gap-2 ' +
+          (compact ? 'p-3 sm:p-4' : 'p-4 sm:p-5')
+        }
+      >
+        <div>
+          {space.category && (
+            <p className="mb-1 text-xs font-semibold text-ui-primary">
+              {space.category}
+            </p>
+          )}
+          <h2 className="text-lg leading-tight font-bold break-words">
+            <Link
+              href={detailUrl(space.slug, filters)}
+              prefetch={false}
+              className="ui-focus rounded-sm hover:underline"
+            >
+              {space.name}
+            </Link>
+          </h2>
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ui-muted sm:text-sm">
+            <span className="inline-flex min-w-0 items-center gap-1.5">
+              <MapPin className="size-3.5 shrink-0" aria-hidden="true" />{' '}
+              {publicPlace(space.city, space.state)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <UsersRound className="size-3.5" aria-hidden="true" /> Até{' '}
+              {space.capacity} pessoas
+            </span>
+          </p>
+        </div>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-ui-border pt-3">
+          <p className="text-ui-primary">
+            <strong className="text-lg">
+              {formatSpacePrice(space.priceCents)}
+            </strong>{' '}
+            <span className="text-xs text-ui-muted">/ diária</span>
+          </p>
+          <Link
+            href={detailUrl(space.slug, filters)}
+            prefetch={false}
+            aria-label={'Ver detalhes de ' + space.name}
+            className="ui-focus grid size-ui-target place-items-center rounded-full bg-ui-subtle text-ui-primary hover:bg-ui-selected"
+          >
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
+          {onLocate && (
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={onLocate}
+              aria-pressed={Boolean(selected)}
+              aria-label={'Localizar ' + space.name + ' no mapa'}
+              leadingIcon={<MapPin />}
+            >
+              Localizar no mapa
+            </Button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

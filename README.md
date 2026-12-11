@@ -12,6 +12,8 @@ A Etapa 4 acrescenta login e painel inicial do proprietário com sessões persis
 
 A Etapa 5 acrescenta cadastro, consulta e edição de espaços, busca por nome, filtros, visibilidade, galeria de fotos e comodidades. [Gestão de espaços](docs/SPACE_MANAGEMENT.md)
 
+A Etapa 6 acrescenta a home comercial, o catálogo público com filtros e mapa e os detalhes com galeria. [Catálogo público](docs/PUBLIC_CATALOG.md)
+
 ## Executar localmente
 
 Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
@@ -21,7 +23,7 @@ npm ci --cache .npm-cache
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). A página inicial funciona sem conexão ao banco. O portal do proprietário usa as variáveis do [.env.example](.env.example) e as contas fictícias provisionadas pelo guia de autenticação.
+Abra [http://localhost:3000](http://localhost:3000). Para carregar os espaços do catálogo, prepare o PostgreSQL local, aplique as migrations e execute o seed. O portal do proprietário usa as variáveis do [.env.example](.env.example) e as contas fictícias provisionadas pelo guia de autenticação.
 
 ## Validar a fundação
 
@@ -49,6 +51,7 @@ Para testar a navegação do portal e a gestão de espaços, execute também `np
 - [Modelo de dados e diagrama](docs/DATA_MODEL.md)
 - [Design system e catálogo de componentes](docs/DESIGN_SYSTEM.md)
 - [Gestão de espaços e imagens](docs/SPACE_MANAGEMENT.md)
+- [Catálogo público, mapa e privacidade](docs/PUBLIC_CATALOG.md)
 - [Regras de negócio planejadas](docs/BUSINESS_RULES.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Guia de desenvolvimento](docs/DEVELOPMENT.md)

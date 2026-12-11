@@ -20,12 +20,16 @@ Login e logout de proprietários, sessões persistentes, painel inicial protegid
 
 Cadastro e edição de espaços próprios, listagem com busca, filtros e paginação, visibilidade, comodidades e galeria de fotos. A consulta de disponibilidade e a gestão de bloqueios permanecem no planejamento do MVP. [Gestão de espaços](SPACE_MANAGEMENT.md)
 
+## Etapa 6 · Catálogo público
+
+Home comercial, catálogo público com busca e filtros, detalhes com galeria e exploração geográfica de pontos aproximados autorizados. [Catálogo público](PUBLIC_CATALOG.md)
+
 ## Etapas seguintes · Proposta para aprovação
 
-| Etapa                      | Escopo planejado                                                                                                     |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| 6 · Reservas               | Solicitação pública sem conta, análise pelo proprietário, confirmação sem sobreposição e cancelamento com histórico. |
-| 7 · Financeiro e dashboard | Registro manual de pagamentos e visão operacional dos espaços e reservas.                                            |
-| 8 · Preparação de entrega  | Revisão de acessibilidade, testes e publicação autorizada.                                                           |
+| Etapa                  | Escopo planejado                                                                                                     |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 7 · Reservas           | Solicitação pública sem conta, análise pelo proprietário, confirmação sem sobreposição e cancelamento com histórico. |
+| Financeiro e dashboard | Registro manual de pagamentos e visão operacional dos espaços e reservas.                                            |
+| Preparação de entrega  | Revisão de acessibilidade, testes e publicação autorizada.                                                           |
 
 A execução de cada etapa depende de aprovação.

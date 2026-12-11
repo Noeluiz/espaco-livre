@@ -10,6 +10,7 @@ import {
   spaceListPath,
 } from '@/features/spaces/schema';
 import { canShowSpaceImage } from '@/features/spaces/storage';
+import { publicPoint } from '@/features/spaces/map-location';
 import { SpaceForm } from '@/features/spaces/ui/space-form';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { ownerAuthContext } from '@/server/auth';
@@ -35,6 +36,7 @@ export default async function EditSpacePage({
   const space = await getManagedSpace(db, owner, id);
   if (!space) notFound();
   const amenities = await listAmenities(db);
+  const point = publicPoint(space.publicLatitude, space.publicLongitude);
 
   return (
     <AdminFrame section="spaces">
@@ -45,6 +47,13 @@ export default async function EditSpacePage({
       <SpaceForm
         amenities={amenities}
         initial={{
+          mapLocation: point
+            ? {
+                enabled: true,
+                latitude: String(point.latitude).replace('.', ','),
+                longitude: String(point.longitude).replace('.', ','),
+              }
+            : undefined,
           id,
           revision: space.revision,
           values: {

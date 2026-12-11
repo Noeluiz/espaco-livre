@@ -13,7 +13,8 @@ export interface SpaceImageStorage {
 
 const localReference =
   /^local:([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})$/;
-const demoReference = /^demo:(chacara-serra|salao-vale)$/;
+const demoReference =
+  /^demo:(chacara-serra|salao-vale|sitio|casamento|corporativo|ar-livre|jardim-salao|mirante-salao|araucarias|quintal|ipe-privado)$/;
 const fixtureDirectory = resolve('src/features/spaces/demo');
 
 export function canShowSpaceImage(reference: string) {

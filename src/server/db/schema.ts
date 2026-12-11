@@ -136,6 +136,8 @@ export const spaces = pgTable(
     city: text('city'),
     state: text('state'),
     usageRules: text('usage_rules'),
+    publicLatitude: integer('public_latitude_tenths'),
+    publicLongitude: integer('public_longitude_tenths'),
     capacity: integer('capacity').notNull(),
     priceCents: integer('price_cents').notNull(),
     timeZone: text('time_zone').notNull().default('America/Sao_Paulo'),
@@ -146,6 +148,16 @@ export const spaces = pgTable(
     index('spaces_owner_idx').on(table.ownerId),
     check('spaces_capacity_positive', sql`${table.capacity} > 0`),
     check('spaces_price_nonnegative', sql`${table.priceCents} >= 0`),
+    check(
+      'spaces_public_point_valid',
+      sql`(${table.publicLatitude} IS NULL AND ${table.publicLongitude} IS NULL) OR (${table.publicLatitude} IS NOT NULL AND ${table.publicLongitude} IS NOT NULL AND ${table.publicLatitude} BETWEEN -900 AND 900 AND ${table.publicLongitude} BETWEEN -1800 AND 1800)`,
+    ),
+    index('spaces_public_area_idx')
+      .on(table.state, table.city)
+      .where(sql`${table.isActive}`),
+    index('spaces_public_price_idx')
+      .on(table.priceCents, table.slug)
+      .where(sql`${table.isActive}`),
   ],
 );
 
