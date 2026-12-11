@@ -43,7 +43,11 @@ test('redireciona o acesso direto, mostra erro acessível, autentica e encerra a
   await expect(
     page.getByRole('heading', { name: 'Painel do proprietário' }),
   ).toBeVisible();
-  await expect(page.getByText('Chácara Exemplo Serra')).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Seus espaços' })
+      .getByText('Chácara Exemplo Serra'),
+  ).toBeVisible();
   await expect(page.getByText('Salão Exemplo Vale')).toHaveCount(0);
   expect(
     await page.evaluate(
@@ -100,7 +104,11 @@ test('aplica o mesmo isolamento ao segundo proprietário', async ({ page }) => {
   await page.getByLabel('Senha', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/admin$/u);
-  await expect(page.getByText('Salão Exemplo Vale')).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Seus espaços' })
+      .getByText('Salão Exemplo Vale'),
+  ).toBeVisible();
   await expect(page.getByText('Chácara Exemplo Serra')).toHaveCount(0);
   expect(
     (await page.request.get('/api/owner/spaces/' + valeSpace)).status(),

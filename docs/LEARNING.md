@@ -255,3 +255,27 @@ As transições expressam os caminhos válidos entre pendente, confirmada e esta
 5. Percorra os dias e abra o formulário com o teclado. Execute o teste E2E e acompanhe como a asserção verifica a mudança de estado.
 
 Pesquisas sugeridas no YouTube incluem **datas civis e fuso horário com Intl DateTimeFormat**, **calendário acessível em React**, **validação de formulário com Zod**, **máquina de estados de reservas**, **transações concorrentes e exclusion constraint PostgreSQL**, **idempotência em APIs HTTP** e **testes E2E com Playwright e PostgreSQL**.
+
+## Etapa 8 · Dashboard e gestão financeira
+
+### Indicadores e agregações SQL
+
+`SUM` agrega valores e `COUNT` conta registros. `FILTER` aplica uma condição a uma agregação, e `COALESCE` transforma o resultado vazio de uma soma em zero. Na consulta do painel, acompanhe como essas funções calculam receitas e contagens por status no mesmo conjunto de reservas. O gráfico agrupa eventos por semana ou mês. A tabela expõe os valores de cada grupo e separa receita recebida de receita prevista.
+
+### Períodos, ocupação e integridade monetária
+
+Os filtros convertem datas civis em um intervalo de instantes com fim exclusivo. A comparação desloca o início e o fim pelo número de dias. Na ocupação, `least` e `greatest` recortam reservas e bloqueios aos limites desse intervalo. Os pagamentos usam centavos inteiros. O saldo desconta apenas recebimentos vigentes e o movimento de estorno entra no caixa com sinal negativo em sua própria data.
+
+### Transações, concorrência e idempotência
+
+As operações bloqueiam a linha da reserva antes de consultar o saldo. Duas conexões que tentam gastar o mesmo saldo passam pelo bloqueio em sequência. O teste de integração disputa o saldo pelo serviço e pela regra no PostgreSQL. A chave de idempotência permite reprocessar o mesmo conteúdo após perda de resposta. O estorno conserva os dados originais, registra o motivo e recompõe o saldo. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
+
+### CSV seguro e exercícios
+
+CSV depende de delimitadores, escapamento e codificação. Campos de texto que começam como fórmula exigem tratamento adicional antes da exportação. Compare o arquivo com a lista filtrada e conte quantas páginas fazem parte do resultado.
+
+1. Compare um recebimento de hoje com uma reserva do próximo mês. Explique em qual período aparece cada indicador.
+2. Encontre a transação de pagamento e a regra no PostgreSQL que bloqueia um valor superior ao saldo. Reexecute a disputa com duas conexões.
+3. Registre um parcial, complete o saldo e estorne uma das parcelas na base fictícia. Compare o histórico, o caixa líquido e o saldo.
+4. Filtre um único espaço, compare a ocupação com e sem um bloqueio manual e verifique os valores do gráfico pela tabela usando o teclado.
+5. Leia o teste de CSV com aspas e caracteres de fórmula. Compare a saída com os dados originais e identifique quais células são numéricas.

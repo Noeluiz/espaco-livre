@@ -3,6 +3,7 @@ import {
   CalendarDays,
   ClipboardList,
   LayoutDashboard,
+  Wallet,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -36,6 +37,12 @@ const navigation = [
     label: 'Calendário',
     icon: CalendarDays,
   },
+  {
+    section: 'finance',
+    href: '/admin/financeiro',
+    label: 'Financeiro',
+    icon: Wallet,
+  },
 ] as const;
 
 export function AdminFrame({
@@ -63,7 +70,7 @@ export function AdminFrame({
         <aside className="bg-ui-primary px-4 py-3 text-ui-on-primary lg:px-5 lg:py-8">
           <nav
             aria-label="Painel do proprietário"
-            className="grid grid-cols-4 gap-1 lg:grid-cols-1"
+            className="grid grid-cols-5 gap-1 lg:grid-cols-1"
           >
             {navigation.map(({ section: item, href, label, icon: Icon }) => (
               <Link

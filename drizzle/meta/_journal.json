@@ -43,6 +43,13 @@
       "when": 1797001875027,
       "tag": "0005_booking_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797004562999,
+      "tag": "0006_finance_ledger",
+      "breakpoints": true
     }
   ]
 }
