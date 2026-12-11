@@ -48,7 +48,7 @@ export function CatalogCard({
             '[&_img]:motion-safe:transition-transform [&_img]:motion-safe:duration-300 group-hover:[&_img]:motion-safe:scale-[1.035]'
           }
         />
-        {space.photo?.illustrative && !compact && (
+        {space.demonstration && !compact && (
           <span className="absolute top-2.5 left-2.5 rounded-full bg-ui-fg/85 px-2 py-1 text-[0.68rem] font-medium text-white">
             Demonstração
           </span>
@@ -61,6 +61,11 @@ export function CatalogCard({
         }
       >
         <div>
+          {space.demonstration && compact && (
+            <p className="mb-1 text-xs font-semibold text-ui-muted">
+              Demonstração
+            </p>
+          )}
           {space.category && (
             <p className="mb-1 inline-flex rounded-full bg-ui-subtle px-2.5 py-1 text-[0.7rem] font-semibold text-ui-primary">
               {space.category}

@@ -4,12 +4,14 @@ import {
   count,
   desc,
   eq,
+  exists,
   gte,
   inArray,
   isNotNull,
   like,
   lte,
   ne,
+  not,
   notInArray,
   or,
   sql,
@@ -24,6 +26,7 @@ import {
 } from '../../server/db/schema';
 import { publicPoint } from '../spaces/map-location';
 import { canShowSpaceImage } from '../spaces/storage';
+import { demoOwnerIds } from './demo-owners';
 import {
   catalogPageSize,
   categories,
@@ -36,6 +39,12 @@ import {
 
 const published = eq(spaces.isActive, true);
 const mapLimit = 36;
+const seededOwner = inArray(spaces.ownerId, Object.values(demoOwnerIds));
+const illustrativeImages = and(
+  eq(spaceImages.spaceId, spaces.id),
+  like(spaceImages.url, 'demo:%'),
+);
+const demonstration = sql<boolean>`(${seededOwner} or exists (select 1 from ${spaceImages} where ${illustrativeImages}))`;
 const snapshot = {
   isolationLevel: 'repeatable read',
   accessMode: 'read only',
@@ -89,6 +98,7 @@ const summary = {
   priceCents: spaces.priceCents,
   latitude: spaces.publicLatitude,
   longitude: spaces.publicLongitude,
+  demonstration,
 };
 const photoColumns = {
   imageId: spaceImages.id,
@@ -337,4 +347,25 @@ export async function publicImageReference(
     .innerJoin(spaces, eq(spaceImages.spaceId, spaces.id))
     .where(and(published, eq(spaces.slug, slug), eq(spaceImages.id, id)));
   return image?.reference ?? null;
+}
+
+export function indexableSpaceSlugs(db: Database) {
+  return db
+    .select({ slug: spaces.slug })
+    .from(spaces)
+    .where(
+      and(
+        published,
+        not(seededOwner),
+        not(
+          exists(
+            db
+              .select({ id: spaceImages.id })
+              .from(spaceImages)
+              .where(illustrativeImages),
+          ),
+        ),
+      ),
+    )
+    .orderBy(asc(spaces.slug));
 }

@@ -58,3 +58,21 @@ A inspeção com Chrome limpo registra console, rede e eventos CDP da área Issu
 Na linha de base apareceu `FormEmptyIdAndNameAttributesForInputError`. Foram adicionados identificadores aos controles encontrados. Após ativar a CSP, o Zod disparou um aviso de avaliação dinâmica ao sondar o ambiente. O navegador agora usa o modo interpretado da biblioteca. A medição final registrou zero Issues, erros JavaScript e erros de stream de produção. A rede registrou cancelamentos de navegação, a falha cartográfica simulada e o 401 esperado da conta fictícia.
 
 Os relatórios brutos, medições, capturas e sumários da revisão ficam em `out/production-review/`, fora do Git.
+
+## Etapa 11 · Comparação com a entrega da Etapa 10
+
+Lighthouse 12.8.2, build servido por `npm run start`, proxy HTTPS em loopback e dados fictícios. A comparação usa os mesmos três endereços, o perfil mobile simulado de 412 × 823 e a configuração desktop. Cada resultado descreve uma rodada de laboratório. As medições podem variar em execuções distintas e não representam a experiência de usuários reais no provedor.
+
+| Tela     | Mobile, nota 10 → 11 | LCP mobile 10 → 11 | TBT mobile 10 → 11 | Desktop, nota 10 → 11 | LCP desktop 10 → 11 |
+| -------- | -------------------: | -----------------: | -----------------: | --------------------: | ------------------: |
+| Home     |              91 → 83 |   3.424 → 4.039 ms |        96 → 202 ms |              99 → 100 |        848 → 822 ms |
+| Catálogo |              86 → 89 |   4.007 → 3.436 ms |       121 → 160 ms |               99 → 99 |        825 → 868 ms |
+| Detalhe  |              89 → 85 |   3.708 → 3.926 ms |        78 → 209 ms |               99 → 99 |        963 → 888 ms |
+
+O catálogo antecipou o LCP mobile em 571 ms. O detalhe teve 218 ms a mais de LCP e 131 ms a mais de bloqueio de thread principal na rodada final. O JavaScript mobile transferido foi de aproximadamente 155 KiB na Home, 198 KiB no catálogo e 218 KiB no detalhe. O Lighthouse reconheceu a descoberta da imagem principal nas três páginas. A meta mobile de 90 ficou pendente no catálogo e nos detalhes.
+
+O navegador usou a marca de 300 px no perfil mobile, com cerca de 19 KiB transferidos em vez dos 42 KiB observados na rodada anterior usando a versão de 540 px. O hero usa variantes WebP pré-geradas nas larguras de 480, 768 e 1.200 px. A variante escolhida teve cerca de 95 KiB transferidos. O detalhe separa o componente de mapa da lista cartográfica, e as fotos reutilizam uma declaração de larguras independente dos filtros. A consulta de sugestões mantém a renderização conjunta da ficha e da galeria para evitar conflitos de hidratação observados durante o teste com carregamento adiado.
+
+Acessibilidade e boas práticas marcaram 100 nas seis medições, CLS ficou em zero e SEO marcou 69 com bloqueio de indexação ativo. O cadastro desktop ainda registrou uma mensagem de recuperação de renderização do Next.js em desenvolvimento e concluiu a jornada em um banco novo. As jornadas de inspeção no build de produção registraram zero erros de página.
+
+Os relatórios brutos desta etapa ficam em `out/final-review/`. [Como o Lighthouse calcula a nota de desempenho](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)

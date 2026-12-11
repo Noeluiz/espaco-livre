@@ -6,7 +6,6 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Alert, EmptyState } from '@/components/ui/feedback';
 import { Container } from '@/components/ui/layout';
@@ -25,12 +24,15 @@ import { MapResults } from '@/features/catalog/ui/map-results';
 import { CatalogCard } from '@/features/catalog/ui/space-card';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { getDatabase } from '@/server/db';
+import { publicPageMetadata } from '@/server/public-metadata';
 
-export const metadata: Metadata = {
-  title: 'Espaços para eventos · EspaçoLivre',
-  description:
-    'Explore espaços para eventos no catálogo. Compare capacidade, localização, comodidades e diária.',
-};
+export const generateMetadata = () =>
+  publicPageMetadata({
+    title: 'Espaços para eventos · EspaçoLivre',
+    description:
+      'Explore espaços para eventos no catálogo. Compare capacidade, localização, comodidades e diária.',
+    path: '/espacos',
+  });
 const href = (filters: CatalogFilters) => '/espacos' + catalogQuery(filters);
 
 async function Results({ filters }: { filters: CatalogFilters }) {

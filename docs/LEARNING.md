@@ -323,3 +323,25 @@ Server Components fazem consultas e preparam HTML ou dados de navegação. Clien
 4. Compare a mesma página com Lighthouse em desktop e celular. Busque `Lighthouse LCP CLS TBT Core Web Vitals srcset cache`.
 5. Percorra um modal pelo teclado, redimensione o mapa e verifique os eventos do navegador. Busque `Next.js Server Client Components hidratação Playwright acessibilidade regressão`.
 6. Restaure uma cópia fictícia em banco e volume isolados. Busque `PostgreSQL pg_dump pg_restore backups migrations least privilege variáveis de ambiente`.
+
+## Etapa 11 · Identidade oficial, privacidade e entrega
+
+### Marca, imagens e metadados
+
+Separe a marca visual do nome acessível do link. Compare as versões WebP em telas com densidades distintas e observe como `picture` seleciona o recurso. Favicons e Apple Touch Icons são convenções de arquivo no App Router. Open Graph descreve o compartilhamento, URL canônica indica o endereço preferido, `robots.txt` orienta rastreadores e `noindex` sinaliza que uma página deve ficar fora do índice. Veja onde a aplicação decide por cada um e teste com indexação desabilitada. [Guia de metadados do Next.js](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+
+### Privacidade e rastreabilidade
+
+Mapeie cada campo até a tabela, finalidade, pessoa autorizada e prazo de retenção. Compare sessão essencial, cache HTTP, estado em memória, arquivo temporário e rastreador. Veja como a política explica a coleta sem atrelar o envio a um consentimento genérico. Revise o que muda no papel de cada agente quando o proprietário usa os dados para decidir e atender uma reserva. [Inventário de privacidade](PRIVACY.md)
+
+### Recuperação e publicação responsável
+
+Compare o `pg_dump` em formato custom com o `pg_restore` em uma base vazia. A referência no PostgreSQL e o arquivo precisam corresponder à mesma versão. Treine verificação de integridade com SHA-256 e descreva quais dados poderiam se perder em cada política de backup. Antes de publicar, use `git ls-files`, `git check-ignore -v` e `git log --all` para revisar conteúdo atual e metadados históricos. Estude como licenças de código, fotos, fontes e cartografia operam separadamente.
+
+### Exercícios
+
+1. Compare headers e cookies antes, durante e depois do login HTTPS em uma instância de teste. Confirme domínio, prazo, `HttpOnly`, `Secure` e `SameSite` no navegador.
+2. Trace um pedido de acesso fictício até a reserva e indique quais informações omitiria para proteger terceiros. Busque `LGPD ANPD direitos do titular guia de cookies`.
+3. Execute `npm run test:backup`, confira as contagens e compare tempos em outra máquina usando o mesmo volume de dados. Busque `RPO RTO PostgreSQL backup restore`.
+4. Em uma build local, compare `srcset`, LCP e uso do mapa antes e depois de abrir sua seção. Rode Lighthouse sem outros testes concorrentes e registre versão, ambiente e configuração.
+5. Execute `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run test:e2e:auth` e `npm run build`. Compare o indicador do Next.js entre `dev` e `start`.

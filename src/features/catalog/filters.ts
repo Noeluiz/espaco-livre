@@ -1,7 +1,5 @@
 import '../../lib/zod';
 import { z } from 'zod';
-
-export const photoPreviewWidths = [480, 768, 1200] as const;
 import { priceInReais, states } from '../spaces/schema';
 
 export const catalogPath = '/espacos';

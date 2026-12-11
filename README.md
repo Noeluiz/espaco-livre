@@ -1,63 +1,93 @@
+<p align="center"><img src="public/brand/espacolivre.webp" width="540" alt="EspaçoLivre — Espaços para encontros e celebrações"></p>
+
 # EspaçoLivre
 
-O EspaçoLivre é uma plataforma em desenvolvimento para gerir a disponibilidade e as reservas de espaços para eventos, como chácaras, salões de festas e áreas de lazer. O projeto também integra um portfólio de desenvolvimento front-end e full stack.
+Projeto de portfólio para encontrar espaços de eventos e gerir suas reservas. Quem organiza um evento consegue comparar local, capacidade e diária antes de enviar um pedido. O proprietário acompanha a disponibilidade e os recebimentos no mesmo painel, com histórico das decisões.
 
-A Etapa 1 entrega a estrutura do aplicativo, uma página inicial temporária e os comandos de validação. O escopo do MVP e o estado das etapas estão em [docs/ROADMAP.md](docs/ROADMAP.md).
+## O que você pode fazer
 
-A Etapa 2 acrescenta uma biblioteca de componentes e uma demonstração em [/design-system](http://localhost:3000/design-system) quando o servidor de desenvolvimento estiver ativo. Consulte o [guia do design system](docs/DESIGN_SYSTEM.md).
+- Explorar chácaras, salões e outros espaços por localização, categoria, capacidade, preço e comodidades. Consulte a galeria, os pontos aproximados no mapa e o calendário.
+- Enviar uma solicitação sem conta e guardar uma referência para acompanhamento. O proprietário avalia o pedido, confirma ou cancela a reserva e pode bloquear datas.
+- Administrar os próprios anúncios, imagens, reservas e ocupação. Acompanhe os indicadores, registre recebimentos e estornos manualmente e exporte extratos em CSV.
 
-A Etapa 3 acrescenta PostgreSQL local e persistência com Drizzle, migrations versionadas, seed fictício e testes reais de integridade. [Banco de dados local](docs/DATABASE.md) · [Modelo de dados](docs/DATA_MODEL.md)
+## Capturas da aplicação
 
-A Etapa 4 acrescenta login e painel inicial do proprietário com sessões persistentes e consultas limitadas à conta. [Autenticação](docs/AUTHENTICATION.md) · [Segurança](docs/SECURITY.md)
+As capturas mostram o build de produção executado localmente com espaços e registros fictícios.
 
-A Etapa 5 acrescenta cadastro, consulta e edição de espaços, busca por nome, filtros, visibilidade, galeria de fotos e comodidades. [Gestão de espaços](docs/SPACE_MANAGEMENT.md)
+| Home em desktop                                                                                              | Detalhes em celular                                                                                             |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| ![Home do EspaçoLivre com busca por cidade, foto principal e categorias](docs/screenshots/home-desktop.webp) | ![Detalhes de um espaço fictício com galeria e atalho de disponibilidade](docs/screenshots/detalhe-mobile.webp) |
 
-A Etapa 6 acrescenta a home comercial, o catálogo público com filtros e mapa e os detalhes com galeria. [Catálogo público](docs/PUBLIC_CATALOG.md)
-
-A Etapa 7 acrescenta o calendário com solicitação pública de reserva e a gestão de reservas e bloqueios no painel do proprietário. [Reservas e disponibilidade](docs/BOOKING_MANAGEMENT.md)
-
-A Etapa 8 acrescenta indicadores, gestão de recebimentos e estornos manuais e exportação CSV. [Dashboard e gestão financeira](docs/FINANCIAL_MANAGEMENT.md)
+[Catálogo em desktop](docs/screenshots/catalogo-desktop.webp) · [Painel do proprietário](docs/screenshots/painel-desktop.webp)
 
 ## Executar localmente
 
-Use Node.js 24, npm 11 e Git. No diretório do projeto, execute:
+Use Node.js 24, npm 11, Git e Docker com Compose. Copie `.env.example` para `.env`, ajuste a senha local do PostgreSQL nas três entradas indicadas e mantenha a origem de autenticação igual ao endereço usado no navegador.
 
 ```bash
-npm ci --cache .npm-cache
-npm run dev
+npm ci
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-Abra [http://localhost:3000](http://localhost:3000). Para carregar os espaços do catálogo, prepare o PostgreSQL local, aplique as migrations e execute o seed. O portal do proprietário usa as variáveis do [.env.example](.env.example) e as contas fictícias provisionadas pelo guia de autenticação.
+Guarde o valor gerado em `AUTH_SECRET` no seu `.env`. Defina `AUTH_DEMO_PASSWORD` com 12 a 128 caracteres para as contas fictícias. Em seguida, inicie o banco, aplique o esquema e carregue a demonstração.
 
-## Validar a fundação
+```bash
+npm run db:up
+npm run db:migrate
+npm run db:seed
+npm run auth:seed
+npm run dev -- --hostname 127.0.0.1 --port 3000
+```
+
+Com `AUTH_BASE_URL=http://127.0.0.1:3000`, abra a [Home](http://127.0.0.1:3000), o [catálogo](http://127.0.0.1:3000/espacos), o [login](http://127.0.0.1:3000/login) ou o [design system](http://127.0.0.1:3000/design-system). As contas do seed são `serra@example.test` e `vale@example.test` e usam a senha fictícia que você configurou.
+
+| Configuração                                         | Uso                                                                                             |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `POSTGRES_PASSWORD`, `POSTGRES_PORT`, `DATABASE_URL` | Serviço e conexão local.                                                                        |
+| `TEST_DATABASE_URL`                                  | Conexão de manutenção local em `postgres` para criar bancos isolados durante os testes.         |
+| `AUTH_BASE_URL`, `AUTH_SECRET`, `AUTH_DEMO_PASSWORD` | Origem, segredo de sessão e senha das contas de desenvolvimento.                                |
+| `SPACE_IMAGE_DIRECTORY`                              | Diretório persistente, exigido na produção.                                                     |
+| `PUBLIC_INDEXING`, `PUBLIC_DEMO_MODE`                | Indexação pública por opção explícita. O modo de demonstração prevalece e bloqueia a indexação. |
+| `PRIVACY_CONTACT_EMAIL`, `DESIGN_SYSTEM_PREVIEW`     | Canal de privacidade aprovado e opção de prévia do design system fora de desenvolvimento.       |
+
+[Guia do banco e migrations](docs/DATABASE.md) · [Autenticação](docs/AUTHENTICATION.md) · [Configuração de produção](docs/PRODUCTION_READINESS.md)
+
+## Stack e arquitetura
+
+Next.js App Router, React e TypeScript no monólito modular. Tailwind CSS e componentes acessíveis com Radix compõem a interface. Drizzle e PostgreSQL persistem os dados. Better Auth mantém sessões revogáveis, Zod valida entradas, Sharp normaliza imagens e Leaflet exibe cartografia local do Natural Earth.
+
+```text
+src/app         Páginas e contratos HTTP
+src/features    Catálogo, espaços, reservas, financeiro e documentos legais
+src/components  Componentes compartilhados e design system
+src/server      Autenticação, configuração e persistência
+drizzle         Migrações SQL versionadas
+tests           Testes unitários, de integração e de navegador
+```
+
+O proprietário tem espaços, comodidades e fotos. Cada reserva associa um período a um espaço e guarda o histórico de status. Reservas confirmadas e bloqueios compartilham a proteção contra sobreposição no banco. O financeiro vincula recebimentos e estornos à reserva. [Arquitetura](docs/ARCHITECTURE.md) · [Modelo de dados](docs/DATA_MODEL.md)
+
+## Testes e comandos
 
 ```bash
 npm run format:check
 npm run lint
 npm run typecheck
 npm run test:unit
+npm run test:integration
 npm run test:e2e:install
 npm run test:e2e
+npm run test:e2e:auth
+npm run test:backup
 npm run build
+npm run start
+npm audit
 ```
 
-O Playwright instala o Chromium no diretório local de dependências e inicia seu próprio servidor na porta 3100 para executar os testes. Depois do build, use `npm run start` para iniciar a versão de produção.
+Vitest cobre as regras no módulo e no PostgreSQL real. Playwright verifica as jornadas em Chromium desktop e mobile, incluindo o isolamento entre proprietários. O ensaio de restauração usa dois bancos temporários, um arquivo de imagem fictício e o PostgreSQL do Compose. `npm run start` requer a configuração de produção descrita no guia. `npm run format` aplica a formatação, `npm run db:generate` gera migrations e `npm run db:psql` abre o cliente local. [Guia de desenvolvimento](docs/DEVELOPMENT.md) · [Guia de estudos](docs/LEARNING.md)
 
-Para validar o PostgreSQL, inicie o serviço com `npm run db:up` e execute `npm run test:integration`. A suíte cria e migra seu próprio banco temporário.
+## Segurança, privacidade e próximos passos
 
-Para testar a navegação do portal e a gestão de espaços, execute também `npm run test:e2e:auth` com o PostgreSQL local em execução.
+O servidor verifica origem, sessão e titularidade nas operações privadas. O banco aplica a integridade das reservas, e o catálogo apresenta somente espaços ativos e a localização aproximada autorizada. O painel mantém um registro manual dos pagamentos. As páginas legais são minutas e o catálogo identifica espaços fictícios.
 
-## Documentação
-
-- [Projeto e referências](docs/PROJECT.md)
-- [Arquitetura e decisões técnicas](docs/ARCHITECTURE.md)
-- [Banco de dados local e migrations](docs/DATABASE.md)
-- [Modelo de dados e diagrama](docs/DATA_MODEL.md)
-- [Design system e catálogo de componentes](docs/DESIGN_SYSTEM.md)
-- [Gestão de espaços e imagens](docs/SPACE_MANAGEMENT.md)
-- [Catálogo público, mapa e privacidade](docs/PUBLIC_CATALOG.md)
-- [Regras de negócio planejadas](docs/BUSINESS_RULES.md)
-- [Roadmap](docs/ROADMAP.md)
-- [Guia de desenvolvimento](docs/DEVELOPMENT.md)
-- [Guia de estudos](docs/LEARNING.md)
-- [Diretrizes para futuras implementações](AGENTS.md)
+O projeto está preparado para demonstração local. A operação comercial depende de revisão jurídica, configuração de rede e segredos, dados reais autorizados, volume compartilhado e backups operacionais, políticas de retenção e um canal de atendimento. O plano e a escolha da licença de distribuição aguardam o responsável. [Segurança](docs/SECURITY.md) · [Inventário de privacidade](docs/PRIVACY.md) · [Preparação para publicação](docs/FINAL_RELEASE.md) · [Roadmap](docs/ROADMAP.md)

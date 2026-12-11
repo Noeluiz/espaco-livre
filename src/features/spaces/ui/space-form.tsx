@@ -23,6 +23,7 @@ import { Dialog, DialogClose } from '@/components/ui/dialog';
 import { Alert, Badge } from '@/components/ui/feedback';
 import { Checkbox, Input, Label, Select, Textarea } from '@/components/ui/form';
 import { Card } from '@/components/ui/layout';
+import { PrivacyLink } from '@/features/legal/ui/privacy-link';
 import type { MapLocationDraft } from '../map-location';
 import {
   spaceId,
@@ -532,6 +533,11 @@ export function SpaceForm({
             </Card>
           </div>
         </fieldset>
+        <p className="mt-4 text-sm leading-6 text-ui-muted">
+          Ao publicar, use fotos autorizadas e descrições sem dados pessoais de
+          terceiros. O endereço cadastrado fica no painel. Consulte a{' '}
+          <PrivacyLink />.
+        </p>
         <div className="mt-5 flex flex-wrap justify-end gap-2 rounded-ui-panel border border-ui-border bg-ui-surface p-3 sm:p-4">
           <SpaceLink href={spaceListPath} kind="text">
             <ArrowLeft aria-hidden="true" className="size-4" /> Voltar à lista

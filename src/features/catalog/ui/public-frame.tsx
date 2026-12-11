@@ -1,9 +1,10 @@
-import { Building2, Menu, MoveUpRight } from 'lucide-react';
+import { Menu, MoveUpRight } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { BrandLink } from '@/components/brand/brand-link';
 import { Container } from '@/components/ui/layout';
+import { legalPages } from '@/features/legal/policies';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
-import '@fontsource-variable/inter/wght.css';
 
 export function PublicFrame({
   children,
@@ -22,17 +23,7 @@ export function PublicFrame({
       </a>
       <header className="border-b border-ui-border bg-ui-surface">
         <Container className="flex min-h-18 max-w-[90rem] items-center justify-between gap-3">
-          <Link
-            href="/"
-            aria-label="EspaçoLivre, início"
-            aria-current={home ? 'page' : undefined}
-            className="ui-focus flex min-h-ui-target items-center gap-2.5 rounded-ui-control text-[1.1rem] font-extrabold tracking-tight text-ui-primary"
-          >
-            <span className="grid size-8 place-items-center rounded-[10px] bg-ui-primary text-white">
-              <Building2 className="size-4" aria-hidden="true" />
-            </span>{' '}
-            EspaçoLivre
-          </Link>
+          <BrandLink label="EspaçoLivre, início" current={home} />
           <nav
             aria-label="Navegação principal"
             className="hidden items-center gap-7 md:flex"
@@ -88,17 +79,7 @@ export function PublicFrame({
       {children}
       <footer className="border-t border-white/15 bg-ui-nav text-ui-on-primary [--ds-focus:var(--ds-accent)]">
         <Container className="flex max-w-[90rem] flex-wrap items-start justify-between gap-5 py-9 sm:py-12">
-          <div>
-            <Link
-              href="/"
-              className="ui-focus rounded-sm font-extrabold text-ui-on-primary"
-            >
-              EspaçoLivre
-            </Link>
-            <p className="mt-1 text-sm text-ui-on-primary-muted">
-              Espaços para encontros e celebrações.
-            </p>
-          </div>
+          <BrandLink className="inline-flex bg-ui-paper px-2 py-1" footer />
           <nav
             aria-label="Rodapé"
             className="flex flex-wrap items-center gap-x-5 text-sm"
@@ -124,6 +105,20 @@ export function PublicFrame({
             >
               Área do proprietário
             </Link>
+          </nav>
+          <nav
+            aria-label="Privacidade e termos"
+            className="flex w-full flex-wrap gap-x-5 border-t border-white/15 pt-3 text-sm text-ui-on-primary-muted"
+          >
+            {legalPages.map(({ path, title }) => (
+              <Link
+                key={path}
+                href={path}
+                className="ui-focus rounded-sm py-2 hover:underline"
+              >
+                {title}
+              </Link>
+            ))}
           </nav>
         </Container>
       </footer>

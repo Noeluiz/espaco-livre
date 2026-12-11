@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import type { SpaceImageStorage } from '../spaces/storage';
-import { photoPreviewWidths } from './filters';
+import { photoPreviewWidths } from './photo-sizes';
 
 type Width = (typeof photoPreviewWidths)[number];
 const capacity = 32;

@@ -1,10 +1,10 @@
 'use client';
 
 import { Map } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { ApproximateMap } from './map-results';
 import type { PublicCard } from '../queries';
+import MapPanel from './map-panel';
 
 export function DetailLocation({
   space,
@@ -12,6 +12,11 @@ export function DetailLocation({
   space: Pick<PublicCard, 'point' | 'slug' | 'name' | 'priceCents'>;
 }) {
   const [shown, setShown] = useState(false);
+  const { point, slug, name, priceCents } = space;
+  const points = useMemo(
+    () => (point ? [{ ...point, slug, name, priceCents }] : []),
+    [point, slug, name, priceCents],
+  );
   if (!space.point) return null;
   return (
     <section
@@ -35,7 +40,7 @@ export function DetailLocation({
         {shown ? 'Ocultar mapa' : 'Mostrar mapa'}
       </Button>
       <div id="detail-map" className="mt-3">
-        {shown && <ApproximateMap space={space} />}
+        {shown && <MapPanel points={points} selected={null} />}
       </div>
     </section>
   );

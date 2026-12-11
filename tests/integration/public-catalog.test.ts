@@ -8,12 +8,13 @@ import {
   catalogFacets,
   featuredSpaces,
   getPublicSpace,
+  indexableSpaceSlugs,
   publicImageReference,
   similarSpaces,
 } from '../../src/features/catalog/queries';
 import { imageStorage } from '../../src/features/spaces/storage';
 import { seedDevelopment, seedManagedSpaces } from '../../src/server/db/seed';
-import { spaces } from '../../src/server/db/schema';
+import { spaceImages, spaces, users } from '../../src/server/db/schema';
 import { openScratchDatabase } from '../support/postgres';
 
 let scratch: Awaited<ReturnType<typeof openScratchDatabase>>;
@@ -29,6 +30,57 @@ beforeAll(async () => {
   await seedPublicCatalog(scratch.db);
 });
 afterAll(async () => scratch?.close());
+
+test('marca fixtures e publica no sitemap somente espaços ativos sem dados de demonstração', async () => {
+  expect((await getPublicSpace(scratch.db, serra))?.demonstration).toBe(true);
+  expect(await indexableSpaceSlugs(scratch.db)).toEqual([]);
+  const [{ id: ownerId }] = await scratch.db
+    .insert(users)
+    .values({
+      name: 'Titular fictício do teste',
+      email: 'sitemap@example.test',
+    })
+    .returning({ id: users.id });
+  const space = {
+    ownerId,
+    name: 'Fixture do teste',
+    description: 'Registro temporário para o sitemap',
+    capacity: 10,
+    priceCents: 1000,
+  };
+  const added = await scratch.db
+    .insert(spaces)
+    .values([
+      { ...space, slug: 'fixture-publicavel', isActive: true },
+      { ...space, slug: 'fixture-privado', isActive: false },
+      { ...space, slug: 'fixture-com-foto-demo', isActive: true },
+    ])
+    .returning({ id: spaces.id });
+  try {
+    await scratch.db.insert(spaceImages).values({
+      spaceId: added[2].id,
+      url: 'demo:sitio',
+      altText: 'Foto ilustrativa',
+      position: 0,
+    });
+    expect(await indexableSpaceSlugs(scratch.db)).toEqual([
+      { slug: 'fixture-publicavel' },
+    ]);
+    expect(
+      (await getPublicSpace(scratch.db, 'fixture-publicavel'))?.demonstration,
+    ).toBe(false);
+    expect(
+      (await getPublicSpace(scratch.db, 'fixture-com-foto-demo'))
+        ?.demonstration,
+    ).toBe(true);
+  } finally {
+    await scratch.db
+      .delete(spaceImages)
+      .where(eq(spaceImages.spaceId, added[2].id));
+    await scratch.db.delete(spaces).where(eq(spaces.ownerId, ownerId));
+    await scratch.db.delete(users).where(eq(users.id, ownerId));
+  }
+});
 
 test('lista ativos com paginação consistente e sem carregar o conjunto inteiro', async () => {
   const first = await browseCatalog(scratch.db, catalogFilters({}));

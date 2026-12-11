@@ -4,6 +4,7 @@ import { CheckCircle2, Send } from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { PrivacyLink } from '@/features/legal/ui/privacy-link';
 import { Alert } from '@/components/ui/feedback';
 import { Input, Label, Select, Textarea } from '@/components/ui/form';
 import { formatSpacePrice } from '@/features/spaces/schema';
@@ -233,6 +234,8 @@ export function BookingRequestDialog({
           </div>
           <p className="text-xs text-ui-muted">
             O proprietário recebe seus contatos para avaliar a solicitação.
+            Evite informar dados sensíveis ou de terceiros nas observações.
+            Consulte a <PrivacyLink />.
           </p>
           <Button type="submit" loading={waiting} leadingIcon={<Send />}>
             Enviar solicitação

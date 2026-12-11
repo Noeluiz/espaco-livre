@@ -13,28 +13,6 @@ import { CatalogCard } from './space-card';
 import { CatalogPhoto } from './photo';
 import MapPanel from './map-panel';
 
-export function ApproximateMap({
-  space,
-}: {
-  space: Pick<PublicCard, 'point' | 'slug' | 'name' | 'priceCents'>;
-}) {
-  const points = useMemo(
-    () =>
-      space.point
-        ? [
-            {
-              ...space.point,
-              slug: space.slug,
-              name: space.name,
-              priceCents: space.priceCents,
-            },
-          ]
-        : [],
-    [space],
-  );
-  return points.length ? <MapPanel points={points} selected={null} /> : null;
-}
-
 export function MapResults({
   spaces,
   mapSpaces,
@@ -102,6 +80,7 @@ export function MapResults({
                       {chosen.name}
                     </h2>
                     <p className="truncate text-xs text-ui-muted">
+                      {chosen.demonstration && 'Demonstração · '}
                       {publicPlace(chosen.city, chosen.state)}
                     </p>
                     <p className="mt-1 text-sm font-bold text-ui-primary">

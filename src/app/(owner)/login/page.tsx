@@ -1,14 +1,16 @@
-import { Building2, LockKeyhole } from 'lucide-react';
+import { LockKeyhole } from 'lucide-react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { BrandLink } from '@/components/brand/brand-link';
 import { Card, Container } from '@/components/ui/layout';
+import { PrivacyLink } from '@/features/legal/ui/privacy-link';
 import { getOwner } from '@/server/auth';
 import { LoginForm } from './login-form';
 
 export const metadata: Metadata = {
   title: 'Entrar · EspaçoLivre',
+  description: 'Acesso à área do proprietário do EspaçoLivre.',
   robots: { index: false, follow: false },
 };
 
@@ -19,18 +21,7 @@ export default async function LoginPage() {
     <>
       <header className="border-b border-ui-border bg-ui-surface">
         <Container className="flex min-h-17 items-center justify-between gap-3 py-2">
-          <Link
-            href="/"
-            className="ui-focus inline-flex min-h-ui-target items-center gap-2.5 rounded-ui-control font-bold text-ui-primary"
-          >
-            <span
-              aria-hidden="true"
-              className="grid size-8 place-items-center rounded-lg bg-ui-primary text-ui-on-primary"
-            >
-              <Building2 className="size-4" />
-            </span>
-            EspaçoLivre
-          </Link>
+          <BrandLink />
           <p className="text-end text-xs font-semibold text-ui-muted sm:text-sm">
             Área do proprietário
           </p>
@@ -52,6 +43,10 @@ export default async function LoginPage() {
               Entre para acessar seu painel de gestão.
             </p>
             <LoginForm />
+            <p className="mt-5 text-xs leading-5 text-ui-muted">
+              A autenticação usa um cookie essencial para manter a sessão.
+              Consulte a <PrivacyLink />.
+            </p>
           </Card>
           <figure className="relative hidden min-h-[34rem] overflow-hidden rounded-ui-hero bg-ui-nav lg:block">
             <Image

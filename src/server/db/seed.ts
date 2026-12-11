@@ -1,4 +1,5 @@
 import { and, eq, isNull } from 'drizzle-orm';
+import { demoOwnerIds as ownerIds } from '../../features/catalog/demo-owners';
 import type { Database } from './connection';
 import {
   amenities,
@@ -10,11 +11,6 @@ import {
   spaces,
   users,
 } from './schema';
-
-const ownerIds = {
-  serra: '10000000-0000-4000-8000-000000000001',
-  vale: '10000000-0000-4000-8000-000000000002',
-};
 
 const spaceIds = {
   serra: '20000000-0000-4000-8000-000000000001',

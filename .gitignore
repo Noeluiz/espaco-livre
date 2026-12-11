@@ -21,6 +21,8 @@ next-env.d.ts
 *.key
 *.pfx
 *.p12
+*.dump
+*.backup
 
 *.log
 .DS_Store

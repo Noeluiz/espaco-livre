@@ -31,7 +31,7 @@ import { CatalogGallery } from '@/features/catalog/ui/gallery';
 import { CatalogCard } from '@/features/catalog/ui/space-card';
 import { SpaceLink } from '@/features/spaces/ui/space-links';
 import { getDatabase } from '@/server/db';
-import { publicSiteOrigin } from '@/server/public-metadata';
+import { privateRobots, publicPageMetadata } from '@/server/public-metadata';
 
 const lookup = cache(async (slug: string) =>
   publicSlug.safeParse(slug).success
@@ -53,15 +53,21 @@ export async function generateMetadata({
   params,
 }: PageProps<'/espacos/[slug]'>): Promise<Metadata> {
   const space = await lookup((await params).slug);
-  if (!space) return { title: 'Espaço indisponível · EspaçoLivre' };
-  const origin = publicSiteOrigin();
-  return {
+  if (!space)
+    return {
+      title: 'Espaço indisponível · EspaçoLivre',
+      robots: privateRobots,
+    };
+  return publicPageMetadata({
     title: space.name + ' · EspaçoLivre',
-    description: space.description.replace(/\s+/g, ' ').slice(0, 155),
-    alternates: origin
-      ? { canonical: new URL('/espacos/' + space.slug, origin) }
-      : undefined,
-  };
+    description:
+      (space.demonstration ? 'Espaço fictício. ' : '') +
+      space.description
+        .replace(/\s+/g, ' ')
+        .slice(0, space.demonstration ? 138 : 155),
+    path: '/espacos/' + space.slug,
+    indexable: !space.demonstration,
+  });
 }
 
 export default async function DetailPage({
@@ -89,10 +95,19 @@ export default async function DetailPage({
           <ArrowLeft aria-hidden="true" className="size-4" /> Voltar ao catálogo
         </SpaceLink>
         <header className="mb-6 grid justify-items-start gap-2.5 sm:mb-8">
-          {space.category && (
-            <p className="rounded-full bg-ui-selected px-3 py-1 text-xs font-semibold text-ui-primary">
-              {space.category}
-            </p>
+          {(space.category || space.demonstration) && (
+            <div className="flex flex-wrap gap-2">
+              {space.category && (
+                <p className="rounded-full bg-ui-selected px-3 py-1 text-xs font-semibold text-ui-primary">
+                  {space.category}
+                </p>
+              )}
+              {space.demonstration && (
+                <p className="rounded-full bg-ui-subtle px-3 py-1 text-xs font-semibold text-ui-primary">
+                  Espaço fictício de demonstração
+                </p>
+              )}
+            </div>
           )}
           <h1 className="font-display text-[clamp(2.25rem,5.2vw,4.25rem)] leading-[1.03] tracking-[-0.045em] wrap-anywhere text-ui-nav">
             {space.name}
