@@ -48,6 +48,6 @@ Identidade visual oficial, minutas de privacidade, termos e cookies, metadados e
 
 ## Próximas decisões
 
-O desenvolvimento inicial termina com a Etapa 11. O código próprio tem direitos reservados. A cópia para publicação tem histórico sanitizado. O envio ao GitHub depende da confirmação dos direitos dos ativos e de autorização expressa. Uma demonstração hospedada requer ambiente isolado com dados fictícios. A operação comercial requer revisão das minutas, canal de privacidade, provisionamento e validação da infraestrutura. [Checklist de publicação](FINAL_RELEASE.md#checklist-de-publicação)
+O desenvolvimento inicial termina com a Etapa 11. O código próprio tem direitos reservados. A cópia para publicação tem histórico sanitizado e confirmação de origem e redistribuição dos ativos do portfólio. O envio ao GitHub depende de autorização expressa. Uma demonstração hospedada requer ambiente isolado com dados fictícios. A operação comercial requer revisão das minutas, canal de privacidade, provisionamento e validação da infraestrutura. [Checklist de publicação](FINAL_RELEASE.md#checklist-de-publicação)
 
 A execução de cada etapa depende de aprovação.

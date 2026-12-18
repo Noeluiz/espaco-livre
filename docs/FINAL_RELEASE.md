@@ -54,7 +54,7 @@ A árvore reescrita era idêntica à árvore final do projeto original antes da 
 
 ### Licença e ativos
 
-O arquivo `LICENSE` registra os direitos reservados do código próprio em português e inglês. Os avisos da Inter, Lucide, Feather, Leaflet e Natural Earth constam do inventário de ativos. A redistribuição da marca e seus derivados, das imagens geradas e das capturas que os incorporam ainda precisa de confirmação ou da aprovação de substitutos com termos comprovados. A análise cobre o conteúdo que será efetivamente publicado, inclusive versões históricas se forem incluídas. [Direitos do código próprio](../LICENSE) · [Inventário e alternativas](ASSET_ATTRIBUTIONS.md)
+O arquivo `LICENSE` registra os direitos reservados do código próprio em português e inglês. Os avisos da Inter, Lucide, Feather, Leaflet e Natural Earth constam do inventário de ativos. O responsável confirmou que o logotipo e as fotografias fictícias foram gerados no ChatGPT para o projeto, sem uso de imagens de terceiros como base. O inventário registra os termos aplicáveis, a origem dos ícones e da imagem de compartilhamento, as capturas do Playwright e as versões presentes no histórico sanitizado. Com essa confirmação, a pendência de redistribuição dos ativos do portfólio está resolvida. [Direitos do código próprio](../LICENSE) · [Inventário e atribuições](ASSET_ATTRIBUTIONS.md)
 
 ## Checklist de publicação
 
@@ -66,16 +66,16 @@ O arquivo `LICENSE` registra os direitos reservados do código próprio em portu
 - [x] Executar o ensaio local de restauração com dados fictícios.
 - [x] Integrar localmente `feat/final-release` à `main` com merge de dois pais.
 - [x] Verificar o backup e auditar o e-mail e os links históricos na cópia sanitizada.
-- [ ] Confirmar os direitos de redistribuição dos ativos pendentes ou aprovar uma composição pública com ativos autorizados.
+- [x] Registrar a confirmação de origem e os termos de redistribuição dos ativos do portfólio.
 - [ ] Obter autorização expressa para criar o repositório público e enviar a `main` revisada.
 
 ## Prontidão
 
-O projeto está pronto para apresentação local. A publicação externa continua bloqueada pelas pendências do checklist. Os últimos resultados de desempenho mobile documentados foram 87 na Home, 85 no catálogo e 88 no detalhe. Essas limitações ficam fora dos bloqueios do portfólio. A hospedagem foi adiada. A operação comercial depende de revisão das minutas, canal de privacidade, retenção, HTTPS, proteção de ingresso, volume persistente e recuperação ensaiada. [Desempenho](PERFORMANCE.md) · [Preparação para produção](PRODUCTION_READINESS.md)
+A cópia sanitizada está pronta para publicação do código como portfólio após autorização expressa do responsável. Os últimos resultados de desempenho mobile documentados foram 87 na Home, 85 no catálogo e 88 no detalhe. Essas limitações ficam fora dos bloqueios do portfólio. A hospedagem foi adiada. A operação comercial depende de revisão das minutas, canal de privacidade, retenção, HTTPS, proteção de ingresso, volume persistente e recuperação ensaiada. [Desempenho](PERFORMANCE.md) · [Preparação para produção](PRODUCTION_READINESS.md)
 
 ## Publicação após a aprovação
 
-A conta e o nome definidos para o futuro repositório público são `Noeluiz/espaco-livre`. Execute os comandos abaixo somente depois de resolver os bloqueios, obter autorização expressa de publicação e criar o repositório vazio. Use a `main` da cópia que passou pelas auditorias para publicação. [Publicar código existente no GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+A conta e o nome definidos para o futuro repositório público são `Noeluiz/espaco-livre`. Execute os comandos abaixo somente depois de obter autorização expressa de publicação e criar o repositório vazio. Use a `main` da cópia que passou pelas auditorias para publicação. [Publicar código existente no GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
 ```powershell
 git remote add origin https://github.com/Noeluiz/espaco-livre.git
