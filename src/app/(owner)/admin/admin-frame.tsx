@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { BrandLink } from '@/components/brand/brand-link';
 import { classes } from '@/components/ui/classes';
 import { Container } from '@/components/ui/layout';
 import { spaceListPath } from '@/features/spaces/schema';
@@ -64,15 +65,7 @@ export function AdminFrame({
       </a>
       <header className="border-b border-ui-border bg-ui-surface lg:col-start-2 lg:row-start-1">
         <Container className="flex min-h-15 max-w-[100rem] items-center justify-between gap-3 py-1.5 sm:min-h-16">
-          <Link
-            href="/"
-            className="ui-focus inline-flex min-h-ui-target items-center gap-2.5 rounded-ui-control font-extrabold tracking-tight text-ui-primary lg:hidden"
-          >
-            <span className="grid size-8 place-items-center rounded-lg bg-ui-primary text-ui-on-primary">
-              <Building2 aria-hidden="true" className="size-4" />
-            </span>
-            EspaçoLivre
-          </Link>
+          <BrandLink className="inline-flex lg:hidden" />
           <p className="hidden items-center gap-2.5 text-sm text-ui-muted lg:flex">
             Área do proprietário
             <ChevronRight aria-hidden="true" className="size-3.5" />
@@ -85,15 +78,7 @@ export function AdminFrame({
       </header>
       <aside className="border-b border-ui-border bg-ui-surface px-2 py-1.5 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:border-0 lg:bg-ui-nav lg:px-3.5 lg:py-0 lg:text-ui-on-primary lg:[--ds-focus:var(--ds-accent)]">
         <div className="lg:sticky lg:top-0">
-          <Link
-            href="/"
-            className="ui-focus mb-7 hidden min-h-16 items-center gap-2.5 border-b border-white/15 px-2.5 font-extrabold tracking-tight text-white lg:flex"
-          >
-            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ui-accent text-ui-nav">
-              <Building2 aria-hidden="true" className="size-4" />
-            </span>
-            EspaçoLivre
-          </Link>
+          <BrandLink className="my-4 hidden bg-ui-paper px-2 py-1 lg:flex" />
           <nav
             aria-label="Painel do proprietário"
             className="grid grid-cols-5 gap-0.5 sm:gap-1 lg:grid-cols-1 lg:gap-1.5"

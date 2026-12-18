@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
-import { publicIndexing, publicSiteOrigin } from '@/server/public-metadata';
+import {
+  privateRobots,
+  publicIndexing,
+  publicSiteOrigin,
+} from '@/server/public-metadata';
 import './globals.css';
 
 const interLatin = localFont({
@@ -18,9 +22,9 @@ export function generateMetadata(): Metadata {
     title: 'EspaçoLivre',
     description: 'Plataforma de gestão e reservas de espaços para eventos.',
     metadataBase: publicSiteOrigin(),
-    robots: publicIndexing()
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
+    robots: publicIndexing() ? { index: true, follow: true } : privateRobots,
+    applicationName: 'EspaçoLivre',
+    appleWebApp: { title: 'EspaçoLivre' },
   };
 }
 

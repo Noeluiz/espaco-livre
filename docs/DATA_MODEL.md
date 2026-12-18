@@ -1,6 +1,6 @@
 # Modelo de dados
 
-O modelo de reservas usa nove tabelas. Os bloqueios manuais e as ocupações derivadas das reservas compartilham `occupancies`. Proprietários são representados em `users`, e os clientes informam seus dados de contato na própria reserva. Planejamento no Miro
+O modelo de reservas usa nove tabelas. Os bloqueios manuais e as ocupações derivadas das reservas compartilham `occupancies`. Proprietários são representados em `users`, e os clientes informam seus dados de contato na própria reserva.
 
 ```mermaid
 erDiagram
@@ -91,7 +91,7 @@ As tabelas mutáveis têm `created_at` e `updated_at`. Os vínculos de comodidad
 
 Use `spaces.is_active` para desativar um espaço, `users.archived_at` para indicar arquivamento e `occupancies.released_at` para liberar um bloqueio manual. As chaves estrangeiras usam `RESTRICT` para evitar exclusões em cascata de registros relacionados. Uma reserva cancelada conserva sua linha, seu histórico e os registros de pagamentos. [Comportamento das migrations e da concorrência](DATABASE.md)
 
-Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. Solicitação · Cadastro · Financeiro · Bloqueio de datas
+Os protótipos orientaram o uso de contato e observações na solicitação, imagens e comodidades no cadastro, motivo no bloqueio e lançamentos manuais no financeiro. [Reservas](BOOKING_MANAGEMENT.md) · [Gestão de espaços](SPACE_MANAGEMENT.md) · [Gestão financeira](FINANCIAL_MANAGEMENT.md)
 
 A Etapa 4 acrescenta `auth_accounts` e `auth_sessions`, com vínculos de vários registros para um usuário. A tabela `auth_verifications` integra o schema do adaptador. A tabela `auth_login_attempts` mantém os contadores com expiração. [Migration e fluxo de autenticação](AUTHENTICATION.md)
 

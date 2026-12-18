@@ -2,7 +2,7 @@
 
 import { ImageOff } from 'lucide-react';
 import { useState } from 'react';
-import { photoPreviewWidths } from '../filters';
+import { photoPreviewWidths } from '../photo-sizes';
 
 export function CatalogPhoto({
   picture,

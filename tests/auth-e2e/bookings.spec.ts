@@ -17,6 +17,25 @@ async function availability(page: Page) {
   return (await response.json()) as Availability;
 }
 
+function firstOpenDay(
+  { today, last, unavailable }: Availability,
+  offset: number,
+  consecutiveDays = 1,
+) {
+  const blocked = new Set(unavailable);
+  for (
+    let candidate = addDays(today, offset);
+    addDays(candidate, consecutiveDays - 1) <= last;
+    candidate = addDays(candidate, 1)
+  ) {
+    const days = Array.from({ length: consecutiveDays }, (_, index) =>
+      addDays(candidate, index),
+    );
+    if (days.every((day) => !blocked.has(day))) return candidate;
+  }
+  throw new Error('A base de teste não tem um período livre para a jornada.');
+}
+
 async function login(page: Page, account = 'serra@example.test') {
   await page.goto('/login');
   await page.getByLabel('E-mail', { exact: true }).fill(account);
@@ -76,8 +95,9 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
   test.setTimeout(45_000);
   const mobile = info.project.name.includes('mobile');
   if (mobile) await page.setViewportSize({ width: 390, height: 844 });
-  const today = (await availability(page)).today;
-  const day = addDays(today, mobile ? 23 : 19);
+  const calendar = await availability(page);
+  const { today } = calendar;
+  const day = firstOpenDay(calendar, mobile ? 23 : 19, 2);
   const second = addDays(day, 1);
   const name = mobile ? 'Visita Exemplo Mobile' : 'Visita Exemplo Desktop';
   await page.goto(fixture);
@@ -185,8 +205,11 @@ test('envia solicitação pelos controles públicos e confirma no painel', async
 test('protege informações pessoais, recusa valores adulterados e mostra conflito na confirmação', async ({
   page,
 }, info) => {
-  const today = (await availability(page)).today;
-  const day = addDays(today, info.project.name.includes('mobile') ? 32 : 29);
+  const calendar = await availability(page);
+  const day = firstOpenDay(
+    calendar,
+    info.project.name.includes('mobile') ? 32 : 29,
+  );
   const anonymous = await page.request.patch(
     '/api/owner/reservations/' + randomUUID(),
     {
@@ -245,11 +268,9 @@ test('protege informações pessoais, recusa valores adulterados e mostra confli
 test('cria e libera bloqueio pelo calendário administrativo', async ({
   page,
 }, info) => {
-  const { today, unavailable } = await availability(page);
+  const calendar = await availability(page);
   const offset = info.project.name.includes('mobile') ? 62 : 51;
-  const day = Array.from({ length: 9 }, (_, index) =>
-    addDays(today, offset + index),
-  ).find((candidate) => !unavailable.includes(candidate))!;
+  const day = firstOpenDay(calendar, offset);
   if (info.project.name.includes('mobile'))
     await page.setViewportSize({ width: 320, height: 690 });
   await login(page);

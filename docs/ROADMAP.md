@@ -42,10 +42,12 @@ A proteção contra abuso conserva os limites locais existentes. A resistência 
 
 CSP e cabeçalhos de produção, limites para operações autenticadas, códigos de reserva sem colisão entre UUIDs, fotografias responsivas e revisão de estabilidade no build de produção. A revisão inclui desempenho, navegação, acessibilidade e tratamento das pendências de publicação. [Segurança](SECURITY.md) · [Desempenho](PERFORMANCE.md) · [Preparação para produção](PRODUCTION_READINESS.md)
 
-## Etapas seguintes · Proposta para aprovação
+## Etapa 11 · Finalização do produto
 
-| Etapa                 | Escopo planejado                                           |
-| --------------------- | ---------------------------------------------------------- |
-| Preparação de entrega | Revisão de acessibilidade, testes e publicação autorizada. |
+Identidade visual oficial, minutas de privacidade, termos e cookies, metadados e bloqueio de indexação da demonstração. Inclui ensaio de restauração, evidências do build de produção e auditoria para futura publicação. [Entrega final](FINAL_RELEASE.md) · [Privacidade](PRIVACY.md)
+
+## Próximas decisões
+
+O desenvolvimento inicial termina com a Etapa 11. O código próprio tem direitos reservados. A publicação depende do tratamento do histórico, da confirmação dos direitos dos ativos e de autorização expressa. Uma demonstração hospedada requer ambiente isolado com dados fictícios. A operação comercial requer revisão das minutas, canal de privacidade, provisionamento e validação da infraestrutura. [Checklist de publicação](FINAL_RELEASE.md#checklist-de-publicação)
 
 A execução de cada etapa depende de aprovação.

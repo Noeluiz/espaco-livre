@@ -8,7 +8,7 @@ A Home em `/` busca por localização, categoria e capacidade e encaminha a sele
 
 Na Etapa 7, a página de detalhes passa a consultar a disponibilidade do espaço e pode receber solicitações pendentes. O painel mostra o total estimado e o calendário revela apenas os dias ocupados. A confirmação depende do proprietário. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
 
-A composição segue os fluxos de descoberta, cards e detalhes do projeto. As referências externas orientaram a hierarquia do hero, da galeria e da exploração por mapa. Home e catálogo no Figma · Detalhes no Figma · Fluxos no Miro
+A composição segue os fluxos de descoberta, cards e detalhes do projeto. As referências de design orientaram a hierarquia do hero, da galeria e da exploração por mapa.
 
 ## Consultas e filtros
 
@@ -34,7 +34,7 @@ A rota `/api/catalogo/espacos/[slug]/fotos/[id]` valida os identificadores e exi
 
 Desativar um espaço o remove de novas consultas de detalhes, listas e fotos. A aplicação não consegue recolher bytes já entregues ou cópias salvas pelo visitante. O armazenamento administrativo e seus endpoints continuam protegidos por sessão e titularidade. O DTO público exclui identificador do dono, contatos, reservas, valores internos, endereço e chaves de arquivo.
 
-As rotas têm títulos e descrições. O detalhe usa metadados do espaço ativo. A instalação local mantém `noindex` e `nofollow`. Em uma futura publicação, configure a origem canônica e revise indexação, armazenamento de objetos, invalidação de mídia e observabilidade do mapa antes de ativá-los.
+As rotas têm títulos, descrições e Open Graph da marca. A instalação local e a demonstração mantêm `noindex, nofollow`. O sitemap inclui as rotas públicas e fichas ativas elegíveis ao habilitar a indexação em uma origem HTTPS pública. Fichas dos proprietários de seed ou com mídia ilustrativa recebem identificação e ficam fora do sitemap. O painel e a prévia do design system conservam o bloqueio. [Configuração e publicação](FINAL_RELEASE.md)
 
 ## Seed e validação
 

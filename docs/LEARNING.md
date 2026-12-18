@@ -323,3 +323,44 @@ Server Components fazem consultas e preparam HTML ou dados de navegação. Clien
 4. Compare a mesma página com Lighthouse em desktop e celular. Busque `Lighthouse LCP CLS TBT Core Web Vitals srcset cache`.
 5. Percorra um modal pelo teclado, redimensione o mapa e verifique os eventos do navegador. Busque `Next.js Server Client Components hidratação Playwright acessibilidade regressão`.
 6. Restaure uma cópia fictícia em banco e volume isolados. Busque `PostgreSQL pg_dump pg_restore backups migrations least privilege variáveis de ambiente`.
+
+## Etapa 11 · Identidade oficial, privacidade e entrega
+
+### Marca, imagens e metadados
+
+Separe a marca visual do nome acessível do link. Compare as versões WebP em telas com densidades distintas e observe como `picture` seleciona o recurso. Favicons e Apple Touch Icons são convenções de arquivo no App Router. Open Graph descreve o compartilhamento, URL canônica indica o endereço preferido, `robots.txt` orienta rastreadores e `noindex` sinaliza que uma página deve ficar fora do índice. Veja onde a aplicação decide por cada um e teste com indexação desabilitada. [Guia de metadados do Next.js](https://nextjs.org/docs/app/getting-started/metadata-and-og-images)
+
+### Privacidade e rastreabilidade
+
+Mapeie cada campo até a tabela, finalidade, pessoa autorizada e prazo de retenção. Compare sessão essencial, cache HTTP, estado em memória, arquivo temporário e rastreador. Veja como a política explica a coleta sem atrelar o envio a um consentimento genérico. Revise o que muda no papel de cada agente quando o proprietário usa os dados para decidir e atender uma reserva. [Inventário de privacidade](PRIVACY.md)
+
+### Recuperação e publicação responsável
+
+Compare o `pg_dump` em formato custom com o `pg_restore` em uma base vazia. A referência no PostgreSQL e o arquivo precisam corresponder à mesma versão. Treine verificação de integridade com SHA-256 e descreva quais dados poderiam se perder em cada política de backup. Antes de publicar, use `git ls-files`, `git check-ignore -v` e `git log --all` para revisar conteúdo atual e metadados históricos. Estude como licenças de código, fotos, fontes e cartografia operam separadamente.
+
+### Exercícios
+
+1. Compare headers e cookies antes, durante e depois do login HTTPS em uma instância de teste. Confirme domínio, prazo, `HttpOnly`, `Secure` e `SameSite` no navegador.
+2. Trace um pedido de acesso fictício até a reserva e indique quais informações omitiria para proteger terceiros. Busque `LGPD ANPD direitos do titular guia de cookies`.
+3. Execute `npm run test:backup`, confira as contagens e compare tempos em outra máquina usando o mesmo volume de dados. Busque `RPO RTO PostgreSQL backup restore`.
+4. Em uma build local, compare `srcset`, LCP e uso do mapa antes e depois de abrir sua seção. Rode Lighthouse sem outros testes concorrentes e registre versão, ambiente e configuração.
+5. Execute `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run test:unit`, `npm run test:integration`, `npm run test:e2e`, `npm run test:e2e:auth` e `npm run build`. Compare o indicador do Next.js entre `dev` e `start`.
+
+## Diagnóstico de autenticação no ambiente local
+
+- **Origem e rede.** Protocolo, host e porta compõem a origem. `localhost` e `127.0.0.1` podem alcançar o mesmo computador, mas são hosts distintos. O IP da rede permite conexões de outros dispositivos se o processo escutar nessa interface. A política de mesma origem do navegador limita o acesso entre origens distintas. [Política de mesma origem](https://developer.mozilla.org/pt-BR/docs/Web/Security/Defenses/Same-origin_policy)
+- **403, CSRF e origens confiáveis.** HTTP 403 informa que a requisição foi recusada. O EspaçoLivre valida a origem antes de ler as credenciais. O Better Auth recebe a mesma origem confiável. Esse controle ajuda a impedir CSRF, em que outro site tenta disparar uma operação usando as credenciais que o navegador associa à aplicação. Credencial incorreta retorna 401 e excesso de tentativas retorna 429. [Prevenção de CSRF da OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- **Cookies e sessões.** O navegador apresenta o cookie de sessão nas requisições compatíveis com seu escopo. O servidor verifica no PostgreSQL se a sessão existe, está válida e pertence a um proprietário ativo. Compare a navegação após entrar, recarregar e sair sem copiar o valor do cookie.
+- **WebSocket, HMR e hidratação.** O Next.js recebe eventos de mudança por WebSocket durante o desenvolvimento. O HMR aplica atualizações ao navegador, e o Fast Refresh tenta preservar o estado do React quando possível. Hidratação é a etapa em que o React assume a interface renderizada e conecta eventos como o envio do formulário. [Origens de desenvolvimento do Next.js](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) · [Fast Refresh](https://nextjs.org/docs/architecture/fast-refresh)
+- **Variáveis e portas.** Compare a porta em que o processo escuta com a origem de autenticação lida do ambiente. O script `dev` define host e porta na CLI. O Next.js abre seu servidor antes de carregar arquivos `.env` para o aplicativo. [CLI do Next.js](https://nextjs.org/docs/app/api-reference/cli/next#changing-the-default-port)
+
+### Exercícios de autenticação e preparação para publicação
+
+1. Use `npm run test:integration` para comparar uma origem exata, um hostname divergente, uma porta divergente e a ausência do cabeçalho `Origin`. Observe a diferença entre recusa de origem, credenciais inválidas e limite de tentativas.
+2. Use `npm run test:e2e:auth` para acompanhar o formulário antes da hidratação, o login, a sessão após recarregar e a revogação no logout. Repita com cada proprietário e observe a restrição dos recursos da outra conta.
+3. Abra o painel Network do navegador na origem oficial. Filtre WebSocket, altere um estilo local e acompanhe o evento de HMR e a atualização da página. Restaure o estilo ao terminar.
+4. Antes de publicar, confronte `git ls-files` com `git check-ignore` e revise as referências alcançáveis no histórico. Compare metadados de autoria com a configuração atual de e-mail e identifique quais avisos se aplicam a cada recurso redistribuído. [Ativos e atribuições](ASSET_ATTRIBUTIONS.md)
+
+### Datas nos testes de reserva
+
+Um deslocamento fixo a partir de hoje pode cair sobre uma ocupação existente na demonstração. Consulte o calendário público para escolher datas disponíveis e preserve a asserção principal de cada cenário. No teste de conflito, as duas solicitações usam a mesma data livre e continuam disputando a confirmação.

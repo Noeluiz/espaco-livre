@@ -11,7 +11,6 @@ import {
   UsersRound,
   Warehouse,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/feedback';
@@ -55,13 +54,17 @@ export function HomeView({
                 </p>
               </div>
               <figure className="relative aspect-[1.8] overflow-hidden rounded-ui-hero bg-ui-nav md:aspect-[1.26] lg:aspect-[1.43]">
-                <Image
-                  src="/catalog/hero.webp"
+                {/* The responsive WebP files are already sized and encoded for this hero. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/catalog/hero-768.webp"
+                  srcSet="/catalog/hero-480.webp 480w, /catalog/hero-768.webp 768w, /catalog/hero-1200.webp 1200w, /catalog/hero.webp 1440w"
                   alt="Chácara brasileira com piscina, terraço e jardim em meio às colinas"
-                  fill
-                  preload
+                  width={1440}
+                  height={960}
+                  fetchPriority="high"
                   sizes="(min-width: 1440px) 720px, (min-width: 768px) 56vw, calc(100vw - 32px)"
-                  className="object-cover object-[center_58%]"
+                  className="absolute inset-0 size-full object-cover object-[center_58%]"
                 />
                 <figcaption className="absolute top-3 right-3 rounded-full bg-ui-nav px-2.5 py-1 text-xs text-white">
                   Imagem ilustrativa
@@ -147,6 +150,7 @@ export function HomeView({
                     <li key={id}>
                       <Link
                         href={'/espacos?categoria=' + id}
+                        prefetch={false}
                         className="ui-focus group flex min-h-20 flex-col items-start justify-center gap-2 rounded-ui-panel border border-ui-border bg-ui-surface p-3.5 text-left text-sm font-semibold motion-safe:transition-colors hover:border-ui-primary hover:bg-ui-subtle sm:p-4"
                       >
                         <span className="grid size-8 shrink-0 place-items-center rounded-ui-control bg-ui-subtle text-ui-primary group-hover:bg-ui-selected">

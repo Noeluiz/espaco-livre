@@ -6,11 +6,11 @@ Os calendários de reserva usam uma grade de sete colunas, botões de dia com r�
 
 O painel financeiro usa cards de valores com unidades e comparação textual, cores de status acompanhadas de rótulos e um gráfico com tabela acessível. A lista apresenta os mesmos dados em desktop e mobile. Os lançamentos e estornos reutilizam controles do Design System. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
 
-A Etapa 2 prepara os componentes que poderão ser usados tanto no catálogo público quanto no painel do proprietário. A referência inicial é a página de alta fidelidade, em especial o botão primário e as superfícies do dashboard. As cores e proporções foram adaptadas para a demonstração e continuam abertas a refinamento. Componentes locais no Figma · Dashboard no Figma
+A Etapa 2 prepara os componentes usados no catálogo público e no painel do proprietário. O protótipo de alta fidelidade orientou o botão primário e as superfícies do dashboard. As cores e proporções foram adaptadas para a demonstração.
 
 ## Executar a demonstração
 
-Execute `npm run dev` e abra [http://localhost:3000/design-system](http://localhost:3000/design-system). Fora do modo de desenvolvimento, a rota responde com 404 por padrão. Para testar o build localmente, defina `DESIGN_SYSTEM_PREVIEW=1` no ambiente do servidor antes de iniciar `npm run start`. A página indica o ambiente e usa dados fictícios.
+Execute `npm run dev` e abra [http://127.0.0.1:3003/design-system](http://127.0.0.1:3003/design-system). Fora do modo de desenvolvimento, a rota responde com 404 por padrão. Para testar o build localmente, defina `DESIGN_SYSTEM_PREVIEW=1` no ambiente do servidor antes de iniciar `npm run start`. A página indica o ambiente e usa dados fictícios.
 
 ## Tokens
 

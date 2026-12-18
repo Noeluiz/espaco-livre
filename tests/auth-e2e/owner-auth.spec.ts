@@ -9,6 +9,24 @@ const valeSpace = '20000000-0000-4000-8000-000000000002';
 const serraReservation = '40000000-0000-4000-8000-000000000002';
 const valeReservation = '40000000-0000-4000-8000-000000000005';
 
+test.describe('login antes da hidratação', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('mantém o formulário desabilitado sem JavaScript', async ({ page }) => {
+    await page.goto('/login');
+    await expect(page.getByLabel('E-mail', { exact: true })).toBeDisabled();
+    await expect(page.getByLabel('Senha', { exact: true })).toBeDisabled();
+    await expect(
+      page.getByRole('button', { name: 'Entrar', exact: true }),
+    ).toBeDisabled();
+    const notice = page.locator('form noscript p');
+    await expect(notice).toBeVisible();
+    await expect(notice).toHaveText(
+      'Ative o JavaScript para entrar na área do proprietário.',
+    );
+  });
+});
+
 test('redireciona o acesso direto, mostra erro acessível, autentica e encerra a sessão', async ({
   page,
 }, testInfo) => {
