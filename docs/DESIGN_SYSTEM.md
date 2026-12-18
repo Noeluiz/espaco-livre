@@ -6,7 +6,7 @@ Os calendários de reserva usam uma grade de sete colunas, botões de dia com r�
 
 O painel financeiro usa cards de valores com unidades e comparação textual, cores de status acompanhadas de rótulos e um gráfico com tabela acessível. A lista apresenta os mesmos dados em desktop e mobile. Os lançamentos e estornos reutilizam controles do Design System. [Gestão financeira](FINANCIAL_MANAGEMENT.md)
 
-A Etapa 2 prepara os componentes que poderão ser usados tanto no catálogo público quanto no painel do proprietário. A referência inicial é a página de alta fidelidade, em especial o botão primário e as superfícies do dashboard. As cores e proporções foram adaptadas para a demonstração e continuam abertas a refinamento. Componentes locais no Figma · Dashboard no Figma
+A Etapa 2 prepara os componentes usados no catálogo público e no painel do proprietário. O protótipo de alta fidelidade orientou o botão primário e as superfícies do dashboard. As cores e proporções foram adaptadas para a demonstração.
 
 ## Executar a demonstração
 

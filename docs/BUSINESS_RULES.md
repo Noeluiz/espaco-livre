@@ -32,4 +32,4 @@ Regras do MVP. A Etapa 3 implementa a integridade dos dados e da disponibilidade
 
 ## Decisões para futuras etapas
 
-Intervalos opcionais de preparação e protocolo público de consulta dependem dos fluxos futuros. Critérios de aceite no Miro · [Implementação do banco](DATABASE.md)
+Intervalos opcionais de preparação e protocolo público de consulta dependem dos fluxos futuros. [Implementação do banco](DATABASE.md)

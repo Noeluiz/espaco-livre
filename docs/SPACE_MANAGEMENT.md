@@ -11,7 +11,7 @@ O proprietário autenticado acessa [Meus espaços](http://127.0.0.1:3003/admin/e
 - Novos espaços começam **inativos** no formulário. O proprietário pode ativá-los ou desativá-los mediante confirmação. A interface representa os dois estados de `spaces.is_active`. A primeira etapa do fluxo pode ser salva como inativa e retomada depois. Inativar preserva o espaço, as reservas, as ocupações, os pagamentos e os históricos. A Etapa 5 registra a elegibilidade para visibilidade pública. O catálogo fica para uma etapa futura.
 - As comodidades vêm de um catálogo compartilhado. A edição atualiza apenas os vínculos da tabela `space_amenities`. A chave composta impede duplicatas. O seed acrescenta piscina, churrasqueira, Wi-Fi, banheiros e área coberta às opções anteriores.
 
-O fluxo segue a hierarquia do Miro e as telas Meus espaços e Cadastro e edição. Em telas estreitas, as linhas se reorganizam para manter os campos e as ações visíveis.
+O fluxo segue a hierarquia dos protótipos de listagem, cadastro e edição. Em telas estreitas, as linhas se reorganizam para manter os campos e as ações visíveis.
 
 ## Arquitetura e contratos
 

@@ -4,7 +4,7 @@ A Visão geral explica os critérios de data junto aos indicadores. A receita re
 
 A Visão geral em `/admin` apresenta os indicadores do proprietário, evolução financeira, distribuição por status, próximas reservas, atividades recentes e atalhos. O Financeiro em `/admin/financeiro` tem as visões **Saldos por reserva** e **Movimentações**. O detalhe reúne valor acordado, recebimentos, saldo e histórico. O proprietário escolhe uma reserva para registrar pagamento manual parcial ou integral e pode estornar o lançamento com motivo. Para corrigir um registro, estorne o original e lance o valor correto quando aplicável.
 
-As telas usam o Design System e as referências existentes do EspaçoLivre. A exibição usa dados do PostgreSQL, e os gráficos em CSS oferecem uma tabela de valores legível por teclado, sem acrescentar uma biblioteca de gráficos. Dashboard no Figma · Financeiro no Figma
+As telas usam o Design System do EspaçoLivre. A exibição usa dados do PostgreSQL, e os gráficos em CSS oferecem uma tabela de valores legível por teclado. [Design system](DESIGN_SYSTEM.md)
 
 ## Períodos e indicadores
 

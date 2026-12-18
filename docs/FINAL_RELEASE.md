@@ -34,50 +34,66 @@ A galeria, os relatórios do Lighthouse, a auditoria das dependências e o log d
 
 A correção de autenticação foi registrada separadamente em `6055925`. O comando de desenvolvimento inicia em `127.0.0.1:3003`, o formulário aguarda a hidratação e o status 403 informa a recusa da origem. O PostgreSQL e as credenciais locais foram preservados. Os testes de integração verificam origem, rate limiting e sessões. Os testes de navegador cobrem as contas de proprietários e o isolamento. [Diagnóstico de autenticação](AUTHENTICATION.md)
 
-A varredura cobre os arquivos rastreados e os objetos alcançáveis pelas branches e tags locais. A revisão verificou padrões de tokens, chaves, cookies, valores da configuração local e caminhos de dumps, logs e arquivos temporários. As URLs de credenciais identificadas pertencem ao exemplo de configuração ou a fixtures com valores fictícios. As quatro capturas do README mostram a demonstração. A inspeção dos arquivos de imagem rastreados não encontrou metadados EXIF, IPTC ou XMP.
+A varredura examinou os arquivos rastreados e o histórico alcançável pelas referências locais. Verificou padrões de tokens, chaves e cookies, valores da configuração local e nomes de dumps, logs e arquivos temporários. Nos itens examinados, não foram encontradas credenciais reais. As URLs com credenciais correspondem a exemplos e fixtures com valores fictícios. As quatro capturas do README mostram a demonstração e a inspeção de metadados das imagens rastreadas não encontrou EXIF, IPTC ou XMP. O PostgreSQL e o `.env` locais foram preservados.
 
-O histórico contém uma identidade de e-mail de autoria fora do padrão `noreply` do GitHub. Aprovar a publicação do histórico expõe esse metadado. Configurar um endereço `noreply` para commits futuros, se desejado, vale a partir da configuração. A revisão preservou o histórico. [E-mail de autoria no GitHub](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+### Validação do encerramento em 18 de dezembro de 2026
 
-Os avisos da Inter, Lucide, Feather e Leaflet estão documentados. Os direitos de redistribuição da marca, das imagens geradas e das capturas que as incorporam dependem de aprovação do responsável. Os links históricos do Figma e do Miro também exigem uma decisão sobre exposição e compartilhamento. A licença do código próprio aguarda decisão. [Ativos, avisos e opções de licença](ASSET_ATTRIBUTIONS.md)
+Os 178 cenários passaram. Foram 69 testes unitários, 57 de integração, 14 E2E públicos e 38 E2E da suíte autenticada. As duas suítes de navegador usaram Chromium desktop e mobile. Integração e autenticação usaram bancos temporários e conferiram a criação de conta, sessão e isolamento entre proprietários. O ajuste anterior em `455d215` seleciona datas livres no calendário para exercitar a concorrência. A execução de encerramento passou sem reexecuções de testes. O servidor de desenvolvimento registrou duas mensagens de erro de stream na passagem pelo teste que interrompe a cartografia deliberadamente. O teste confirmou o estado de contingência nos dois perfis.
 
-Os relatórios técnicos da revisão ficam em `out/github-readiness/`, ignorado pelo Git. [Desempenho](PERFORMANCE.md)
+Formatação, ESLint, TypeScript e build de produção passaram. O npm reportou zero vulnerabilidades conhecidas no conjunto auditado. A revisão conferiu as referências relativas do README e decodificou o logotipo e as quatro capturas. Os relatórios do encerramento ficam em `out/portfolio-close/`, ignorado pelo Git.
 
-### Resultados da revisão final
+Na revisão anterior, o build em HTTPS local foi inspecionado em 11 telas por perfil, incluindo Home, catálogo, detalhes, mapa, login, painel, financeiro e minutas legais. O navegador registrou zero erros de página. O axe encontrou zero violações nas dez verificações de login, página 404 e minutas. As 36 combinações testadas de rota e largura, de 320 a 1920 px, ficaram sem rolagem horizontal da página. O login de produção usou cookie `Secure`, `HttpOnly` e `SameSite=Lax`. As evidências anteriores ficam em `out/github-readiness/`.
 
-Foram preservados os 178 cenários. A rodada final aprovou 69 testes unitários, 57 de integração, 14 E2E públicos e 38 E2E autenticados em Chromium desktop e mobile. A primeira rodada autenticada encontrou HTTP 409 no cenário de conflito, porque o deslocamento fixo em relação ao dia atual caiu sobre uma ocupação da demonstração. O teste passou a selecionar um período disponível pelo calendário público e continua enviando as duas solicitações para a mesma data. A suíte completa foi repetida com banco temporário novo.
+### Privacidade do histórico
 
-Formatação, ESLint, TypeScript e build de produção passaram. O npm reportou zero vulnerabilidades conhecidas no lockfile auditado. Foram conferidos os links do README e decodificados o logotipo e as quatro imagens vinculadas.
+A documentação atual tem referências internas relativas em lugar dos endereços privados do Figma e do Miro. A varredura também verificou caminhos absolutos de perfis locais no conteúdo atual e no histórico, sem ocorrências nesse escopo. As 25 revisões originais alcançáveis pela futura publicação ainda contêm links privados e uma única identidade de e-mail fora do padrão `noreply` em metadados de autoria ou de committer. As 11 branches locais alcançam pelo menos uma dessas revisões. `out/portfolio-close/historical-privacy.json` relaciona os hashes, arquivos e referências afetados sem expor endereços.
 
-A inspeção do build em HTTPS local verificou 11 telas em cada perfil, incluindo Home, catálogo, detalhes, mapa, login, painel, financeiro e minutas legais. O navegador registrou zero erros de página e o axe encontrou zero violações nas dez verificações de login, página 404 e minutas. Nas 36 combinações testadas de rota e largura, de 320 a 1920 px, a página não apresentou rolagem horizontal. O login de produção usou cookie `Secure`, `HttpOnly` e `SameSite=Lax`. Os relatórios de teste, auditoria e capturas ficam em `out/github-readiness/`.
+O Git deste repositório usa o nome Noé Luiz Pacheco Gonçalves e o `noreply` oficial da conta Noeluiz a partir do encerramento. A mudança vale para novos commits. Os objetos anteriores carregam o endereço original mesmo que uma ferramenta mostre outro endereço usando `.mailmap`. [Referência de e-mails do GitHub](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)
+
+O proprietário pode autorizar uma revisão do histórico em clone isolado ou aprovar uma cópia pública do conteúdo revisado com um novo commit inicial, mantendo o histórico completo no repositório local privado. Limitar o acesso aos quadros reduz a possibilidade de acesso, mas os endereços ainda ficariam visíveis no histórico. Uma reescrita altera os hashes a partir do primeiro commit afetado e pode invalidar assinaturas e referências. Cópias anteriores continuam contendo os dados originais. [Efeitos de reescrever o histórico](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+Se o proprietário autorizar a reescrita, primeiro registre as referências e crie um backup em diretório privado já existente, fora do repositório. Confira a integridade e teste a recuperação das referências em um clone local descartável. O bundle contém metadados e links históricos e deve ficar privado. A configuração local, o `.env` e o banco de dados ficam fora desse backup do Git. Faça a revisão apenas no clone, confira a árvore resultante e repita as auditorias de privacidade, segredos e ativos nas referências destinadas ao GitHub. [Manual do Git bundle](https://git-scm.com/docs/git-bundle)
+
+```powershell
+git bundle create ../backup-privado/espaco-livre-antes-da-limpeza.bundle --all
+git bundle verify ../backup-privado/espaco-livre-antes-da-limpeza.bundle
+git bundle list-heads ../backup-privado/espaco-livre-antes-da-limpeza.bundle
+```
+
+### Licença e ativos
+
+O arquivo `LICENSE` registra os direitos reservados do código próprio em português e inglês. Os avisos da Inter, Lucide, Feather, Leaflet e Natural Earth constam do inventário de ativos. A redistribuição da marca e seus derivados, das imagens geradas e das capturas que os incorporam ainda precisa de confirmação ou da aprovação de substitutos com termos comprovados. A análise cobre o conteúdo que será efetivamente publicado, inclusive versões históricas se forem incluídas. [Direitos do código próprio](../LICENSE) · [Inventário e alternativas](ASSET_ATTRIBUTIONS.md)
 
 ## Checklist de publicação
 
-- [x] Revisar código, dados fictícios, minutas, configuração e origem dos ativos.
-- [x] Verificar exclusões do Git e procurar credenciais e arquivos privados no histórico.
+- [x] Revisar dados fictícios, minutas, configuração e origem dos ativos.
+- [x] Conferir links e capturas do README e remover referências privadas da versão atual.
+- [x] Verificar exclusões, buscar credenciais no histórico e configurar o `noreply` local.
+- [x] Registrar os direitos reservados em português e inglês e os avisos de terceiros.
+- [x] Validar 178 testes, formatação, ESLint, TypeScript, build e auditoria npm.
 - [x] Executar o ensaio local de restauração com dados fictícios.
-- [ ] Aprovar a publicação do histórico, a exposição dos metadados de autoria e a presença dos links externos do projeto.
-- [ ] Confirmar os direitos de redistribuição dos ativos e decidir a licença do código próprio.
-- [ ] Aprovar a integração da branch e a criação do repositório público.
+- [x] Autorizar a integração local de `feat/final-release` à `main` por merge com dois pais, após as validações.
+- [ ] Aprovar e executar o tratamento do e-mail e dos links históricos na cópia destinada ao GitHub.
+- [ ] Confirmar os direitos de redistribuição dos ativos pendentes ou aprovar uma composição pública com ativos autorizados.
+- [ ] Obter autorização expressa para criar o repositório público e enviar a `main` revisada.
 
 ## Prontidão
 
-O projeto pode ser apresentado localmente como portfólio. Aguarde as aprovações do checklist antes de publicar o código. As melhorias de desempenho mobile podem continuar após a publicação do portfólio. A operação comercial tem dependências adicionais de revisão jurídica, canal de privacidade, retenção, HTTPS, proteção de ingresso, volume persistente e recuperação ensaiada. [Preparação para produção](PRODUCTION_READINESS.md)
+O projeto está pronto para apresentação local. A publicação externa continua bloqueada pelas pendências do checklist. Os últimos resultados de desempenho mobile documentados foram 87 na Home, 85 no catálogo e 88 no detalhe. Essas limitações ficam fora dos bloqueios do portfólio. A hospedagem foi adiada. A operação comercial depende de revisão das minutas, canal de privacidade, retenção, HTTPS, proteção de ingresso, volume persistente e recuperação ensaiada. [Desempenho](PERFORMANCE.md) · [Preparação para produção](PRODUCTION_READINESS.md)
 
-## Integração e publicação após a aprovação
+## Publicação após a aprovação
 
-Com a árvore limpa e as decisões acima aprovadas, integre a branch preservando seus commits.
+A conta e o nome definidos para o futuro repositório público são `Noeluiz/espaco-livre`. Execute os comandos abaixo somente depois de resolver os bloqueios, obter autorização expressa de publicação e criar o repositório vazio. Use a `main` da cópia que passou pelas auditorias para publicação. [Publicar código existente no GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
 
-```bash
-git status --short --branch
-git switch main
-git merge --no-ff feat/final-release
-git status --short --branch
-```
-
-Crie no GitHub um repositório vazio na conta aprovada, com a visibilidade autorizada. Substitua `CONTA` pelo proprietário do repositório. Envie apenas a branch aprovada. [Publicar código existente no GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
-
-```bash
-git remote add origin https://github.com/CONTA/espaco-livre.git
-git remote -v
+```powershell
+git remote add origin https://github.com/Noeluiz/espaco-livre.git
 git push -u origin main
 ```
+
+**Descrição sugerida**
+
+Sistema full stack de gerenciamento de espaços para eventos, reservas, disponibilidade e controle financeiro, desenvolvido com Next.js, TypeScript e PostgreSQL.
+
+**Tópicos sugeridos**
+
+`nextjs`, `typescript`, `postgresql`, `react`, `drizzle-orm`, `tailwindcss`, `playwright`, `booking-system`, `portfolio-project`

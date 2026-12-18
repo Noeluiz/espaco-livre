@@ -8,7 +8,7 @@ A Home em `/` busca por localização, categoria e capacidade e encaminha a sele
 
 Na Etapa 7, a página de detalhes passa a consultar a disponibilidade do espaço e pode receber solicitações pendentes. O painel mostra o total estimado e o calendário revela apenas os dias ocupados. A confirmação depende do proprietário. [Reservas e disponibilidade](BOOKING_MANAGEMENT.md)
 
-A composição segue os fluxos de descoberta, cards e detalhes do projeto. As referências externas orientaram a hierarquia do hero, da galeria e da exploração por mapa. Home e catálogo no Figma · Detalhes no Figma · Fluxos no Miro
+A composição segue os fluxos de descoberta, cards e detalhes do projeto. As referências de design orientaram a hierarquia do hero, da galeria e da exploração por mapa.
 
 ## Consultas e filtros
 

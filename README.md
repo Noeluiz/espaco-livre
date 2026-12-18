@@ -106,3 +106,7 @@ Na revisão final, passaram **178 cenários automatizados**. São 69 unitários,
 ## Segurança, privacidade e próximos passos
 
 As páginas legais são minutas. Para operação comercial, faltam revisão jurídica, infraestrutura, dados autorizados, volume persistente, backups operacionais e regras de atendimento e retenção. As medições são de laboratório local, com os resultados e condições registrados separadamente. [Inventário de privacidade](docs/PRIVACY.md) · [Desempenho](docs/PERFORMANCE.md) · [Preparação para publicação](docs/FINAL_RELEASE.md) · [Roadmap](docs/ROADMAP.md)
+
+## Autoria e direitos
+
+EspaçoLivre é um projeto de portfólio de Noé Luiz Pacheco Gonçalves. O código próprio tem direitos reservados para apresentação profissional e avaliação técnica. Os componentes de terceiros seguem suas licenças. [Autor no GitHub](https://github.com/Noeluiz) · [Direitos reservados](LICENSE) · [Ativos e avisos de terceiros](docs/ASSET_ATTRIBUTIONS.md)

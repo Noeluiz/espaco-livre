@@ -37,7 +37,7 @@ O `POST /login 200` foi reproduzido com JavaScript desabilitado. Nessa situaçã
 
 ## Fluxo e autorização
 
-O formulário e o painel inicial reutilizam os tokens e componentes da Etapa 2. Login no Figma · Painel no Figma
+O formulário e o painel inicial reutilizam os tokens e componentes da Etapa 2. [Design system](DESIGN_SYSTEM.md)
 
 O navegador envia credenciais no corpo de `POST /api/auth/sign-in`. O Route Handler valida origem, tamanho e formato de entrada. O Better Auth valida a senha e grava a sessão no banco. A resposta do login propaga somente os cookies, com corpo vazio. A página navega para `/admin`, onde o servidor verifica a sessão e os espaços do proprietário.
 
@@ -45,7 +45,7 @@ O cookie contém um token de sessão opaco e assinado. A sessão tem duração m
 
 As consultas de `GET /api/owner/spaces/[id]` e `GET /api/owner/reservations/[id]` validam a sessão e usam o identificador de proprietário obtido dela na cláusula SQL. O código retorna HTTP 401 sem sessão e HTTP 404 para recursos ausentes, com identificador inválido ou de outro proprietário. A reserva é autorizada através do proprietário do espaço. As respostas incluem apenas os campos necessários e usam `Cache-Control: private, no-store`.
 
-O portal é de proprietários provisionados. O fluxo público de solicitações continuará aberto a clientes sem conta. O Miro prevê recuperação de senha, que dependerá de um canal real de entrega, tokens de uso único, expiração, revogação das sessões e respostas uniformes. Mapa de telas no Miro
+O portal é de proprietários provisionados. O fluxo público aceita solicitações de clientes sem conta. O planejamento prevê recuperação de senha, que dependerá de um canal real de entrega, tokens de uso único, expiração, revogação das sessões e respostas uniformes.
 
 ## Migration e validação
 
