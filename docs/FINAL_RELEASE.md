@@ -32,33 +32,25 @@ A galeria, os relatórios do Lighthouse, a auditoria das dependências e o log d
 
 ## Revisão final de publicação
 
-A correção de autenticação foi registrada separadamente em `6055925`. O comando de desenvolvimento inicia em `127.0.0.1:3003`, o formulário aguarda a hidratação e o status 403 informa a recusa da origem. O PostgreSQL e as credenciais locais foram preservados. Os testes de integração verificam origem, rate limiting e sessões. Os testes de navegador cobrem as contas de proprietários e o isolamento. [Diagnóstico de autenticação](AUTHENTICATION.md)
+A correção de autenticação foi registrada em um commit dedicado. O comando de desenvolvimento inicia em `127.0.0.1:3003`, o formulário aguarda a hidratação e o status 403 informa a recusa da origem. O PostgreSQL e as credenciais locais foram preservados. Os testes de integração verificam origem, rate limiting e sessões. Os testes de navegador cobrem as contas de proprietários e o isolamento. [Diagnóstico de autenticação](AUTHENTICATION.md)
 
 A varredura examinou os arquivos rastreados e o histórico alcançável pelas referências locais. Verificou padrões de tokens, chaves e cookies, valores da configuração local e nomes de dumps, logs e arquivos temporários. Nos itens examinados, não foram encontradas credenciais reais. As URLs com credenciais correspondem a exemplos e fixtures com valores fictícios. As quatro capturas do README mostram a demonstração e a inspeção de metadados das imagens rastreadas não encontrou EXIF, IPTC ou XMP. O PostgreSQL e o `.env` locais foram preservados.
 
 ### Validação do encerramento em 18 de dezembro de 2026
 
-Os 178 cenários passaram. Foram 69 testes unitários, 57 de integração, 14 E2E públicos e 38 E2E da suíte autenticada. As duas suítes de navegador usaram Chromium desktop e mobile. Integração e autenticação usaram bancos temporários e conferiram a criação de conta, sessão e isolamento entre proprietários. O ajuste anterior em `455d215` seleciona datas livres no calendário para exercitar a concorrência. A execução de encerramento passou sem reexecuções de testes. O servidor de desenvolvimento registrou duas mensagens de erro de stream na passagem pelo teste que interrompe a cartografia deliberadamente. O teste confirmou o estado de contingência nos dois perfis.
+Os 178 cenários passaram. Foram 69 testes unitários, 57 de integração, 14 E2E públicos e 38 E2E da suíte autenticada. As duas suítes de navegador usaram Chromium desktop e mobile. Integração e autenticação usaram bancos temporários e conferiram a criação de conta, sessão e isolamento entre proprietários. O ajuste dos testes seleciona datas livres no calendário para exercitar a concorrência. A execução de encerramento passou sem reexecuções de testes. O servidor de desenvolvimento registrou duas mensagens de erro de stream na passagem pelo teste que interrompe a cartografia deliberadamente. O teste confirmou o estado de contingência nos dois perfis.
 
 Formatação, ESLint, TypeScript e build de produção passaram. O npm reportou zero vulnerabilidades conhecidas no conjunto auditado. A revisão conferiu as referências relativas do README e decodificou o logotipo e as quatro capturas. Os relatórios do encerramento ficam em `out/portfolio-close/`, ignorado pelo Git.
 
 Na revisão anterior, o build em HTTPS local foi inspecionado em 11 telas por perfil, incluindo Home, catálogo, detalhes, mapa, login, painel, financeiro e minutas legais. O navegador registrou zero erros de página. O axe encontrou zero violações nas dez verificações de login, página 404 e minutas. As 36 combinações testadas de rota e largura, de 320 a 1920 px, ficaram sem rolagem horizontal da página. O login de produção usou cookie `Secure`, `HttpOnly` e `SameSite=Lax`. As evidências anteriores ficam em `out/github-readiness/`.
 
-### Privacidade do histórico
+### Sanitização da cópia destinada à publicação
 
-A documentação atual tem referências internas relativas em lugar dos endereços privados do Figma e do Miro. A varredura também verificou caminhos absolutos de perfis locais no conteúdo atual e no histórico, sem ocorrências nesse escopo. As 25 revisões originais alcançáveis pela futura publicação ainda contêm links privados e uma única identidade de e-mail fora do padrão `noreply` em metadados de autoria ou de committer. As 11 branches locais alcançam pelo menos uma dessas revisões. `out/portfolio-close/historical-privacy.json` relaciona os hashes, arquivos e referências afetados sem expor endereços.
+O histórico desta cópia foi reescrito em um clone isolado com git-filter-repo. Foram preservadas as 27 revisões de desenvolvimento, os dez merges e a ordem dos pais, os nomes, as datas e as mensagens. Somente o endereço histórico do titular foi substituído pelo `noreply` oficial da conta Noeluiz. As referências privadas a protótipos e quadros foram substituídas por descrições textuais, mantendo o contexto técnico. O repositório de origem foi preservado e o backup privado foi verificado por uma restauração independente. [Documentação do git-filter-repo](https://github.com/newren/git-filter-repo/blob/main/Documentation/git-filter-repo.txt) · [Referência de e-mails do GitHub](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)
 
-O Git deste repositório usa o nome Noé Luiz Pacheco Gonçalves e o `noreply` oficial da conta Noeluiz a partir do encerramento. A mudança vale para novos commits. Os objetos anteriores carregam o endereço original mesmo que uma ferramenta mostre outro endereço usando `.mailmap`. [Referência de e-mails do GitHub](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference)
+A cópia recebeu somente a `main` sanitizada por transferência local. A verificação examinou todos os objetos do Git, incluindo autores, committers, mensagens, conteúdo e árvores. Os objetos antigos afetados e as referências de recuperação ficam no backup privado. No momento da auditoria, a cópia tinha uma única branch, sem remoto configurado.
 
-O proprietário pode autorizar uma revisão do histórico em clone isolado ou aprovar uma cópia pública do conteúdo revisado com um novo commit inicial, mantendo o histórico completo no repositório local privado. Limitar o acesso aos quadros reduz a possibilidade de acesso, mas os endereços ainda ficariam visíveis no histórico. Uma reescrita altera os hashes a partir do primeiro commit afetado e pode invalidar assinaturas e referências. Cópias anteriores continuam contendo os dados originais. [Efeitos de reescrever o histórico](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
-
-Se o proprietário autorizar a reescrita, primeiro registre as referências e crie um backup em diretório privado já existente, fora do repositório. Confira a integridade e teste a recuperação das referências em um clone local descartável. O bundle contém metadados e links históricos e deve ficar privado. A configuração local, o `.env` e o banco de dados ficam fora desse backup do Git. Faça a revisão apenas no clone, confira a árvore resultante e repita as auditorias de privacidade, segredos e ativos nas referências destinadas ao GitHub. [Manual do Git bundle](https://git-scm.com/docs/git-bundle)
-
-```powershell
-git bundle create ../backup-privado/espaco-livre-antes-da-limpeza.bundle --all
-git bundle verify ../backup-privado/espaco-livre-antes-da-limpeza.bundle
-git bundle list-heads ../backup-privado/espaco-livre-antes-da-limpeza.bundle
-```
+A árvore reescrita era idêntica à árvore final do projeto original antes da revisão documental. O commit de preparação da cópia atualiza apenas `docs/FINAL_RELEASE.md` (auditoria e checklist), `docs/ASSET_ATTRIBUTIONS.md` (origem e direitos dos ativos) e `docs/ROADMAP.md` (estado da publicação).
 
 ### Licença e ativos
 
@@ -72,8 +64,8 @@ O arquivo `LICENSE` registra os direitos reservados do código próprio em portu
 - [x] Registrar os direitos reservados em português e inglês e os avisos de terceiros.
 - [x] Validar 178 testes, formatação, ESLint, TypeScript, build e auditoria npm.
 - [x] Executar o ensaio local de restauração com dados fictícios.
-- [x] Autorizar a integração local de `feat/final-release` à `main` por merge com dois pais, após as validações.
-- [ ] Aprovar e executar o tratamento do e-mail e dos links históricos na cópia destinada ao GitHub.
+- [x] Integrar localmente `feat/final-release` à `main` com merge de dois pais.
+- [x] Verificar o backup e auditar o e-mail e os links históricos na cópia sanitizada.
 - [ ] Confirmar os direitos de redistribuição dos ativos pendentes ou aprovar uma composição pública com ativos autorizados.
 - [ ] Obter autorização expressa para criar o repositório público e enviar a `main` revisada.
 
