@@ -150,6 +150,7 @@ export function HomeView({
                     <li key={id}>
                       <Link
                         href={'/espacos?categoria=' + id}
+                        prefetch={false}
                         className="ui-focus group flex min-h-20 flex-col items-start justify-center gap-2 rounded-ui-panel border border-ui-border bg-ui-surface p-3.5 text-left text-sm font-semibold motion-safe:transition-colors hover:border-ui-primary hover:bg-ui-subtle sm:p-4"
                       >
                         <span className="grid size-8 shrink-0 place-items-center rounded-ui-control bg-ui-subtle text-ui-primary group-hover:bg-ui-selected">
