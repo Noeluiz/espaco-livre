@@ -13,10 +13,27 @@ npm run db:up
 npm run db:migrate
 npm run db:seed
 npm run auth:seed
-npm run dev -- --hostname 127.0.0.1 --port 3000
+npm run dev
 ```
 
-Para o comando acima, use `AUTH_BASE_URL=http://127.0.0.1:3000`. Escolha outra porta com a mesma origem no arquivo se a 3000 estiver em uso. O login está em `/login` e o painel em `/admin`. As contas fictícias são `serra@example.test` e `vale@example.test`. Ambas usam a senha local do seed. A reexecução preserva hashes existentes. O seed de credenciais é restrito ao banco de desenvolvimento e recusa o modo de produção.
+Use `AUTH_BASE_URL=http://127.0.0.1:3003` e abra [Login](http://127.0.0.1:3003/login) ou [Painel](http://127.0.0.1:3003/admin). As contas fictícias são `serra@example.test` e `vale@example.test`. Ambas usam a senha configurada no primeiro provisionamento. A reexecução preserva hashes existentes. O seed de credenciais é restrito ao banco de desenvolvimento e recusa o modo de produção.
+
+## Diagnóstico do login local
+
+O comando anterior delegava a porta padrão 3000 ao Next.js. A origem do portal já era `http://127.0.0.1:3003` no ambiente local. O handler devolve 403 antes de ler a senha quando o cabeçalho `Origin` diverge dessa origem. O diagnóstico reproduziu a rejeição na porta 3000, em `localhost:3003` e com o IP de rede relatado. Iniciar a porta 3003 resolve a porta do servidor. O navegador também precisa usar `127.0.0.1` no endereço. Foi confirmado por leitura que as duas contas estavam ativas, a senha configurada correspondia aos hashes e os limites de acesso estavam livres no momento do diagnóstico.
+
+O `POST /login 200` foi reproduzido com JavaScript desabilitado. Nessa situação, o navegador submetia o formulário à própria página antes de o React assumir o envio. O formulário agora aguarda a hidratação e informa o requisito de JavaScript quando desabilitado. O login hidratado usa `POST /api/auth/sign-in` e navega ao painel após receber o cookie.
+
+| Sintoma                       | Verificação                                                                                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 403 no login                  | Abra pelo endereço exato de `AUTH_BASE_URL`. Protocolo, host e porta precisam coincidir. O endpoint também recusa parâmetros na URL da requisição.               |
+| 401 no login                  | Confira o e-mail fictício e a senha do provisionamento. Alterar `AUTH_DEMO_PASSWORD` no arquivo não altera a senha de uma conta existente.                       |
+| 429 no login                  | Aguarde a janela indicada por `Retry-After` antes de tentar novamente.                                                                                           |
+| 503 no login                  | Confira se o PostgreSQL está saudável e se a origem e o segredo estão configurados.                                                                              |
+| Redirecionamento para o login | A página administrativa exige sessão válida. A página de login redireciona quem já tem sessão para o painel.                                                     |
+| HMR bloqueado                 | Use o endereço de loopback oficial. O WebSocket de desenvolvimento segue a política própria do Next.js. A validação de origem da autenticação continua separada. |
+
+[CLI do Next.js](https://nextjs.org/docs/app/api-reference/cli/next#changing-the-default-port) · [Origens de desenvolvimento do Next.js](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins)
 
 ## Fluxo e autorização
 

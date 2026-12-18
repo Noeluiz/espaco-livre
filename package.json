@@ -7,7 +7,7 @@
     "npm": ">=11.0.0 <12"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 127.0.0.1 --port 3003",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

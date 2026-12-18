@@ -10,7 +10,7 @@ A Etapa 2 prepara os componentes que poderão ser usados tanto no catálogo púb
 
 ## Executar a demonstração
 
-Execute `npm run dev` e abra [http://localhost:3000/design-system](http://localhost:3000/design-system). Fora do modo de desenvolvimento, a rota responde com 404 por padrão. Para testar o build localmente, defina `DESIGN_SYSTEM_PREVIEW=1` no ambiente do servidor antes de iniciar `npm run start`. A página indica o ambiente e usa dados fictícios.
+Execute `npm run dev` e abra [http://127.0.0.1:3003/design-system](http://127.0.0.1:3003/design-system). Fora do modo de desenvolvimento, a rota responde com 404 por padrão. Para testar o build localmente, defina `DESIGN_SYSTEM_PREVIEW=1` no ambiente do servidor antes de iniciar `npm run start`. A página indica o ambiente e usa dados fictícios.
 
 ## Tokens
 

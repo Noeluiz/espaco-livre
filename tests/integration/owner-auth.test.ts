@@ -187,13 +187,14 @@ describe('Autenticação de proprietários com PostgreSQL', () => {
   });
 
   test('rejeita CSRF tanto no login como no logout', async () => {
-    expect(
-      (await submit(credentials, { originHeader: 'https://fora.example.test' }))
-        .status,
-    ).toBe(403);
-    expect((await submit(credentials, { originHeader: null })).status).toBe(
-      403,
-    );
+    for (const originHeader of [
+      'https://fora.example.test',
+      'http://localhost:3114',
+      'http://127.0.0.1:3000',
+      null,
+    ]) {
+      expect((await submit(credentials, { originHeader })).status).toBe(403);
+    }
     const cookie = cookies(await submit(credentials));
     expect(
       (

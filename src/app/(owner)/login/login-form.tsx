@@ -1,7 +1,7 @@
 'use client';
 
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { useState, useSyncExternalStore, type FormEvent } from 'react';
 import { Button, IconButton } from '@/components/ui/button';
 import { Alert } from '@/components/ui/feedback';
 import { Input, Label } from '@/components/ui/form';
@@ -9,17 +9,27 @@ import { Input, Label } from '@/components/ui/form';
 const messages: Record<number, string> = {
   400: 'Confira o formato do e-mail e da senha.',
   401: 'E-mail ou senha inválidos.',
+  403: 'Esta origem não está autorizada. Abra o login pelo endereço oficial do EspaçoLivre.',
   429: 'Muitas tentativas de acesso. Aguarde um minuto e tente novamente.',
 };
 
+// Os controles só podem enviar dados depois que o React assumir o formulário.
+const subscribe = () => () => {};
+
 export function LoginForm() {
+  const hydrated = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [visible, setVisible] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const disabled = !hydrated || pending;
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (disabled) return;
 
     const fields = new FormData(event.currentTarget);
     setPending(true);
@@ -50,6 +60,11 @@ export function LoginForm() {
 
   return (
     <form method="post" onSubmit={signIn} className="grid gap-4">
+      <noscript>
+        <p className="text-sm text-ui-muted">
+          Ative o JavaScript para entrar na área do proprietário.
+        </p>
+      </noscript>
       {error && (
         <Alert tone="danger" title="Acesso não concluído" announce>
           {error}
@@ -64,7 +79,7 @@ export function LoginForm() {
           autoComplete="username"
           maxLength={254}
           required
-          disabled={pending}
+          disabled={disabled}
           placeholder="voce@exemplo.com"
         />
       </div>
@@ -78,7 +93,7 @@ export function LoginForm() {
             autoComplete="current-password"
             maxLength={128}
             required
-            disabled={pending}
+            disabled={disabled}
             className="pe-14"
           />
           <IconButton
@@ -86,13 +101,14 @@ export function LoginForm() {
             icon={visible ? <EyeOff /> : <Eye />}
             size="sm"
             className="absolute end-0.5 top-0.5"
-            disabled={pending}
+            disabled={disabled}
             onClick={() => setVisible(!visible)}
           />
         </div>
       </div>
       <Button
         type="submit"
+        disabled={disabled}
         loading={pending}
         leadingIcon={<ArrowRight />}
         className="mt-1 w-full"

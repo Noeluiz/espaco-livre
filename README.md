@@ -36,10 +36,10 @@ npm run db:up
 npm run db:migrate
 npm run db:seed
 npm run auth:seed
-npm run dev -- --hostname 127.0.0.1 --port 3000
+npm run dev
 ```
 
-Com `AUTH_BASE_URL=http://127.0.0.1:3000`, abra a [Home](http://127.0.0.1:3000), o [catálogo](http://127.0.0.1:3000/espacos), o [login](http://127.0.0.1:3000/login) ou o [design system](http://127.0.0.1:3000/design-system). As contas do seed são `serra@example.test` e `vale@example.test` e usam a senha fictícia que você configurou.
+Com `AUTH_BASE_URL=http://127.0.0.1:3003`, abra a [Home](http://127.0.0.1:3003), o [catálogo](http://127.0.0.1:3003/espacos), o [login](http://127.0.0.1:3003/login) ou o [design system](http://127.0.0.1:3003/design-system). As contas do seed são `serra@example.test` e `vale@example.test` e usam a senha fictícia configurada no primeiro provisionamento.
 
 | Configuração                                         | Uso                                                                                             |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
