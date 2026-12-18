@@ -76,3 +76,17 @@ O navegador usou a marca de 300 px no perfil mobile, com cerca de 19 KiB transfe
 Acessibilidade e boas práticas marcaram 100 nas seis medições, CLS ficou em zero e SEO marcou 69 com bloqueio de indexação ativo. O cadastro desktop ainda registrou uma mensagem de recuperação de renderização do Next.js em desenvolvimento e concluiu a jornada em um banco novo. As jornadas de inspeção no build de produção registraram zero erros de página.
 
 Os relatórios brutos desta etapa ficam em `out/final-review/`. [Como o Lighthouse calcula a nota de desempenho](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring)
+
+## Revisão para publicação
+
+A análise dos relatórios da Etapa 11 mostrou TTFB de 928 ms na Home mobile, ante 36 ms na Etapa 10. O TBT subiu de 96 para 202 ms na Home e de 78 para 209 ms nos detalhes. O catálogo já havia melhorado o LCP. A trilha da Home também registrou oito requisições RSC para categorias antes de qualquer navegação. Os dados indicam custos diferentes por tela. A comparação entre rodadas isoladas não atribui toda a variação a uma única mudança.
+
+Os links de categorias da Home agora solicitam o catálogo filtrado no clique. A rodada final registrou zero requisições RSC antecipadas para essas categorias na Home mobile. A navegação foi verificada em desktop e celular. [Prefetch de links do Next.js](https://nextjs.org/docs/app/api-reference/components/link#prefetch)
+
+| Tela     | Nota mobile, Etapa 11 → revisão |       LCP mobile | TBT mobile na revisão | Nota desktop na revisão |
+| -------- | ------------------------------: | ---------------: | --------------------: | ----------------------: |
+| Home     |                         83 → 87 | 4.039 → 3.870 ms |                127 ms |                     100 |
+| Catálogo |                         89 → 85 | 3.436 → 4.296 ms |                 66 ms |                      99 |
+| Detalhe  |                         85 → 88 | 3.926 → 3.795 ms |                 86 ms |                      99 |
+
+Lighthouse 12.8.2 com configuração simulada mobile de 412 × 823, configuração desktop padrão do Lighthouse, proxy HTTPS local, build de produção e PostgreSQL temporário com dados fictícios. Acessibilidade e boas práticas marcaram 100 nas seis medições, com CLS zero e SEO 69 sob bloqueio de indexação. O LCP mobile do catálogo aumentou apesar da queda do TBT. A pontuação e os tempos são amostras do laboratório. Os relatórios brutos estão em `out/github-readiness/`.

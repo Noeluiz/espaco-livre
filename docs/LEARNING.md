@@ -353,3 +353,14 @@ Compare o `pg_dump` em formato custom com o `pg_restore` em uma base vazia. A re
 - **Cookies e sessões.** O navegador apresenta o cookie de sessão nas requisições compatíveis com seu escopo. O servidor verifica no PostgreSQL se a sessão existe, está válida e pertence a um proprietário ativo. Compare a navegação após entrar, recarregar e sair sem copiar o valor do cookie.
 - **WebSocket, HMR e hidratação.** O Next.js recebe eventos de mudança por WebSocket durante o desenvolvimento. O HMR aplica atualizações ao navegador, e o Fast Refresh tenta preservar o estado do React quando possível. Hidratação é a etapa em que o React assume a interface renderizada e conecta eventos como o envio do formulário. [Origens de desenvolvimento do Next.js](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) · [Fast Refresh](https://nextjs.org/docs/architecture/fast-refresh)
 - **Variáveis e portas.** Compare a porta em que o processo escuta com a origem de autenticação lida do ambiente. O script `dev` define host e porta na CLI. O Next.js abre seu servidor antes de carregar arquivos `.env` para o aplicativo. [CLI do Next.js](https://nextjs.org/docs/app/api-reference/cli/next#changing-the-default-port)
+
+### Exercícios de autenticação e preparação para publicação
+
+1. Use `npm run test:integration` para comparar uma origem exata, um hostname divergente, uma porta divergente e a ausência do cabeçalho `Origin`. Observe a diferença entre recusa de origem, credenciais inválidas e limite de tentativas.
+2. Use `npm run test:e2e:auth` para acompanhar o formulário antes da hidratação, o login, a sessão após recarregar e a revogação no logout. Repita com cada proprietário e observe a restrição dos recursos da outra conta.
+3. Abra o painel Network do navegador na origem oficial. Filtre WebSocket, altere um estilo local e acompanhe o evento de HMR e a atualização da página. Restaure o estilo ao terminar.
+4. Antes de publicar, confronte `git ls-files` com `git check-ignore` e revise as referências alcançáveis no histórico. Compare metadados de autoria com a configuração atual de e-mail e identifique quais avisos se aplicam a cada recurso redistribuído. [Ativos e atribuições](ASSET_ATTRIBUTIONS.md)
+
+### Datas nos testes de reserva
+
+Um deslocamento fixo a partir de hoje pode cair sobre uma ocupação existente na demonstração. Consulte o calendário público para escolher datas disponíveis e preserve a asserção principal de cada cenário. No teste de conflito, as duas solicitações usam a mesma data livre e continuam disputando a confirmação.

@@ -20,7 +20,7 @@
 
 [Revisão da Etapa 10](SECURITY.md) · [Dados pessoais, armazenamento e retenção](PRIVACY.md)
 
-## Evidências locais
+## Evidências locais da Etapa 11
 
 Formatação, ESLint, TypeScript e build passaram. Os 170 cenários anteriores foram preservados, com seis novas verificações distribuídas entre testes unitários, de integração e de navegação. A revisão final aprovou 69 testes unitários, 57 de integração e os 50 cenários de navegador. A passagem pública serial aprovou 14. Na suíte do proprietário, 35 passaram na execução completa, e o cadastro desktop passou isoladamente em banco novo após exceder o tempo quando o build rodava em paralelo. A tentativa automática dentro da execução anterior encontrou o registro que a primeira tentativa já havia criado.
 
@@ -30,25 +30,54 @@ O ensaio conferiu 2 proprietários, 2 espaços, 3 referências de imagens, 10 re
 
 A galeria, os relatórios do Lighthouse, a auditoria das dependências e o log do ensaio ficam em `out/final-review/`, ignorado pelo Git. As prévias selecionadas no README estão em `docs/screenshots/`. [Comparativo de desempenho](PERFORMANCE.md)
 
-## Auditoria para futura publicação
+## Revisão final de publicação
 
-A varredura local analisou os 20 commits anteriores à entrega e 443 versões textuais do histórico. Os padrões incluíram chaves privadas, tokens reconhecíveis e valores locais de configuração, sem reproduzi-los na saída. Nenhum caminho de configuração privada, cache, dump, log ou dependência instalada e nenhum material correspondente aos padrões foram detectados. O histórico contém um endereço de autoria fora do padrão `noreply`. O responsável deve aprovar a exposição dos metadados antes da publicação.
+A correção de autenticação foi registrada separadamente em `6055925`. O comando de desenvolvimento inicia em `127.0.0.1:3003`, o formulário aguarda a hidratação e o status 403 informa a recusa da origem. O PostgreSQL e as credenciais locais foram preservados. Os testes de integração verificam origem, rate limiting e sessões. Os testes de navegador cobrem as contas de proprietários e o isolamento. [Diagnóstico de autenticação](AUTHENTICATION.md)
 
-- As fotos dos espaços fictícios e do hero foram geradas para o projeto, e as imagens oficiais vieram do responsável. Confirme autorização de redistribuição da marca e das fotos. [Origem do material do catálogo](PUBLIC_CATALOG.md) · [Fotos da gestão](SPACE_MANAGEMENT.md)
-- A Inter mantém a licença OFL 1.1 no pacote distribuído. As camadas utilizadas do Natural Earth são de domínio público com crédito na interface. Preserve os avisos aplicáveis às dependências distribuídas. [Inter](https://github.com/rsms/inter/blob/master/LICENSE.txt) · [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
-- MIT é permissiva e preserva o aviso. Apache 2.0 acrescenta termos expressos de patentes e obrigações de aviso. GPLv3 estabelece copyleft para a distribuição do software coberto. Manter o repositório privado enquanto se decide conserva o controle sobre acesso e uso. [MIT](https://choosealicense.com/licenses/mit/) · [Apache 2.0](https://choosealicense.com/licenses/apache-2.0/) · [GPLv3](https://choosealicense.com/licenses/gpl-3.0/) · [Licenciamento no GitHub](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)
+A varredura cobre os arquivos rastreados e os objetos alcançáveis pelas branches e tags locais. A revisão verificou padrões de tokens, chaves, cookies, valores da configuração local e caminhos de dumps, logs e arquivos temporários. As URLs de credenciais identificadas pertencem ao exemplo de configuração ou a fixtures com valores fictícios. As quatro capturas do README mostram a demonstração. A inspeção dos arquivos de imagem rastreados não encontrou metadados EXIF, IPTC ou XMP.
+
+O histórico contém uma identidade de e-mail de autoria fora do padrão `noreply` do GitHub. Aprovar a publicação do histórico expõe esse metadado. Configurar um endereço `noreply` para commits futuros, se desejado, vale a partir da configuração. A revisão preservou o histórico. [E-mail de autoria no GitHub](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+Os avisos da Inter, Lucide, Feather e Leaflet estão documentados. Os direitos de redistribuição da marca, das imagens geradas e das capturas que as incorporam dependem de aprovação do responsável. Os links históricos do Figma e do Miro também exigem uma decisão sobre exposição e compartilhamento. A licença do código próprio aguarda decisão. [Ativos, avisos e opções de licença](ASSET_ATTRIBUTIONS.md)
+
+Os relatórios técnicos da revisão ficam em `out/github-readiness/`, ignorado pelo Git. [Desempenho](PERFORMANCE.md)
+
+### Resultados da revisão final
+
+Foram preservados os 178 cenários. A rodada final aprovou 69 testes unitários, 57 de integração, 14 E2E públicos e 38 E2E autenticados em Chromium desktop e mobile. A primeira rodada autenticada encontrou HTTP 409 no cenário de conflito, porque o deslocamento fixo em relação ao dia atual caiu sobre uma ocupação da demonstração. O teste passou a selecionar um período disponível pelo calendário público e continua enviando as duas solicitações para a mesma data. A suíte completa foi repetida com banco temporário novo.
+
+Formatação, ESLint, TypeScript e build de produção passaram. O npm reportou zero vulnerabilidades conhecidas no lockfile auditado. Foram conferidos os links do README e decodificados o logotipo e as quatro imagens vinculadas.
+
+A inspeção do build em HTTPS local verificou 11 telas em cada perfil, incluindo Home, catálogo, detalhes, mapa, login, painel, financeiro e minutas legais. O navegador registrou zero erros de página e o axe encontrou zero violações nas dez verificações de login, página 404 e minutas. Nas 36 combinações testadas de rota e largura, de 320 a 1920 px, a página não apresentou rolagem horizontal. O login de produção usou cookie `Secure`, `HttpOnly` e `SameSite=Lax`. Os relatórios de teste, auditoria e capturas ficam em `out/github-readiness/`.
 
 ## Checklist de publicação
 
 - [x] Revisar código, dados fictícios, minutas, configuração e origem dos ativos.
 - [x] Verificar exclusões do Git e procurar credenciais e arquivos privados no histórico.
 - [x] Executar o ensaio local de restauração com dados fictícios.
-- [ ] Aprovar a publicação do histórico e dos metadados de autoria. Revisar o acesso às referências externas do projeto.
-- [ ] Confirmar os direitos de redistribuição dos ativos e escolher a licença do código.
-- [ ] Definir responsável e canal de privacidade, validar as minutas e aprovar prazos de retenção e responsabilidades.
-- [ ] Provisionar HTTPS, segredos, banco de menor privilégio, volume, proteção de ingresso, logs e alertas. Ensaiar recuperação no provedor e aprovar RPO e RTO.
-- [ ] Usar dados autorizados na operação, manter a demonstração isolada e revisar os controles de indexação no domínio aprovado.
+- [ ] Aprovar a publicação do histórico, a exposição dos metadados de autoria e a presença dos links externos do projeto.
+- [ ] Confirmar os direitos de redistribuição dos ativos e decidir a licença do código próprio.
+- [ ] Aprovar a integração da branch e a criação do repositório público.
 
 ## Prontidão
 
-O projeto demonstra localmente a jornada do portfólio, incluindo solicitações, isolamento das contas e lançamentos manuais. A publicação do portfólio depende das decisões sobre o histórico e os direitos dos ativos. A operação comercial requer também revisão jurídica, infraestrutura e validação com dados e volumes representativos.
+O projeto pode ser apresentado localmente como portfólio. Aguarde as aprovações do checklist antes de publicar o código. As melhorias de desempenho mobile podem continuar após a publicação do portfólio. A operação comercial tem dependências adicionais de revisão jurídica, canal de privacidade, retenção, HTTPS, proteção de ingresso, volume persistente e recuperação ensaiada. [Preparação para produção](PRODUCTION_READINESS.md)
+
+## Integração e publicação após a aprovação
+
+Com a árvore limpa e as decisões acima aprovadas, integre a branch preservando seus commits.
+
+```bash
+git status --short --branch
+git switch main
+git merge --no-ff feat/final-release
+git status --short --branch
+```
+
+Crie no GitHub um repositório vazio na conta aprovada, com a visibilidade autorizada. Substitua `CONTA` pelo proprietário do repositório. Envie apenas a branch aprovada. [Publicar código existente no GitHub](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github)
+
+```bash
+git remote add origin https://github.com/CONTA/espaco-livre.git
+git remote -v
+git push -u origin main
+```

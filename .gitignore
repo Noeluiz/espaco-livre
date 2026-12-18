@@ -23,7 +23,15 @@ next-env.d.ts
 *.p12
 *.dump
 *.backup
+*.bak
+*.sql.gz
+*.sql.zip
+*.dump.gz
+*.backup.gz
+*.sqlite
+*.sqlite3
 
 *.log
+*.har
 .DS_Store
 Thumbs.db
